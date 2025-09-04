@@ -1,12 +1,28 @@
+"use client"
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Metadata } from "next";
-export const metadata: Metadata = {
-    title: "Contact Us | Beyond",
-};
+import { useEffect, useState } from 'react'
+import { fetchOrganizationContactInfo, OrganizationContactInfo } from '@/../utils/apis/organization'
 
 export default function ContactUs() {
+  const [contactInfo, setContactInfo] = useState<OrganizationContactInfo | null>(null)
+
+  useEffect(() => {
+    let mounted = true
+    fetchOrganizationContactInfo()
+      .then((data) => {
+        if (!mounted) return
+        setContactInfo(data)
+      })
+      .catch(() => {
+        // Silently fail - keep static fallback
+      })
+    return () => {
+      mounted = false
+    }
+  }, [])
+
   return (
     <div className='container max-w-8xl mx-auto px-5 2xl:px-0 pt-32 md:pt-44 pb-14 md:pb-28'>
       <div className='mb-16'>
@@ -55,26 +71,26 @@ export default function ContactUs() {
               </p>
             </div>
             <div className='absolute bottom-6 left-6 lg:bottom-12 lg:left-12 flex flex-col gap-4 text-white'>
-              <Link href={'/'} className='w-fit'>
+              <Link href={`tel:${contactInfo?.phone || '+1 0239 0310 1122'}`} className='w-fit'>
                 <div className='flex items-center gap-4 group w-fit'>
                   <Icon icon={'ph:phone'} width={32} height={32} />
                   <p className='text-sm xs:text-base mobile:text-xm font-normal group-hover:text-primary'>
-                    +1 0239 0310 1122
+                    {contactInfo?.phone || '+1 0239 0310 1122'}
                   </p>
                 </div>
               </Link>
-              <Link href={'/'} className='w-fit'>
+              <Link href={`mailto:${contactInfo?.supportEmail || 'support@gleamer.com'}`} className='w-fit'>
                 <div className='flex items-center gap-4 group w-fit'>
                   <Icon icon={'ph:envelope-simple'} width={32} height={32} />
                   <p className='text-sm xs:text-base mobile:text-xm font-normal group-hover:text-primary'>
-                    support@gleamer.com
+                    {contactInfo?.supportEmail || 'support@gleamer.com'}
                   </p>
                 </div>
               </Link>
               <div className='flex items-center gap-4'>
                 <Icon icon={'ph:map-pin'} width={32} height={32} />
                 <p className='text-sm xs:text-base mobile:text-xm font-normal'>
-                  Blane Street, Manchester
+                  {contactInfo?.address || 'Blane Street, Manchester'}
                 </p>
               </div>
             </div>

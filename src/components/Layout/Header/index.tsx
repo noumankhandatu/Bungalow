@@ -6,11 +6,13 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import NavLink from './Navigation/NavLink'
 import { useTheme } from 'next-themes'
 import { usePathname } from 'next/navigation'
-import Image from 'next/image'
+import { fetchOrganizationContactInfo, OrganizationContactInfo } from '@/../utils/apis/organization'
+ 
 
 const Header: React.FC = () => {
   const [sticky, setSticky] = useState(false)
   const [navbarOpen, setNavbarOpen] = useState(false)
+  const [contactInfo, setContactInfo] = useState<OrganizationContactInfo | null>(null)
   const { theme, setTheme } = useTheme()
   const pathname = usePathname()
 
@@ -36,6 +38,21 @@ const Header: React.FC = () => {
     }
   }, [handleScroll])
 
+  useEffect(() => {
+    let mounted = true
+    fetchOrganizationContactInfo()
+      .then((data) => {
+        if (!mounted) return
+        setContactInfo(data)
+      })
+      .catch(() => {
+        // Silently fail - keep static fallback
+      })
+    return () => {
+      mounted = false
+    }
+  }, [])
+
   const isHomepage = pathname === '/'
 
   return (
@@ -44,22 +61,15 @@ const Header: React.FC = () => {
         <div className='flex justify-between items-center gap-2 w-full'>
           <div>
             <Link href='/'>
-              <Image
-                src={'/images/header/dark-logo.svg'}
-                alt='logo'
-                width={150}
-                height={68}
-                unoptimized={true}
-                className={`${isHomepage ? sticky ? "block dark:hidden" : "hidden" : sticky ? "block dark:hidden" : "block dark:hidden"}`}
-              />
-              <Image
-                src={'/images/header/logo.svg'}
-                alt='logo'
-                width={150}
-                height={68}
-                unoptimized={true}
-                className={`${isHomepage ? sticky ? "hidden dark:block" : "block" : sticky ? "dark:block hidden" : "dark:block hidden"}`}
-              />
+              <div className={`flex items-center gap-2 font-semibold text-2xl ${isHomepage
+                ? sticky
+                  ? 'text-dark dark:text-white'
+                  : 'text-white'
+                : 'text-dark dark:text-white'
+                }`}>
+                <Icon icon={'ph:house-line-bold'} width={36} height={36} />
+                <span>Beyound</span>
+              </div>
             </Link>
           </div>
           <div className='flex items-center gap-2 sm:gap-6'>
@@ -86,7 +96,7 @@ const Header: React.FC = () => {
               />
             </button>
             <div className={`hidden md:block`}>
-              <Link href='#' className={`text-base text-inherit flex items-center gap-2 border-r pr-6 ${isHomepage
+              <Link href={`tel:${contactInfo?.phone || '+1-212-456-789'}`} className={`text-base text-inherit flex items-center gap-2 border-r pr-6 ${isHomepage
                 ? sticky
                   ? 'text-dark dark:text-white hover:text-primary border-dark dark:border-white'
                   : 'text-white hover:text-primary'
@@ -94,7 +104,7 @@ const Header: React.FC = () => {
                 }`}
               >
                 <Icon icon={'ph:phone-bold'} width={24} height={24} />
-                +1-212-456-789
+                {contactInfo?.phone || '+1-212-456-789'}
               </Link>
             </div>
             <div>
@@ -171,11 +181,11 @@ const Header: React.FC = () => {
             <p className='text-base sm:text-xm font-normal text-white/40'>
               Contact
             </p>
-            <Link href="#" className='text-base sm:text-xm font-medium text-inherit hover:text-primary'>
-              hello@beyond.com
+            <Link href={`mailto:${contactInfo?.supportEmail || 'hello@beyond.com'}`} className='text-base sm:text-xm font-medium text-inherit hover:text-primary'>
+              {contactInfo?.supportEmail || 'hello@beyond.com'}
             </Link>
-            <Link href="#" className='text-base sm:text-xm font-medium text-inherit hover:text-primary'>
-              +1-212-456-7890{' '}
+            <Link href={`tel:${contactInfo?.phone || '+1-212-456-7890'}`} className='text-base sm:text-xm font-medium text-inherit hover:text-primary'>
+              {contactInfo?.phone || '+1-212-456-7890'}
             </Link>
           </div>
         </div>

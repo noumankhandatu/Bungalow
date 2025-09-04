@@ -3,20 +3,20 @@ import PropertiesListing from "@/components/Properties/PropertyList";
 import React from "react";
 import { Metadata } from "next";
 export const metadata: Metadata = {
-    title: "Property List | Beyond",
+  title: "Property List | Beyond",
 };
 
 const page = () => {
-    return (
-        <>
-            <HeroSub
-                title="Discover inspiring designed homes."
-                description="Experience elegance and comfort with our exclusive luxury  villas, designed for sophisticated living."
-                badge="Properties"
-            />
-            <PropertiesListing />
-        </>
-    );
+  return (
+    <>
+      <HeroSub
+        title="Discover inspiring designed homes."
+        description="Experience elegance and comfort with our exclusive luxury  villas, designed for sophisticated living."
+        badge="Properties"
+      />
+      <PropertiesListing />
+    </>
+  );
 };
 
 export default page;
