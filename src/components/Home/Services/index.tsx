@@ -1,139 +1,41 @@
 import Image from "next/image";
-import { Icon } from "@iconify/react/dist/iconify.js";
-import Link from "next/link";
+import React from "react";
 
-const categoryCards = [
-  {
-    href: "/residential-homes",
-    img: {
-      src: "/images/categories/villas.jpg",
-      alt: "villas",
-      width: 680,
-      height: 386,
-    },
-    colSpan: "lg:col-span-6 col-span-12",
-    title: "Residential Homes",
-    desc:
-      "Experience elegance and comfort with our exclusive luxury villas, designed  for sophisticated living.",
-  },
-  {
-    href: "/luxury-villa",
-    img: {
-      src: "/images/categories/luxury-villa.jpg",
-      alt: "villas",
-      width: 680,
-      height: 386,
-    },
-    colSpan: "lg:col-span-6 col-span-12",
-    title: "Luxury villas",
-    desc:
-      "Experience elegance and comfort with our exclusive luxury villas, designed for sophisticated living.",
-  },
-  {
-    href: "/appartment",
-    img: {
-      src: "/images/categories/appartment.jpg",
-      alt: "villas",
-      width: 320,
-      height: 386,
-    },
-    colSpan: "lg:col-span-3 col-span-6",
-    title: "Appartment",
-    desc:
-      "Experience elegance and comfort with our exclusive luxury villas, designed  for sophisticated living.",
-  },
-  {
-    href: "/lands",
-    img: {
-      src: "/images/categories/office.jpg",
-      alt: "lands",
-      width: 320,
-      height: 386,
-    },
-    colSpan: "lg:col-span-3 col-span-6",
-    title: "Lands",
-    desc:
-      "Explore prime lands available for rent or sale in great locations.",
-  },
-];
-
-const Categories = () => {
+const Services: React.FC = () => {
   return (
-    <section className="relative overflow-hidden ">
-      <div className="absolute left-0 top-0">
+    <section className="relative py-16 md:py-24">
+      {/* Image positioned absolutely at the top right */}
+      <div className="absolute top-0 right-30 z-10 pointer-events-none">
         <Image
-          src="/images/categories/Vector.svg"
-          alt="vector"
-          width={800}
-          height={1050}
-          className="dark:hidden"
-          unoptimized={true}
-        />
-        <Image
-          src="/images/categories/Vector-dark.svg"
-          alt="vector"
-          width={800}
-          height={1050}
-          className="hidden dark:block"
-          unoptimized={true}
+          src="/all/birds.png"
+          alt="services"
+          width={260}
+          height={170}
+          className="object-contain"
+          priority
         />
       </div>
-      <div className="container max-w-8xl mx-auto px-5 2xl:px-0 relative z-10">
-        <div className="grid grid-cols-12 items-center gap-10">
-          <div className="lg:col-span-6 col-span-12">
-            <p className="text-dark/75 dark:text-white/75 text-base font-semibold flex gap-2.5">
-              <Icon icon="ph:house-simple-fill" className="text-2xl text-primary " />
-              Categories
-            </p>
-            <h2 className="lg:text-52 text-40 mt-4 mb-2 lg:max-w-full font-medium leading-[1.2] text-dark dark:text-white">
-              Explore best properties
-              with expert services.
-            </h2>
-            <p className="text-dark/50 dark:text-white/50 text-lg lg:max-w-full leading-[1.3] md:max-w-3/4">
-              Discover a diverse range of premium properties, from luxurious apartments  to spacious villas, tailored to your needs
-            </p>
-            <Link href="/properties" className="py-4 px-8 bg-primary text-base leading-4 block w-fit text-white rounded-full font-semibold mt-8 hover:bg-dark duration-300">
-              View properties
-            </Link>
-          </div>
-          {categoryCards.map((card, idx) => (
-            <div className={card.colSpan} key={card.title + idx}>
-              <div className="relative rounded-2xl overflow-hidden group">
-                <Link href={card.href}>
-                  <Image
-                    src={card.img.src}
-                    alt={card.img.alt}
-                    width={card.img.width}
-                    height={card.img.height}
-                    className="w-full"
-                    unoptimized={true}
-                  />
-                </Link>
-                <Link
-                  href={card.href}
-                  className="absolute w-full h-full bg-gradient-to-b from-black/0 to-black/80 top-full flex flex-col justify-between pl-10 pb-10 group-hover:top-0 duration-500"
-                >
-                  <div className="flex justify-end mt-6 mr-6">
-                    <div className="bg-white text-dark rounded-full w-fit p-4">
-                      <Icon icon="ph:arrow-right" width={24} height={24} />
-                    </div>
-                  </div>
-                  <div className="flex flex-col gap-2.5">
-                    <h3 style={{color:'white'}} className="text-white text-2xl">
-                      {card.title}
-                    </h3>
-                    <p style={{color:'white'}} className="text-white/80 text-base leading-6">
-                      {card.desc}
-                    </p>
-                  </div>
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className="container max-w-6xl mx-auto px-5 text-center relative z-20">
+        <h5 className="text-sm md:text-base font-medium text-dark/70 dark:text-white/70">
+          Immerse yourself in Le Barth Villas
+        </h5>
+        <h2 className="mt-6 mb-6 font-semibold text-dark dark:text-white leading-[1.15] heading-2 sm:heading-1">
+          <span className='block text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-[-0.02em] font-["Playfair_Display",serif]'>
+            Explore our artful private
+          </span>
+          <span className='block mt-4 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-[-0.02em] font-["Playfair_Display",serif]'>
+            villa Collection
+          </span>
+        </h2>
+        <p className="mx-auto max-w-3xl text-[13px] md:text-sm leading-6 text-dark/70 dark:text-white/70">
+          Inspired by the very essence of sunny St. Barts, our private villa collection is a careful selection of privileged
+          locations, exquisitely designed spaces, and scenic landscapes all around – a testament to our unwavering
+          commitment to exceed expectations at all times, always blending a delightfully curated atmosphere with first-class service.
+          With Le Barth Villas handpicked private villa collection, you’ll be welcome to your Home away from Home.
+        </p>
       </div>
     </section>
   );
 };
 
-export default Categories;
+export default Services;

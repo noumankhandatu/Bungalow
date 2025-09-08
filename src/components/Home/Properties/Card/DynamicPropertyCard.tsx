@@ -53,7 +53,7 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({ item }) =
                 {[city, areaName].filter(Boolean).join(', ')}
               </p>
             </div>
-            <div>
+            {/* <div>
               {formattedPrice ? (
                 <button className='text-base font-normal text-primary px-5 py-2 rounded-full bg-primary/10'>
                   ${formattedPrice}
@@ -63,7 +63,7 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({ item }) =
                   Contact for pricing
                 </span>
               )}
-            </div>
+            </div> */}
           </div>
           <div className='flex items-start gap-8'>
             {hasBedrooms && (

@@ -15,8 +15,6 @@ const CategoriesCarousel: React.FC = () => {
     let mounted = true;
     fetchCategories()
       .then((list) => {
-        // eslint-disable-next-line no-console
-        console.log("[Categories Carousel] Normalized categories:", list);
         if (mounted) setItems(list);
       })
       .finally(() => setLoading(false));
@@ -38,9 +36,9 @@ const CategoriesCarousel: React.FC = () => {
   if (!items || items.length === 0) return null;
 
   return (
-    <section className="py-24">
+    <section className="pb-24">
       <div className="container max-w-8xl mx-auto px-5 2xl:px-0">
-        <div className='mb-10 flex flex-col gap-3 '>
+        {/* <div className='mb-10 flex flex-col gap-3 '>
           <div className='flex gap-2.5 items-center justify-center'>
             <span>
               <Icon icon={'ph:tag-simple-fill'} width={20} height={20} className='text-primary' />
@@ -52,35 +50,30 @@ const CategoriesCarousel: React.FC = () => {
           <h2 className='text-40 lg:text-52 font-medium text-black dark:text-white text-center tracking-tight leading-11 mb-2'>
             Browse by category
           </h2>
-        </div>
+        </div> */}
 
         <div className="relative">
           <Carousel className="px-12">
             <CarouselContent className="gap-6">
               {items.map((cat) => (
-                <CarouselItem key={cat.id} className="basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
-                  <Link href={`/categories/${cat.slug}`} className="group block rounded-2xl overflow-hidden border dark:border-white/10 border-black/10 hover:border-primary duration-300">
-                    <div className="relative h-44 w-full bg-white">
+                <CarouselItem key={cat.id} className="basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-[16.66%] 2xl:basis-[16.66%]">
+                  <Link href={`/categories/${cat.slug}`} className="group flex flex-col items-center justify-center gap-2 py-2 duration-200">
+                    <div className="h-12 w-full flex items-center justify-center">
                       {cat.imageUrl ? (
-                        <div className="h-full w-full flex items-center justify-center">
-                          <Image src={cat.imageUrl} alt={cat.title} height={100} width={100} unoptimized={true} className="object-contain" />
-                        </div>
+                        <Image src={cat.imageUrl} alt={cat.title} height={28} width={28} unoptimized={true} className="object-contain opacity-80 group-hover:opacity-100" />
                       ) : (
-                        <div className="h-full w-full flex items-center justify-center">
-                          <Icon icon="ph:image-duotone" width={32} height={32} className="text-dark/40 dark:text-white/40" />
-                        </div>
+                        <Icon icon="ph:image-duotone" width={22} height={22} className="text-dark/40 dark:text-white/40" />
                       )}
                     </div>
-                    <div className="p-4 flex items-center justify-between">
-                      <p className="text-dark dark:text-white font-medium truncate">{cat.title}</p>
-                      <Icon icon="ph:arrow-up-right" width={20} height={20} className="text-primary" />
-                    </div>
+                    <p className="text-xs text-dark/70 dark:text-white/70 group-hover:text-primary text-center leading-tight max-w-[9rem] truncate">
+                      {cat.title}
+                    </p>
                   </Link>
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="-left-6" />
-            <CarouselNext className="-right-6" />
+            <CarouselPrevious className="-left-6 h-10 w-10 rounded-full bg-primary text-white border border-primary hover:bg-primary focus:outline-none" />
+            <CarouselNext className="-right-6 h-10 w-10 rounded-full border border-primary text-primary hover:bg-primary/10 focus:outline-none" />
           </Carousel>
         </div>
       </div>

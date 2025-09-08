@@ -10,6 +10,7 @@ import {
   fetchOrganizationContactInfo,
   OrganizationContactInfo,
 } from "@/../utils/apis/organization";
+import Image from "next/image";
 
 const Header: React.FC = () => {
   const [sticky, setSticky] = useState(false);
@@ -77,18 +78,11 @@ const Header: React.FC = () => {
         <div className="flex justify-between items-center gap-2 w-full">
           <div>
             <Link href="/">
-              <div
-                className={`flex items-center gap-2 font-semibold text-2xl ${
-                  isHomepage
-                    ? sticky
-                      ? "text-dark dark:text-white"
-                      : "text-white"
-                    : "text-dark dark:text-white"
-                }`}
-              >
-                <Icon icon={"ph:house-line-bold"} width={36} height={36} />
-                <span>Beyound</span>
-              </div>
+              {isHomepage && !sticky ? (
+                <Image src="/svg/logo.svg" alt="" width={200} height={66} />
+              ) : (
+                <Image src="/svg/logo-dark.svg" alt="" width={200} height={66} />
+              )}
             </Link>
           </div>
           <div className="flex items-center gap-2 sm:gap-6">
@@ -133,12 +127,12 @@ const Header: React.FC = () => {
             <div>
               <button
                 onClick={() => setNavbarOpen(!navbarOpen)}
-                className={`flex items-center gap-3 p-2 sm:px-5 sm:py-3 rounded-full font-semibold hover:cursor-pointer border duration-300 ${
+                className={`flex items-center gap-3 p-2 sm:px-5 sm:py-3  font-semibold hover:cursor-pointer  duration-300 ${
                   isHomepage
                     ? sticky
                       ? "text-white bg-primary  dark:bg-white dark:text-dark  dark:hover:bg-dark dark:hover:text-white hover:bg-white hover:text-dark"
-                      : "text-dark bg-white border-white dark:text-dark hover:bg-primary hover:text-white"
-                    : "bg-primary text-white  hover:bg-dark hover:text-white dark:bg-white dark:text-dark dark:border-white dark:hover:bg-primary dark:hover:text-white"
+                      : "text-dark  bg-primary  text-white dark:text-dark hover:bg-primary hover:text-white"
+                    : "bg-primary text-white  hover:bg-dark hover:text-white dark:bg-white dark:text-dark dark:hover:bg-primary dark:hover:text-white"
                 }`}
                 aria-label="Toggle mobile menu"
               >

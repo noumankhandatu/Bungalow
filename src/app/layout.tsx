@@ -1,7 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Metadata } from 'next'
 import './globals.css'
 import Header from '@/components/Layout/Header'
 import Footer from '@/components/Layout/Footer'
+import ScrollToTop from '@/components/shared/ScrollToTop'
 import { ThemeProvider } from 'next-themes'
 import NextTopLoader from 'nextjs-toploader';
 import SessionProviderComp from '@/components/nextauth/SessionProvider'
@@ -33,6 +35,7 @@ export default function RootLayout({
             <Toaster richColors position="top-center" />
             {children}
             <Footer />
+            <ScrollToTop />
           </ThemeProvider>
         </SessionProviderComp>
       </body>
