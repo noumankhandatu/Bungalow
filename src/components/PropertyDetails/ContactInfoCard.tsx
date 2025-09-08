@@ -34,7 +34,7 @@ const ContactInfoCard: React.FC<Props> = ({ isSticky = true }) => {
 
   return (
     <div className={`${isSticky ? 'sticky top-36 mb-8 z-1' : 'mb-8'}`}>
-      <div className='rounded-2xl border border-dark/10 dark:border-white/15 p-6 bg-white dark:bg-dark'>
+      <div className='rounded-2xl border border-dark/10 dark:border-white/15 p-6 bg-white dark:bg-dark flex flex-col items-center text-center'>
         <h3 className='text-lg font-semibold text-dark dark:text-white'>Contact Us</h3>
         {loading && (
           <p className='mt-3 text-sm text-dark/60 dark:text-white/60'>Loading...</p>
@@ -43,15 +43,15 @@ const ContactInfoCard: React.FC<Props> = ({ isSticky = true }) => {
           <p className='mt-3 text-sm text-red-500'>{error}</p>
         )}
         {!loading && !error && data && (
-          <div className='mt-4 flex flex-col gap-4'>
+          <div className='mt-4 flex flex-col gap-4 items-center w-full'>
             {data.address && (
-              <div className='flex items-start gap-3'>
+              <div className='flex items-start gap-3 justify-center w-full '>
                 <MapPin className='text-primary mt-0.5' size={20} />
-                <p className='text-sm text-dark dark:text-white'>{data.address}</p>
+                <p className='text-sm text-dark dark:text-white '>{data.address}</p>
               </div>
             )}
             {data.phone && (
-              <div className='flex items-center gap-3'>
+              <div className='flex items-center gap-3 justify-center w-full'>
                 <Phone className='text-primary' size={20} />
                 <a href={`tel:${data.phone}`} className='text-sm text-dark dark:text-white underline-offset-2 hover:underline'>
                   {data.phone}
@@ -59,7 +59,7 @@ const ContactInfoCard: React.FC<Props> = ({ isSticky = true }) => {
               </div>
             )}
             {data.supportEmail && (
-              <div className='flex items-center gap-3'>
+              <div className='flex items-center gap-3 justify-center w-full'>
                 <Mail className='text-primary' size={20} />
                 <a href={`mailto:${data.supportEmail}`} className='text-sm text-dark dark:text-white underline-offset-2 hover:underline'>
                   {data.supportEmail}
@@ -67,7 +67,7 @@ const ContactInfoCard: React.FC<Props> = ({ isSticky = true }) => {
               </div>
             )}
             {data.whatsappContact && (
-              <div className='flex items-center gap-3'>
+              <div className='flex items-center gap-3 justify-center w-full'>
                 <MessageCircle className='text-primary' size={20} />
                 <a
                   href={`https://wa.me/${data.whatsappContact.replace(/\D/g, "")}`}
@@ -87,5 +87,3 @@ const ContactInfoCard: React.FC<Props> = ({ isSticky = true }) => {
 };
 
 export default ContactInfoCard;
-
-

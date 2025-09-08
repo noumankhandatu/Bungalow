@@ -20,7 +20,7 @@ const FeatureList: React.FC<{ items: FeatureItem[] }> = ({ items }) => {
             <Image src={f.iconDark} width={400} height={500} alt="" className='w-8 h-8 dark:block hidden' unoptimized={true} />
           </div>
           <div>
-            <h3 className='text-dark dark:text-white text-xm'>{f.title}</h3>
+            <h4 className='text-dark dark:text-white text-xm'>{f.title}</h4>
             <p className='text-base text-dark/50 dark:text-white/50'>
               {f.description}
             </p>

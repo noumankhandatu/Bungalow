@@ -2,6 +2,61 @@ import Image from "next/image";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import Link from "next/link";
 
+const categoryCards = [
+  {
+    href: "/residential-homes",
+    img: {
+      src: "/images/categories/villas.jpg",
+      alt: "villas",
+      width: 680,
+      height: 386,
+    },
+    colSpan: "lg:col-span-6 col-span-12",
+    title: "Residential Homes",
+    desc:
+      "Experience elegance and comfort with our exclusive luxury villas, designed  for sophisticated living.",
+  },
+  {
+    href: "/luxury-villa",
+    img: {
+      src: "/images/categories/luxury-villa.jpg",
+      alt: "villas",
+      width: 680,
+      height: 386,
+    },
+    colSpan: "lg:col-span-6 col-span-12",
+    title: "Luxury villas",
+    desc:
+      "Experience elegance and comfort with our exclusive luxury villas, designed for sophisticated living.",
+  },
+  {
+    href: "/appartment",
+    img: {
+      src: "/images/categories/appartment.jpg",
+      alt: "villas",
+      width: 320,
+      height: 386,
+    },
+    colSpan: "lg:col-span-3 col-span-6",
+    title: "Appartment",
+    desc:
+      "Experience elegance and comfort with our exclusive luxury villas, designed  for sophisticated living.",
+  },
+  {
+    href: "/lands",
+    img: {
+      src: "/images/categories/office.jpg",
+      alt: "lands",
+      width: 320,
+      height: 386,
+    },
+    colSpan: "lg:col-span-3 col-span-6",
+    title: "Lands",
+    desc:
+      "Explore prime lands available for rent or sale in great locations.",
+  },
+];
+
 const Categories = () => {
   return (
     <section className="relative overflow-hidden ">
@@ -41,122 +96,40 @@ const Categories = () => {
               View properties
             </Link>
           </div>
-          <div className="lg:col-span-6 col-span-12">
-            <div className="relative rounded-2xl overflow-hidden group">
-              <Link href="/residential-homes">
-                <Image
-                  src="/images/categories/villas.jpg"
-                  alt="villas"
-                  width={680}
-                  height={386}
-                  className="w-full"
-                  unoptimized={true}
-                />
-              </Link>
-              <Link href="/residential-homes" className="absolute w-full h-full bg-gradient-to-b from-black/0 to-black/80 top-full flex flex-col justify-between pl-10 pb-10 group-hover:top-0 duration-500">
-                <div className="flex justify-end mt-6 mr-6">
-                  <div className="bg-white text-dark rounded-full w-fit p-4">
-                    <Icon icon="ph:arrow-right" width={24} height={24} />
+          {categoryCards.map((card, idx) => (
+            <div className={card.colSpan} key={card.title + idx}>
+              <div className="relative rounded-2xl overflow-hidden group">
+                <Link href={card.href}>
+                  <Image
+                    src={card.img.src}
+                    alt={card.img.alt}
+                    width={card.img.width}
+                    height={card.img.height}
+                    className="w-full"
+                    unoptimized={true}
+                  />
+                </Link>
+                <Link
+                  href={card.href}
+                  className="absolute w-full h-full bg-gradient-to-b from-black/0 to-black/80 top-full flex flex-col justify-between pl-10 pb-10 group-hover:top-0 duration-500"
+                >
+                  <div className="flex justify-end mt-6 mr-6">
+                    <div className="bg-white text-dark rounded-full w-fit p-4">
+                      <Icon icon="ph:arrow-right" width={24} height={24} />
+                    </div>
                   </div>
-                </div>
-                <div className="flex flex-col gap-2.5">
-                  <h3 className="text-white text-2xl">
-                    Residential Homes
-                  </h3>
-                  <p className="text-white/80 text-base leading-6">
-                    Experience elegance and comfort with our exclusive luxury villas, designed  for sophisticated living.
-                  </p>
-                </div>
-              </Link>
-            </div>
-          </div>
-          <div className="lg:col-span-6 col-span-12">
-            <div className="relative rounded-2xl overflow-hidden group">
-              <Link href="/luxury-villa">
-                <Image
-                  src="/images/categories/luxury-villa.jpg"
-                  alt="villas"
-                  width={680}
-                  height={386}
-                  className="w-full"
-                  unoptimized={true}
-                />
-              </Link>
-              <Link href="/luxury-villa" className="absolute w-full h-full bg-gradient-to-b from-black/0 to-black/80 top-full flex flex-col justify-between pl-10 pb-10 group-hover:top-0 duration-500">
-                <div className="flex justify-end mt-6 mr-6">
-                  <div className="bg-white text-dark rounded-full w-fit p-4">
-                    <Icon icon="ph:arrow-right" width={24} height={24} />
+                  <div className="flex flex-col gap-2.5">
+                    <h3 style={{color:'white'}} className="text-white text-2xl">
+                      {card.title}
+                    </h3>
+                    <p style={{color:'white'}} className="text-white/80 text-base leading-6">
+                      {card.desc}
+                    </p>
                   </div>
-                </div>
-                <div className="flex flex-col gap-2.5">
-                  <h3 className="text-white text-2xl">
-                    Luxury villas
-                  </h3>
-                  <p className="text-white/80 text-base leading-6">
-                    Experience elegance and comfort with our exclusive luxury villas, designed for sophisticated living.
-                  </p>
-                </div>
-              </Link>
+                </Link>
+              </div>
             </div>
-          </div>
-          <div className="lg:col-span-3 col-span-6">
-            <div className="relative rounded-2xl overflow-hidden group">
-              <Link href="/appartment">
-                <Image
-                  src="/images/categories/appartment.jpg"
-                  alt="villas"
-                  width={320}
-                  height={386}
-                  className="w-full"
-                  unoptimized={true}
-                />
-              </Link>
-              <Link href="/appartment" className="absolute w-full h-full bg-gradient-to-b from-black/0 to-black/80 top-full flex flex-col justify-between pl-10 pb-10 group-hover:top-0 duration-500">
-                <div className="flex justify-end mt-6 mr-6">
-                  <div className="bg-white text-dark rounded-full w-fit p-4">
-                    <Icon icon="ph:arrow-right" width={24} height={24} />
-                  </div>
-                </div>
-                <div className="flex flex-col gap-2.5">
-                  <h3 className="text-white text-2xl">
-                    Appartment
-                  </h3>
-                  <p className="text-white/80 text-base leading-6">
-                    Experience elegance and comfort with our exclusive luxury villas, designed  for sophisticated living.
-                  </p>
-                </div>
-              </Link>
-            </div>
-          </div>
-          <div className="lg:col-span-3 col-span-6">
-            <div className="relative rounded-2xl overflow-hidden group">
-              <Link href="/lands">
-                <Image
-                  src="/images/categories/office.jpg"
-                  alt="lands"
-                  width={320}
-                  height={386}
-                  className="w-full"
-                  unoptimized={true}
-                />
-              </Link>
-              <Link href="/lands" className="absolute w-full h-full bg-gradient-to-b from-black/0 to-black/80 top-full flex flex-col justify-between pl-10 pb-10 group-hover:top-0 duration-500">
-                <div className="flex justify-end mt-6 mr-6">
-                  <div className="bg-white text-dark rounded-full w-fit p-4">
-                    <Icon icon="ph:arrow-right" width={24} height={24} />
-                  </div>
-                </div>
-                <div className="flex flex-col gap-2.5">
-                  <h3 className="text-white text-2xl">
-                    Lands
-                  </h3>
-                  <p className="text-white/80 text-base leading-6">
-                    Explore prime lands available for rent or sale in great locations.
-                  </p>
-                </div>
-              </Link>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

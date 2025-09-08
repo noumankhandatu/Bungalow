@@ -1,12 +1,14 @@
+button
+ <Link
+                href="/contactus"
+                className="px-8 py-4  bg-primary text-white duration-300 hover:bg-dark text-white text-base font-semibold rounded-full hover:cursor-pointer"
+              >
+                Get in touch
+              </Link>
+
+              
+
 // my notes
-
-For headings
-
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-
-font-family: "Playfair Display",
-
-
 
 Avenir Book
 

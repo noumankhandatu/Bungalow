@@ -45,9 +45,9 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({ item }) =
           <div className='flex flex-col mobile:flex-row gap-5 mobile:gap-0 justify-between mb-6'>
             <div>
               <Link href={`/properties/${slug}`}>
-                <h3 className='text-xl font-medium text-black dark:text-white duration-300 group-hover:text-primary' title={title}>
+                <h6 className='text-xl font-medium text-black dark:text-white duration-300 group-hover:text-primary' title={title}>
                   {title && title.length > 15 ? `${title.slice(0, 15)}...` : title}
-                </h3>
+                </h6>
               </Link>
               <p className='text-base font-normal text-black/50 dark:text-white/50'>
                 {[city, areaName].filter(Boolean).join(', ')}
