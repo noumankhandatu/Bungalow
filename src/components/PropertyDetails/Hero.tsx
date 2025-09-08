@@ -1,0 +1,87 @@
+"use client";
+import { Icon } from "@iconify/react";
+import React from "react";
+import { SimplifiedPropertyDetails } from "@/../utils/apis/properties";
+
+type Props = {
+  data: SimplifiedPropertyDetails;
+};
+
+const Hero: React.FC<Props> = ({ data }) => {
+  const hasBedrooms = typeof data.bedrooms === "number" ? data.bedrooms > 0 : false;
+  const hasBathrooms = typeof data.bathrooms === "number"
+    ? data.bathrooms > 0
+    : (typeof data.bathrooms === "string" ? (data.bathrooms.trim() !== "" && data.bathrooms.trim() !== "0") : false);
+  const hasGuests = typeof data.maxGuests === "number" ? data.maxGuests > 0 : false;
+  const formattedPrice = ((): string | undefined => {
+    const p = data?.startingPrice;
+    if (p === undefined || p === null || p === "") return undefined;
+    const n = Math.floor(Number(p));
+    if (Number.isNaN(n)) return undefined;
+    return n.toLocaleString();
+  })();
+  return (
+    <div className="grid grid-cols-12 items-end gap-6">
+      <div className="lg:col-span-12 col-span-12">
+        <h1 className="lg:text-52 text-40 font-semibold text-dark dark:text-white">
+          {data.title}
+        </h1>
+        <div className="flex gap-2.5">
+          <Icon
+            icon="ph:map-pin"
+            width={24}
+            height={24}
+            className="text-dark/50 dark:text-white/50"
+          />
+          <p className="text-dark/50 dark:text-white/50 text-xm">
+            {[data.location?.address, data.location?.city]
+              .filter(Boolean)
+              .join(", ")}
+          </p>
+        </div>
+        <div className="flex mt-5">
+          {hasBedrooms && (
+            <div className="flex flex-col gap-2 border-e border-black/10 dark:border-white/20 pr-2 xs:pr-4 mobile:pr-8">
+              <Icon icon={"solar:bed-linear"} width={20} height={20} />
+              <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
+                {data.bedrooms} Bedrooms
+              </p>
+            </div>
+          )}
+          {hasBathrooms && (
+            <div className="flex flex-col gap-2 border-e border-black/10 dark:border-white/20 px-2 xs:px-4 mobile:px-8">
+              <Icon icon={"solar:bath-linear"} width={20} height={20} />
+              <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
+                {data.bathrooms} Bathrooms
+              </p>
+            </div>
+          )}
+          {hasGuests && (
+            <div className="flex flex-col gap-2 pl-2 xs:pl-4 mobile:pl-8">
+              <Icon icon={"ph:users"} width={20} height={20} />
+              <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
+                Guests {data.maxGuests}
+              </p>
+            </div>
+          )}
+        </div>
+        <div className="flex justify-between items-center mt-6">
+          <h3 className="text-xl font-medium">
+            Property details
+          </h3>
+          {formattedPrice ? (
+            <span className="text-lg font-semibold text-primary">
+              Start from ${formattedPrice}
+            </span>
+          ) : (
+            <span className="text-sm font-normal text-primary bg-primary/10 px-3 py-1.5 rounded-full">
+              Contact for pricing
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Hero;

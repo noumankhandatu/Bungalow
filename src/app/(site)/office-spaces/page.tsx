@@ -10,8 +10,8 @@ const page = () => {
     return (
         <>
             <HeroSub
-                title="Office Spaces."
-                description="Experience elegance and comfort with our exclusive luxury  villas, designed for sophisticated living."
+                title="Lands."
+                description="Find lands for rent or sale — ideal for investment or development."
                 badge="Properties"
             />
             <OfficeSpace />

@@ -6,6 +6,7 @@ import Footer from '@/components/Layout/Footer'
 import { ThemeProvider } from 'next-themes'
 import NextTopLoader from 'nextjs-toploader';
 import SessionProviderComp from '@/components/nextauth/SessionProvider'
+import { Toaster } from 'sonner'
 
 const font = Bricolage_Grotesque({ subsets: ["latin"] });
 
@@ -31,6 +32,7 @@ export default function RootLayout({
             enableSystem={true}
             defaultTheme='light'>
             <Header />
+            <Toaster richColors position="top-center" />
             {children}
             <Footer />
           </ThemeProvider>

@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 const GetInTouch: React.FC = () => {
     return (
-        <section>
+        <section className="py-24">
             <div className='container max-w-8xl mx-auto px-5 2xl:px-0'>
                 <div className="relative rounded-t-2xl overflow-hidden">
                     <video
