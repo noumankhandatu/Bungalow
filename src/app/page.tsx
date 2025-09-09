@@ -3,9 +3,11 @@ import Hero from '@/components/Home/Hero'
 import Properties from '@/components/Home/Properties'
 import Services from '@/components/Home/Services'
 import CategoriesCarousel from '@/components/Home/CategoriesCarousel'
-import Testimonial from '@/components/Home/Testimonial'
-import GetInTouch from '@/components/Home/GetInTouch'
-import FAQ from '@/components/Home/FAQs'
+import Collections from '@/components/Home/Collections'
+import PopularAreas from '@/components/Home/PopularAreas'
+// import Testimonial from '@/components/Home/Testimonial'
+// import GetInTouch from '@/components/Home/GetInTouch'
+// import FAQ from '@/components/Home/FAQs'
 
 export default function Home() {
   return (
@@ -14,10 +16,12 @@ export default function Home() {
       <Services />
       <CategoriesCarousel />
       <Properties />
+      <Collections />
+      <PopularAreas />
       {/* <FeaturedProperty /> */}
-      <Testimonial />
-      <GetInTouch />
-      <FAQ />
+      {/* <Testimonial /> */}
+      {/* <GetInTouch /> */}
+      {/* <FAQ /> */}
     </main>
   )
 }
