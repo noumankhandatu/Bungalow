@@ -56,6 +56,7 @@ export type SimplifiedProperty = {
   title: string;
   slug: string;
   imageUrl?: string;
+  imageUrls?: string[];
   price?: string;
   bedrooms?: number;
   bathrooms?: number | string;
@@ -84,6 +85,7 @@ export async function fetchProperties(page = 1, limit = 6): Promise<PropertiesRe
       title,
       slug: p.slug,
       imageUrl,
+      imageUrls: p.imageUrls,
       price: typeof p.price === "number" ? String(p.price) : p.price,
       bedrooms: p.bedrooms,
       bathrooms: p.bathrooms,

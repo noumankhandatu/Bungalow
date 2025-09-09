@@ -42,7 +42,6 @@ const SimilarProperties: React.FC<Props> = ({ propertyId }) => {
   }
 
   if (!items || items.length === 0) return null;
-  console.log(items,'items');
   return (
     <section className='mt-16'>
       <div className='container mx-auto max-w-8xl px-5 2xl:px-0'>

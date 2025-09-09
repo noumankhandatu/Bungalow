@@ -66,9 +66,9 @@ const Hero: React.FC<Props> = ({ data }) => {
           )}
         </div>
         <div className="flex justify-between items-center mt-6">
-          <h3 className="text-xl font-medium">
+          <h4 className="text-xl font-medium">
             Property details
-          </h3>
+          </h4>
           {formattedPrice ? (
             <span className="text-lg font-semibold text-primary">
               Start from ${formattedPrice}

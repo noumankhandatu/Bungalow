@@ -5,6 +5,8 @@ import DynamicPropertyCard from './Card/DynamicPropertyCard'
 import { useEffect, useState } from 'react'
 import { fetchProperties, SimplifiedProperty } from '@/../utils/apis/properties'
 import { useRef } from 'react'
+import ListPropertyRow from './Card/ListPropertyRow'
+import { List } from 'lucide-react'
 
 const Properties: React.FC = () => {
   const [items, setItems] = useState<SimplifiedProperty[]>([])
@@ -14,6 +16,7 @@ const Properties: React.FC = () => {
   const [totalPages, setTotalPages] = useState<number>(1)
   const gridRef = useRef<HTMLDivElement | null>(null)
   const [gridHeight, setGridHeight] = useState<number>(0)
+  const [view, setView] = useState<'grid' | 'list'>('list')
 
   useEffect(() => {
     let mounted = true
@@ -39,7 +42,7 @@ const Properties: React.FC = () => {
 
   return (
     <section>
-      <div className='container max-w-8xl mx-auto px-5 2xl:px-0'>
+      <div className='container max-w-8xl mx-auto px-5 2xl:px-0 pb-24'>
         <div className='mb-16 flex flex-col gap-3 '>
           <div className='flex gap-2.5 items-center justify-center'>
             <span>
@@ -60,6 +63,22 @@ const Properties: React.FC = () => {
           <p className='text-xm font-normal text-black/50 dark:text-white/50 text-center'>
             Curated homes where elegance, style, and comfort unite.
           </p>
+          <div className='flex items-center justify-end gap-2 mt-2'>
+            <button
+              aria-label='Grid view'
+              className={`p-2 rounded-full border border-dark/10 dark:border-white/20 ${view === 'grid' ? 'bg-primary text-white border-primary' : ''}`}
+              onClick={() => setView('grid')}
+            >
+              <Icon icon={'solar:widget-5-linear'} width={18} height={18} className={view === 'grid' ? 'text-white' : 'text-primary'} />
+            </button>
+            <button
+              aria-label='List view'
+              className={`p-2 rounded-full border border-dark/10 dark:border-white/20 ${view === 'list' ? 'bg-primary text-white border-primary' : ''}`}
+              onClick={() => setView('list')}
+            >
+              <List width={18} height={18} className={view === 'list' ? 'text-white' : 'text-primary'} />
+            </button>
+          </div>
         </div>
         {loading && (
           <div style={{ minHeight: gridHeight || undefined }}>
@@ -77,32 +96,65 @@ const Properties: React.FC = () => {
           <p className='text-center text-dark/50 dark:text-white/50'>No properties found.</p>
         )}
         {!loading && !error && items.length > 0 && (
-          <div ref={gridRef} className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10'>
-            {items.map((item) => (
-              <div key={item.id} className=''>
-                <DynamicPropertyCard item={item} />
-              </div>
-            ))}
-          </div>
+          view === 'grid' ? (
+            <div ref={gridRef} className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10'>
+              {items.map((item) => (
+                <div key={item.id} className=''>
+                  <DynamicPropertyCard item={item} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className='flex flex-col gap-8'>
+              {items.map((item) => (
+                <ListPropertyRow key={item.id} item={item} />
+              ))}
+            </div>
+          )
         )}
-        <div className='flex items-center justify-center gap-3 mt-10'>
-          <button
-            className='px-4 py-2 rounded-full border border-dark/10 dark:border-white/20 disabled:opacity-50'
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={page <= 1 || loading}
-          >
-            Prev
-          </button>
-          <span className='text-sm text-dark/60 dark:text-white/60'>
-            Page {page} of {totalPages}
-          </span>
-          <button
-            className='px-4 py-2 rounded-full border border-dark/10 dark:border-white/20 disabled:opacity-50'
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            disabled={page >= totalPages || loading}
-          >
-            Next
-          </button>
+        <div className='flex items-center justify-end mt-10'>
+          <nav className='inline-flex items-center gap-2 text-sm' aria-label='Pagination'>
+            <button
+              className='px-3 py-1.5 rounded-md border border-dark/10 dark:border-white/20 disabled:opacity-40'
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={page <= 1 || loading}
+            >
+              Previous
+            </button>
+            {(() => {
+              const items: React.ReactNode[] = []
+              const makeBtn = (p: number, key?: string): React.ReactNode => (
+                <button
+                  key={key || p}
+                  aria-current={p === page ? 'page' : undefined}
+                  onClick={() => setPage(p)}
+                  disabled={loading}
+                  className={`min-w-8 h-8 px-2 rounded-md border border-dark/10 dark:border-white/20 ${p === page ? 'bg-primary text-white border-primary' : ''}`}
+                >
+                  {p}
+                </button>
+              )
+              const makeEllipsis = (key: string): React.ReactNode => (
+                <span key={key} className='px-1 text-dark/50 dark:text-white/50'>…</span>
+              )
+              const showRange = 1
+              const left = Math.max(2, page - showRange)
+              const right = Math.min(totalPages - 1, page + showRange)
+              items.push(makeBtn(1, 'first'))
+              if (left > 2) items.push(makeEllipsis('l'))
+              for (let i = left; i <= right; i++) items.push(makeBtn(i))
+              if (right < totalPages - 1) items.push(makeEllipsis('r'))
+              if (totalPages > 1) items.push(makeBtn(totalPages, 'last'))
+              return items
+            })()}
+            <button
+              className='px-3 py-1.5 rounded-md border border-dark/10 dark:border-white/20 disabled:opacity-40'
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={page >= totalPages || loading}
+            >
+              Next
+            </button>
+          </nav>
         </div>
       </div>
     </section>
