@@ -2,6 +2,8 @@ import { NavLinks } from '@/types/navlink'
 
 export const navLinks: NavLinks[] = [
   { label: 'Home', href: '/' },
-  { label: 'Properties', href: '/properties' },
-  { label: 'Contact', href: '/contactus' },
+  { label: 'Villa Rentals', href: '/properties' },
+  { label: 'Discover', href: '/properties' },
+  { label: 'Concierge-service', href: '/contactus' },
+  { label: 'Contact Us', href: '/contactus' },
 ]
