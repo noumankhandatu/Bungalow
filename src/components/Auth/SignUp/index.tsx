@@ -4,19 +4,21 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import SocialSignUp from "../SocialSignUp";
 import Logo from "@/components/Layout/Header/BrandLogo/Logo";
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import AuthDialogContext from "@/app/context/AuthDialogContext";
-const SignUp = ({ signUpOpen }: { signUpOpen?: any }) => {
+interface SignUpProps {
+  signUpOpen?: (open: boolean) => void;
+}
+
+const SignUp = ({ signUpOpen }: SignUpProps) => {
   const router = useRouter();
-  const [loading, setLoading] = useState(false);
   const authDialog = useContext(AuthDialogContext);
 
-  const handleSubmit = (e: any) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    setLoading(true);
-    const data = new FormData(e.currentTarget);
-    const value = Object.fromEntries(data.entries());
+    const formData = new FormData(e.currentTarget);
+    const value = Object.fromEntries(formData.entries());
     const finalData = { ...value };
 
     fetch("/api/register", {
@@ -27,17 +29,15 @@ const SignUp = ({ signUpOpen }: { signUpOpen?: any }) => {
       body: JSON.stringify(finalData),
     })
       .then((res) => res.json())
-      .then((data) => {
+      .then(() => {
         toast.success("Successfully registered");
-        setLoading(false);
         router.push("/");
       })
       .catch((err) => {
         toast.error(err.message);
-        setLoading(false);
       });
     setTimeout(() => {
-      signUpOpen(false);
+      signUpOpen?.(false);
     }, 1200);
     authDialog?.setIsUserRegistered(true);
 

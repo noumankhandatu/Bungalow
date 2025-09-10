@@ -51,7 +51,7 @@ const Footer = () => {
             </p>
           </div>
           <div className="flex items-center gap-6">
-            {socialLinks.map((item, idx) => (
+            {socialLinks.map((item) => (
               <Link href={item.href} key={item.icon} aria-label={item.label}>
                 <Icon icon={item.icon} width={24} height={24} className="text-white hover:text-primary duration-300" />
               </Link>
@@ -69,11 +69,11 @@ const Footer = () => {
                 Get In Touch
               </Link>
             </div>
-            {footerColumns.map((col, idx) => (
-              <div className={col.className} key={idx}>
+            {footerColumns.map((col, index) => (
+              <div className={col.className} key={index}>
                 <div className="flex flex-col gap-4 w-fit">
-                  {FooterLinks.slice(col.start, col.end).map((item, index) => (
-                    <div key={index}>
+                  {FooterLinks.slice(col.start, col.end).map((item, itemIndex) => (
+                    <div key={itemIndex}>
                       <Link href={item.href} className="text-white/40 text-xm hover:text-white">
                         {item.label}
                       </Link>
@@ -89,8 +89,8 @@ const Footer = () => {
             ©2025 Beyond - Design & Developed by <Link href="https://getnextjstemplates.com/" className="hover:text-primary" target="_blanck">GetNextJs Templates</Link>
           </p>
           <div className="flex gap-8 items-center">
-            {legalLinks.map((item, idx) => (
-              <Link href={item.href} className="text-white/40 hover:text-primary text-sm" key={idx}>
+            {legalLinks.map((item, index) => (
+              <Link href={item.href} className="text-white/40 hover:text-primary text-sm" key={index}>
                 {item.label}
               </Link>
             ))}

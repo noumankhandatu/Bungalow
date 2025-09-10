@@ -4,10 +4,7 @@ import Link from 'next/link'
 import { SimplifiedProperty } from '@/../utils/apis/properties'
 
 const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({ item }) => {
-  const { title, slug, imageUrl, price, bedrooms, bathrooms, maxGuests, city, areaName } = item
-  const formattedPrice = typeof price !== 'undefined' && price !== null && price !== ''
-    ? Math.floor(Number(price)).toLocaleString()
-    : undefined
+  const { title, slug, imageUrl, bedrooms, bathrooms, maxGuests, city, areaName } = item
   const hasBedrooms = typeof bedrooms === 'number' ? bedrooms > 0 : false
   const hasBathrooms = typeof bathrooms === 'number'
     ? bathrooms > 0

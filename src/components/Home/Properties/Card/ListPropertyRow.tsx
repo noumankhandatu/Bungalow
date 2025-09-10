@@ -12,7 +12,7 @@ type Props = { item: SimplifiedProperty }
 const ListPropertyRow: React.FC<Props> = ({ item }) => {
   const { title, slug, imageUrl, imageUrls, bedrooms, bathrooms, maxGuests, city, areaName, description, amenities } = item
 
-  const [api, setApi] = useState<CarouselApi | null>(null)
+  const [, setApi] = useState<CarouselApi | null>(null)
   // Remove selectedIndex and slideCount, and related logic for dots
 
   // const formattedPrice = typeof price !== 'undefined' && price !== null && price !== ''

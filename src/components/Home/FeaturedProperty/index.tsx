@@ -8,41 +8,29 @@ import {
   CarouselContent,
   CarouselItem,
   type CarouselApi,
-  CarouselPrevious,
-  CarouselNext,
 } from "@/components/ui/carousel";
 import { fetchProperties, SimplifiedProperty } from "@/../utils/apis/properties";
 
 const FeaturedProperty: React.FC = () => {
   const [api, setApi] = React.useState<CarouselApi | undefined>(undefined);
   const [current, setCurrent] = React.useState(0);
-  const [count, setCount] = React.useState(0);
   const [items, setItems] = React.useState<SimplifiedProperty[]>([]);
-  const [loading, setLoading] = React.useState<boolean>(true);
 
   React.useEffect(() => {
     fetchProperties(1, 6)
-      .then((res) => setItems(res.items))
-      .finally(() => setLoading(false));
+      .then((res) => setItems(res.items));
   }, []);
 
   React.useEffect(() => {
     if (!api) {
       return;
     }
-    setCount(api.scrollSnapList().length);
     setCurrent(api.selectedScrollSnap() + 1);
 
     api.on("select", () => {
       setCurrent(api.selectedScrollSnap() + 1);
     });
   }, [api]);
-
-  const handleDotClick = (index: number) => {
-    if (api) {
-      api.scrollTo(index);
-    }
-  };
 
 
   return (
@@ -68,7 +56,7 @@ const FeaturedProperty: React.FC = () => {
                       >
                         <InnerImageCarousel
                           title={item.title}
-                          images={([item.imageUrl, ...(((item as any).imageUrls as string[] | undefined) || [])]
+                          images={([item.imageUrl, ...((item as SimplifiedProperty & { imageUrls?: string[] }).imageUrls || [])]
                             .filter(Boolean) as string[])}
                         />
                       </div>

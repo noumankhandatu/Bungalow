@@ -98,7 +98,10 @@ export default function LocationModal(props: LocationModalProps): JSX.Element | 
           <GoogleMapWithMarkers
             className="absolute inset-0"
             markers={areas.filter(a => a.lat && a.lng).map(a => ({ lat: a.lat as number, lng: a.lng as number, title: a.name }))}
-            center={(areas.find(a => a.lat && a.lng) ? { lat: areas.find(a => a.lat && a.lng)!.lat as number, lng: areas.find(a => a.lat && a.lng)!.lng as number } : undefined) as any}
+            center={(() => {
+              const areaWithCoords = areas.find(a => a.lat && a.lng);
+              return areaWithCoords ? { lat: areaWithCoords.lat as number, lng: areaWithCoords.lng as number } : undefined;
+            })()}
             zoom={11}
           />
         </div>
