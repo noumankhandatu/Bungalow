@@ -24,8 +24,8 @@ const Amenities: React.FC<{ items: Amenity[] }> = ({ items }) => {
   };
 
   return (
-    <div className="py-8 mt-8 border-t border-dark/5 dark:border-white/15">
-      <h3 className='text-xl font-medium'>What this property offers</h3>
+    <div className="py-8 my-8">
+      <h3 className='text-xl font-medium'>Features</h3>
       <div className="grid grid-cols-2 md:grid-cols-3 mt-5 gap-6">
         {items.map((a) => {
           const LucideIcon = getIconComponent(a.icon);

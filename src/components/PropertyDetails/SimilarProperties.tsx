@@ -43,16 +43,16 @@ const SimilarProperties: React.FC<Props> = ({ propertyId }) => {
 
   if (!items || items.length === 0) return null;
   return (
-    <section className='mt-16'>
+    <section className='mt-16 py-8 my-8'>
       <div className='container mx-auto max-w-8xl px-5 2xl:px-0'>
         <div className='mb-6 flex items-center justify-between'>
-          <h3 className='text-2xl font-semibold text-dark dark:text-white'>Similar Properties</h3>
+          <h3 className='text-2xl font-semibold text-dark dark:text-white'>You May Also Like</h3>
         </div>
         <div className='relative'>
           <Carousel className='w-full' opts={{ align: "start", loop: true }}>
             <CarouselContent className='-ml-4'>
               {items.map((item) => (
-                <CarouselItem key={item.id} className='pl-4 basis-full sm:basis-1/2 lg:basis-1/2'>
+                <CarouselItem key={item.id} className='pl-4 basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/3'>
                   <DynamicPropertyCard item={item} />
                 </CarouselItem>
               ))}

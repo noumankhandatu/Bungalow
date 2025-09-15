@@ -34,7 +34,7 @@ const ContactInfoCard: React.FC<Props> = ({ isSticky = true }) => {
 
   return (
     <div className={`${isSticky ? 'sticky top-36 mb-8 z-1' : 'mb-8'}`}>
-      <div className='rounded-2xl border border-dark/10 dark:border-white/15 p-6 bg-white dark:bg-dark flex flex-col items-center text-center'>
+      <div className=' border border-dark/10 dark:border-white/15 p-6 bg-white dark:bg-dark flex flex-col items-center text-center'>
         <h3 className='text-lg font-semibold text-dark dark:text-white'>Contact Us</h3>
         {loading && (
           <p className='mt-3 text-sm text-dark/60 dark:text-white/60'>Loading...</p>
