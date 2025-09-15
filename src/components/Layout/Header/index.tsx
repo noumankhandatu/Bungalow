@@ -94,7 +94,7 @@ const Header: React.FC = () => {
                 <Link
                   key={`${item.href}-${item.label}`}
                   href={item.href}
-                  className={`text-sm font-medium transition-colors ${baseColor} hover:text-primary ${active ? "text-primary" : ""}`}
+                  className={`text-sm w font-medium transition-colors ${baseColor} hover:text-primary ${active ? "text-primary" : ""}`}
                 >
                   {item.label}
                 </Link>
@@ -128,7 +128,7 @@ const Header: React.FC = () => {
             <div className={`hidden md:block`}>
               <Link
                 href={`tel:${contactInfo?.phone || "+1-212-456-789"}`}
-                className={`text-base text-inherit flex items-center gap-2 border-r pr-6 ${
+                className={`text-base text-inherit flex items-center gap-2 border-r pr-6 w ${
                   isHomepage
                     ? sticky
                       ? "text-dark dark:text-white hover:text-primary border-dark dark:border-white"
@@ -136,7 +136,7 @@ const Header: React.FC = () => {
                     : "text-dark hover:text-primary"
                 }`}
               >
-                <Icon icon={"ph:phone-bold"} width={24} height={24} />
+                <Icon className="w" icon={"ph:phone-bold"} width={24} height={24} />
                 {contactInfo?.phone || "+1-212-456-789"}
               </Link>
             </div>
