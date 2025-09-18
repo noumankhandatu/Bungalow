@@ -4,6 +4,6 @@ export const navLinks: NavLinks[] = [
   { label: 'Home', href: '/' },
   { label: 'Villa Rentals', href: '/properties' },
   { label: 'Discover', href: '/properties' },
-  { label: 'Concierge-service', href: '/contactus' },
+  { label: 'Concierge-service', href: '/concierge-service' },
   { label: 'Contact Us', href: '/contactus' },
 ]

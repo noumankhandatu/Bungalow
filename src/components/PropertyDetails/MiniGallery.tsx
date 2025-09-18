@@ -11,7 +11,13 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
   const [startIndex, setStartIndex] = useState<number>(0);
 
   const hasAtLeastOne = images && images.length > 0;
-  const previewImages = useMemo(() => images.slice(0, 4), [images]);
+  const previewImages = useMemo(() => {
+    if (images.length <= 8) return images;
+    
+    // Create a shuffled copy of all images
+    const shuffled = [...images].sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, 8);
+  }, [images]);
 
   if (!hasAtLeastOne) return null;
 
@@ -21,59 +27,24 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
   };
 
   const GridAuto: React.FC = () => {
-    const count = previewImages.length;
-    if (count >= 4) {
-      return (
-        <div className="grid grid-cols-3 grid-rows-2 gap-4 h-[520px] md:h-[480px]">
-          <button onClick={() => openAt(0)} className="relative w-full h-full overflow-hidden rounded-2xl">
-            <Image src={previewImages[0]} alt="Preview 1" fill className="object-cover" unoptimized />
-          </button>
-          <button onClick={() => openAt(1)} className="relative w-full h-full overflow-hidden rounded-2xl">
-            <Image src={previewImages[1]} alt="Preview 2" fill className="object-cover" unoptimized />
-          </button>
-          <button onClick={() => openAt(3)} className="relative w-full h-full row-span-2 overflow-hidden rounded-2xl">
-            <Image src={previewImages[3]} alt="Preview 4" fill className="object-cover" unoptimized />
-          </button>
-          <button onClick={() => openAt(2)} className="relative w-full h-full col-span-2 overflow-hidden rounded-2xl">
-            <Image src={previewImages[2]} alt="Preview 3" fill className="object-cover" unoptimized />
-          </button>
-        </div>
-      );
-    }
-    if (count === 3) {
-      return (
-        <div className="grid grid-cols-3 gap-4">
-          {previewImages.map((src, idx) => (
-            <button key={idx} onClick={() => openAt(idx)} className="relative w-full aspect-square overflow-hidden rounded-2xl">
-              <Image src={src} alt={`Preview ${idx + 1}`} fill className="object-cover" unoptimized />
-            </button>
-          ))}
-        </div>
-      );
-    }
-    if (count === 2) {
-      return (
-        <div className="grid grid-cols-2 gap-4">
-          {previewImages.map((src, idx) => (
-            <button key={idx} onClick={() => openAt(idx)} className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl">
-              <Image src={src} alt={`Preview ${idx + 1}`} fill className="object-cover" unoptimized />
-            </button>
-          ))}
-        </div>
-      );
-    }
     return (
-      <div>
-        <button onClick={() => openAt(0)} className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl">
-          <Image src={previewImages[0]} alt="Preview" fill className="object-cover" unoptimized />
-        </button>
+      <div className="grid grid-cols-4 gap-4">
+        {previewImages.map((src, idx) => (
+          <button 
+            key={idx} 
+            onClick={() => openAt(idx)} 
+            className="relative w-full aspect-[4/3] overflow-hidden rounded-lg"
+          >
+            <Image src={src} alt={`Gallery ${idx + 1}`} fill className="object-cover" unoptimized />
+          </button>
+        ))}
       </div>
     );
   };
 
   return (
     <section className="mt-10">
-      <h3 className="text-lg font-semibold text-dark dark:text-white mb-4">Gallery</h3>
+      <h3 className="text-lg font-semibold text-dark dark:text-white mb-4 text-center mb-10 mt-10">Gallery</h3>
       <GridAuto />
 
       {isOpen && (

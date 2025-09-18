@@ -8,15 +8,16 @@ import {
 import Hero from "@/components/PropertyDetails/Hero";
 import Gallery from "@/components/PropertyDetails/Gallery";
 import Amenities from "@/components/PropertyDetails/Amenities";
-import FeatureList, {
-  FeatureItem,
-} from "@/components/PropertyDetails/FeatureList";
 import StateMessage from "@/components/PropertyDetails/StateMessage";
 import GoogleMapLink from "@/components/PropertyDetails/GoogleMapLink";
 import ContactInfoCard from "@/components/PropertyDetails/ContactInfoCard";
 import BookingRequestCard from "@/components/PropertyDetails/BookingRequestCard";
 import SimilarProperties from "@/components/PropertyDetails/SimilarProperties";
 import MiniGallery from "@/components/PropertyDetails/MiniGallery";
+import Description from "@/components/PropertyDetails/Description";
+import Rates from "@/components/PropertyDetails/Rates";
+import Conciergerie from "@/components/PropertyDetails/Conciergerie";
+import PropertyTabs from "@/components/PropertyDetails/PropertyTabs";
 
 export default function Details() {
   const { slug } = useParams();
@@ -41,60 +42,75 @@ export default function Details() {
       <StateMessage type="error" message={error || "Property not found"} />
     );
 
-  const features: FeatureItem[] = [
-    {
-      iconLight: "/images/SVGs/property-details.svg",
-      iconDark: "/images/SVGs/property-details-white.svg",
-      title: "Property details",
-      description: "One of the few homes in the area with a private pool.",
-    },
-    {
-      iconLight: "/images/SVGs/smart-home-access.svg",
-      iconDark: "/images/SVGs/smart-home-access-white.svg",
-      title: "Smart home access",
-      description: "Easily check yourself in with a modern keypad system.",
-    },
-    {
-      iconLight: "/images/SVGs/energyefficient.svg",
-      iconDark: "/images/SVGs/energyefficient-white.svg",
-      title: "Energy efficient",
-      description: "Built in 2025 with sustainable and smart-home features.",
-    },
-  ];
+  const descriptionImage = (() => {
+    const imgs = Array.isArray(data.imageUrls)
+      ? ((data.imageUrls as (string | undefined)[]).filter(Boolean) as string[])
+      : [];
+    if (imgs.length === 0) return undefined;
+    const picks: string[] = [];
+    // last
+    picks.push(imgs[imgs.length - 1]);
+    // second last if exists
+    if (imgs.length >= 2) picks.push(imgs[imgs.length - 2]);
+    // a random one
+    if (imgs.length >= 3)
+      picks.push(imgs[Math.floor(Math.random() * imgs.length)]);
+    return picks[Math.floor(Math.random() * picks.length)];
+  })();
 
   return (
-    <section className="!pt-44 pb-20 relative">
+    <section className="pb-20 relative">
+      <GoogleMapLink
+        lat={data.location?.lat}
+        lng={data.location?.lng}
+        fallbackUrl={data.location?.mapUrl}
+      />
       <div className="container mx-auto max-w-8xl px-5 2xl:px-0">
         <Gallery images={data.imageUrls} title={data.title} />
 
         <div className="grid grid-cols-12 gap-8 mt-10">
           <div className="lg:col-span-8 col-span-12">
             <Hero data={data} />
-
-            <FeatureList items={features} />
-            <div className="flex flex-col gap-5">
-              <p className="text-dark dark:text-white text-xm ">
-                {data.description || "No description available."}
-              </p>
+            <PropertyTabs />
+            <div id="description-section">
+              <Description
+                text={data.description}
+                imageSrc={descriptionImage}
+                imageAlt={data.title}
+              />
             </div>
-            <MiniGallery images={data.imageUrls} />
-            <Amenities items={data.amenities || []} />
-            <GoogleMapLink
-              lat={data.location?.lat}
-              lng={data.location?.lng}
-              fallbackUrl={data.location?.mapUrl}
-            />
-            <SimilarProperties propertyId={data.id} />
+            <div id="features-section">
+              <Amenities items={data.amenities || []} />
+            </div>
+            <div id="rates-section">
+              <Rates />
+            </div>
           </div>
           <div className="lg:col-span-4 col-span-12">
             <div className="sticky top-36">
-              <BookingRequestCard isSticky={false} maxRooms={data.bedrooms || 1} maxGuests={data.maxGuests || 1} propertyId={data.id} totalPrice={data.startingPrice} />
+              <BookingRequestCard
+                isSticky={false}
+                maxRooms={data.bedrooms || 1}
+                maxGuests={data.maxGuests || 1}
+                propertyId={data.id}
+                totalPrice={data.startingPrice}
+              />
               <div className="mt-6">
                 <ContactInfoCard isSticky={false} />
               </div>
             </div>
           </div>
         </div>
+      </div>
+      <div className="container mx-auto max-w-8xl px-5 2xl:px-0">
+        <div id="details-section">
+          <Conciergerie />
+        </div>
+        <div id="gallery-section">
+          <MiniGallery images={data.imageUrls} />
+        </div>
+
+        <SimilarProperties propertyId={data.id} />
       </div>
     </section>
   );
