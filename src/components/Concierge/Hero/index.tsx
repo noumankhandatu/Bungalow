@@ -10,11 +10,11 @@ interface ConciergeHeroProps {
   alt?: string;
 }
 
-export default function ConciergeHero({ 
-  title, 
-  subtitle, 
+export default function ConciergeHero({
+  title,
+  subtitle,
   backgroundImage = "/all/concerge-bg.svg",
-  alt = "Hero background"
+  alt = "Hero background",
 }: ConciergeHeroProps) {
   return (
     <section className="relative min-h-[60vh] flex items-center">
@@ -28,11 +28,17 @@ export default function ConciergeHero({
 
       <div className="relative z-10 container max-w-8xl mx-auto px-5 2xl:px-0 pt-36 md:pt-52 pb-16 md:pb-24">
         <div className="text-white text-center max-w-5xl mx-auto">
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight w">
+          <h1
+            className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight w"
+            style={{ color: "white" }}
+          >
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-4 text-white/85 text-base md:text-lg w">
+            <p
+              className="mt-4 text-white/85 text-base md:text-lg w"
+              style={{ color: "white" }}
+            >
               {subtitle}
             </p>
           )}
@@ -41,5 +47,3 @@ export default function ConciergeHero({
     </section>
   );
 }
-
-

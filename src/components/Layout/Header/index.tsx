@@ -81,24 +81,39 @@ const Header: React.FC = () => {
               {isHomepage && !sticky ? (
                 <Image src="/svg/logo.svg" alt="" width={200} height={66} />
               ) : (
-                <Image src="/svg/logo-dark.svg" alt="" width={200} height={66} />
+                <Image
+                  src="/svg/logo-dark.svg"
+                  alt=""
+                  width={200}
+                  height={66}
+                />
               )}
             </Link>
           </div>
           {/* Centered desktop navigation */}
           <div className="hidden lg:flex items-center justify-center gap-8">
             {navLinks.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`/${item.label.toLowerCase().replace(/\s+/g, '-')}`)
-              const baseColor = isHomepage ? (sticky ? "text-dark dark:text-white" : "text-white") : "text-dark dark:text-white"
+              const active =
+                pathname === item.href ||
+                pathname.startsWith(
+                  `/${item.label.toLowerCase().replace(/\s+/g, "-")}`
+                );
+              const baseColor = isHomepage
+                ? sticky
+                  ? "text-dark dark:text-white"
+                  : "text-white"
+                : "text-dark dark:text-white";
               return (
                 <Link
                   key={`${item.href}-${item.label}`}
                   href={item.href}
-                  className={`text-sm w font-medium transition-colors ${baseColor} hover:text-primary ${active ? "text-primary" : ""}`}
+                  className={`text-sm w font-medium transition-colors ${baseColor} hover:text-primary ${
+                    active ? "text-primary" : ""
+                  }`}
                 >
                   {item.label}
                 </Link>
-              )
+              );
             })}
           </div>
           <div className="flex items-center gap-2 sm:gap-6">
@@ -136,7 +151,12 @@ const Header: React.FC = () => {
                     : "text-dark hover:text-primary"
                 }`}
               >
-                <Icon className="w" icon={"ph:phone-bold"} width={24} height={24} />
+                <Icon
+                  className="w"
+                  icon={"ph:phone-bold"}
+                  width={24}
+                  height={24}
+                />
                 {contactInfo?.phone || "+1-212-456-789"}
               </Link>
             </div>

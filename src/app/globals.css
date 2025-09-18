@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-@import 'tailwindcss';
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+@import "tailwindcss";
 @plugin 'tailwindcss-animate';
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -7,7 +7,7 @@
 /* Local font: Avenir Book */
 @font-face {
   font-family: "Avenir Book";
-  src: url('/font/Avenir-Book.ttf') format('truetype');
+  src: url("/font/Avenir-Book.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -30,9 +30,11 @@
   --color-white: #ffffff;
 
   /* Shadow */
-  --shadow-3xl: 0px 4px 6px -2px #0000000D, 0px 10px 15px -3px #0000001A;
+  --shadow-3xl: 0px 4px 6px -2px #0000000d, 0px 10px 15px -3px #0000001a;
   --shadow-auth: 0 20px 25px -5px #0000001a;
-  --shadow-dark-auth: rgba(255, 255, 255, 0.1) 0px 12px 28px 0px, rgba(255, 255, 255, 0.1) 0px 2px 4px 0px, rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset;
+  --shadow-dark-auth: rgba(255, 255, 255, 0.1) 0px 12px 28px 0px,
+    rgba(255, 255, 255, 0.1) 0px 2px 4px 0px,
+    rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset;
 
   /* font size */
   --text-xm: 1.125rem;
@@ -74,33 +76,94 @@
 
 /* Base typography */
 body {
-  font-family: "Avenir Book", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
-    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  font-family: "Avenir Book", ui-sans-serif, system-ui, -apple-system, Segoe UI,
+    Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", sans-serif;
 }
 
 /* Headings (H1–H6) per provided spec */
-.heading-1, .h1 { @apply font-semibold text-[96px] leading-[1.2] tracking-[-0.02em]; font-family: "Playfair Display", serif; }
-.heading-2, .h2 { @apply font-semibold text-[52px] leading-[1.2] tracking-[-0.02em]; font-family: "Playfair Display", serif; }
-.heading-3, .h3 { @apply font-semibold text-[40px] leading-[1.2] tracking-[-0.02em]; font-family: "Playfair Display", serif; }
-.heading-4, .h4 { @apply font-semibold text-[32px] leading-[1.2] tracking-[-0.02em]; font-family: "Playfair Display", serif; }
-.heading-5, .h5 { @apply font-semibold text-[24px] leading-[1.2] tracking-[-0.02em]; font-family: "Playfair Display", serif; }
-.heading-6, .h6 { @apply font-semibold text-[20px] leading-[1.2] tracking-[-0.02em]; font-family: "Playfair Display", serif; }
+.heading-1,
+.h1 {
+  @apply font-semibold text-[96px] leading-[1.2] tracking-[-0.02em];
+  font-family: "Playfair Display", serif;
+}
+.heading-2,
+.h2 {
+  @apply font-semibold text-[52px] leading-[1.2] tracking-[-0.02em];
+  font-family: "Playfair Display", serif;
+}
+.heading-3,
+.h3 {
+  @apply font-semibold text-[40px] leading-[1.2] tracking-[-0.02em];
+  font-family: "Playfair Display", serif;
+}
+.heading-4,
+.h4 {
+  @apply font-semibold text-[32px] leading-[1.2] tracking-[-0.02em];
+  font-family: "Playfair Display", serif;
+}
+.heading-5,
+.h5 {
+  @apply font-semibold text-[24px] leading-[1.2] tracking-[-0.02em];
+  font-family: "Playfair Display", serif;
+}
+.heading-6,
+.h6 {
+  @apply font-semibold text-[20px] leading-[1.2] tracking-[-0.02em];
+  font-family: "Playfair Display", serif;
+}
 
-h1 { @apply font-semibold text-[96px] leading-[1.2] tracking-[-0.02em] text-dark dark:text-white; font-family: "Playfair Display", serif; }
-h2 { @apply font-semibold text-[52px] leading-[1.2] tracking-[-0.02em] text-dark dark:text-white; font-family: "Playfair Display", serif; }
-h3 { @apply font-semibold text-[40px] leading-[1.2] tracking-[-0.02em] text-dark dark:text-white; font-family: "Playfair Display", serif; }
-h4 { @apply font-semibold text-[32px] leading-[1.2] tracking-[-0.02em] text-dark dark:text-white; font-family: "Playfair Display", serif; }
-h5 { @apply font-semibold text-[24px] leading-[1.2] tracking-[-0.02em] text-dark dark:text-white; font-family: "Playfair Display", serif; }
-h6 { @apply font-semibold text-[20px] leading-[1.2] tracking-[-0.02em] text-dark dark:text-white; font-family: "Playfair Display", serif; }
+h1 {
+  @apply font-semibold text-[96px] leading-[1.2] tracking-[-0.02em] text-dark dark:text-white;
+  font-family: "Playfair Display", serif;
+}
+h2 {
+  @apply font-semibold text-[52px] leading-[1.2] tracking-[-0.02em] text-dark dark:text-white;
+  font-family: "Playfair Display", serif;
+}
+h3 {
+  @apply font-semibold text-[40px] leading-[1.2] tracking-[-0.02em] text-dark dark:text-white;
+  font-family: "Playfair Display", serif;
+}
+h4 {
+  @apply font-semibold text-[32px] leading-[1.2] tracking-[-0.02em] text-dark dark:text-white;
+  font-family: "Playfair Display", serif;
+}
+h5 {
+  @apply font-semibold text-[24px] leading-[1.2] tracking-[-0.02em] text-dark dark:text-white;
+  font-family: "Playfair Display", serif;
+}
+h6 {
+  @apply font-semibold text-[20px] leading-[1.2] tracking-[-0.02em] text-dark dark:text-white;
+  font-family: "Playfair Display", serif;
+}
 
 /* Body copy */
-.body-xl   { @apply font-normal text-[96px] leading-[1.4]; letter-spacing: -0.1px; }
-.body-lg   { @apply font-medium text-[20px] leading-[1.4]; letter-spacing: -0.1px; }
-.body-md   { @apply font-medium text-[18px] leading-[1.4]; letter-spacing: -0.1px; }
-.body-base { @apply font-normal text-[16px] leading-[1.4]; letter-spacing: -0.1px; }
-.body-sm   { @apply font-semibold text-[14px] leading-[1.4]; letter-spacing: -0.1px; }
+.body-xl {
+  @apply font-normal text-[96px] leading-[1.4];
+  letter-spacing: -0.1px;
+}
+.body-lg {
+  @apply font-medium text-[20px] leading-[1.4];
+  letter-spacing: -0.1px;
+}
+.body-md {
+  @apply font-medium text-[18px] leading-[1.4];
+  letter-spacing: -0.1px;
+}
+.body-base {
+  @apply font-normal text-[16px] leading-[1.4];
+  letter-spacing: -0.1px;
+}
+.body-sm {
+  @apply font-semibold text-[14px] leading-[1.4];
+  letter-spacing: -0.1px;
+}
 
-p { @apply font-normal text-[16px] leading-[1.4] text-dark dark:text-white; letter-spacing: -0.1px; }
+p {
+  @apply font-normal text-[16px] leading-[1.4] text-dark dark:text-white;
+  letter-spacing: -0.1px;
+}
 
 html {
   scroll-behavior: smooth;
@@ -119,9 +182,8 @@ html {
   /* Firefox */
 }
 
-
-
-.blog-details p, .blog-details hr {
+.blog-details p,
+.blog-details hr {
   @apply mb-8;
 }
 
@@ -142,7 +204,7 @@ html {
 }
 
 .blog-details ol li {
-  @apply mb-0
+  @apply mb-0;
 }
 
 .blog-details h1 {
@@ -162,13 +224,9 @@ html {
 }
 
 .blog-details hr {
-  @apply border-white
+  @apply border-white;
 }
 
 .blog-details p {
-  @apply text-dark dark:text-white text-xm leading-[1.2]
-}
-
-.w{
-  color: #ffffff !important;
+  @apply text-dark dark:text-white text-xm leading-[1.2];
 }

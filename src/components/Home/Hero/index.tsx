@@ -9,8 +9,7 @@ import { format } from "date-fns";
 import LocationModal from "@/components/shared/LocationModal";
 import Link from "next/link";
 
-const HERO_BG_IMAGE =
-  "/all/bgimage.jpg";
+const HERO_BG_IMAGE = "/all/bgimage.jpg";
 
 const Hero: React.FC = () => {
   const [startDate, setStartDate] = useState<Date>(new Date());
@@ -83,10 +82,16 @@ const Hero: React.FC = () => {
       <div className="relative min-h-screen flex flex-col justify-center">
         <div className="container max-w-8xl mx-auto px-5 2xl:px-0 pt-32 md:pt-60 md:pb-68">
           <div className="relative z-10 text-white dark:text-dark text-center flex flex-col items-center">
-            <p className="text-inherit text-xm font-medium w">
+            <p
+              style={{ color: "white" }}
+              className="text-inherit text-xm font-medium w"
+            >
               Palm springs, CA
             </p>
-            <h1 className="text-inherit text-6xl sm:text-9xl font-semibold -tracking-wider mt-4 mb-6 w">
+            <h1
+              style={{ color: "white" }}
+              className="text-white text-6xl sm:text-9xl font-semibold -tracking-wider mt-4 mb-6"
+            >
               Futuristic <br /> Haven
             </h1>
 
