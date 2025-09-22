@@ -18,7 +18,6 @@ import Description from "@/components/PropertyDetails/Description";
 import Rates from "@/components/PropertyDetails/Rates";
 import Availability from "@/components/PropertyDetails/Availability";
 import PolicyAndNotes from "@/components/PropertyDetails/PolicyAndNotes";
-import Conciergerie from "@/components/PropertyDetails/Conciergerie";
 import PropertyTabs from "@/components/PropertyDetails/PropertyTabs";
 
 export default function Details() {

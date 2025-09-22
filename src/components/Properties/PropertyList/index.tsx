@@ -11,6 +11,7 @@ import {
 } from "@/../utils/apis/properties";
 import PropertyMap from "@/components/Home/AllPropertyMap";
 import FilterBar from "./FilterBar";
+import { useSearchParams } from "next/navigation";
 
 const PropertiesListing: React.FC = () => {
   const [items, setItems] = useState<SimplifiedProperty[]>([]);
@@ -22,11 +23,24 @@ const PropertiesListing: React.FC = () => {
   const gridRef = useRef<HTMLDivElement | null>(null);
   const [gridHeight, setGridHeight] = useState<number>(0);
   const [showMap, setShowMap] = useState<boolean>(true);
+  const searchParams = useSearchParams();
+
+  const checkInDate = searchParams.get("checkInDate") || undefined;
+  const checkOutDate = searchParams.get("checkOutDate") || undefined;
+  const maxGuests = searchParams.get("maxGuests")
+    ? Number(searchParams.get("maxGuests"))
+    : undefined;
 
   useEffect(() => {
     let mounted = true;
     setLoading(true);
-    fetchProperties(page, pageSize)
+    fetchProperties(page, pageSize, {
+      checkInDate,
+      checkOutDate,
+      maxGuests: Number.isFinite(maxGuests as number)
+        ? (maxGuests as number)
+        : undefined,
+    })
       .then((res) => {
         if (!mounted) return;
         setItems(res.items);
@@ -37,7 +51,7 @@ const PropertiesListing: React.FC = () => {
     return () => {
       mounted = false;
     };
-  }, [page, pageSize]);
+  }, [page, pageSize, checkInDate, checkOutDate, maxGuests]);
 
   // Reset to first page when page size changes
   useEffect(() => {

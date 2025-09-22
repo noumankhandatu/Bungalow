@@ -69,10 +69,10 @@ const Categories = () => {
                   </div>
                 </div>
                 <div className="flex flex-col gap-2.5">
-                  <h3 className="text-white text-2xl">Residential Homes</h3>
+                  <h3 className="text-white text-2xl">Luxury Villas</h3>
                   <p className="text-white/80 text-base leading-6">
-                    Elegant, comfortable spaces crafted for everyday living with
-                    a touch of luxury.
+                    Exquisite villas designed for comfort, style, and
+                    unforgettable stays by the sea.
                   </p>
                 </div>
               </Link>

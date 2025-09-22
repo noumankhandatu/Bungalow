@@ -93,7 +93,7 @@ const Gallery: React.FC<{ images: string[]; title: string }> = ({
       </div>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50">
+        <div className="fixed inset-0 z-[9999999]">
           <div
             className="absolute inset-0 bg-black"
             onClick={() => setIsOpen(false)}

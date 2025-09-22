@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 import { Icon } from "@iconify/react";
 // import PropertyCard from './Card/Card'

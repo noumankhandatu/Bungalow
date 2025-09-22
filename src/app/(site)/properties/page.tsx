@@ -1,6 +1,6 @@
 import HeroSub from "@/components/shared/HeroSub";
 import PropertiesListing from "@/components/Properties/PropertyList";
-import React from "react";
+import React, { Suspense } from "react";
 import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Property List | Carmen",
@@ -14,7 +14,9 @@ const page = () => {
         description="Step into inspiring spaces where elegance meets comfort—exclusive villas crafted for the way you live."
         badge="Properties"
       />
-      <PropertiesListing />
+      <Suspense fallback={null}>
+        <PropertiesListing />
+      </Suspense>
     </>
   );
 };

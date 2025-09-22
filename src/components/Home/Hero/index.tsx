@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { DateRange, RangeKeyDict } from "react-date-range";
 import "react-date-range/dist/styles.css";
@@ -53,17 +53,6 @@ const Hero: React.FC = () => {
       document.removeEventListener("keydown", onEsc);
     };
   }, [showCalendar]);
-
-  const dateLabel = useMemo(() => {
-    try {
-      return `${format(startDate, "dd/MM/yyyy")}  →  ${format(
-        endDate,
-        "dd/MM/yyyy"
-      )}`;
-    } catch {
-      return "Check In  →  Check Out";
-    }
-  }, [startDate, endDate]);
 
   return (
     <section className="relative h-screen">
@@ -174,7 +163,17 @@ const Hero: React.FC = () => {
             </div>
 
             {/* Book Now */}
-            <Link href="/properties" className="w-full sm:w-auto">
+            <Link
+              href={{
+                pathname: "/properties",
+                query: {
+                  checkInDate: format(startDate, "yyyy-MM-dd"),
+                  checkOutDate: format(endDate, "yyyy-MM-dd"),
+                  maxGuests: String(guests),
+                },
+              }}
+              className="w-full sm:w-auto"
+            >
               <button className="w-full h-12 px-6 rounded-full bg-primary text-white font-semibold hover:bg-dark duration-200">
                 Book Now
               </button>

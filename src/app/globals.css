@@ -59,6 +59,28 @@ html {
   scroll-behavior: smooth;
 }
 
+/* DateRange: avoid confusion by not striking passive (adjacent-month) days */
+.rdrDayPassive .blocked-day {
+  text-decoration: none !important;
+  color: inherit !important;
+  opacity: 0.5;
+}
+
+/* Ensure available dates are black in light mode and white in dark mode */
+.rdrDay .text-black {
+  color: #000000 !important;
+}
+
+.dark .rdrDay .text-black {
+  color: #ffffff !important;
+}
+
+/* Ensure blocked dates remain red with strikethrough */
+.rdrDay .blocked-day {
+  color: #ef4444 !important;
+  text-decoration: line-through !important;
+}
+
 /* Hide scrollbar for Chrome, Safari and Opera */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

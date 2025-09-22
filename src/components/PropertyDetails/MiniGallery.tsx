@@ -61,7 +61,7 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
       <GridAuto />
 
       {isOpen && (
-        <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[99999999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
           <button
             aria-label="Close"
             className="absolute top-4 right-4 text-white/90 hover:text-white"
