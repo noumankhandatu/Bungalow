@@ -18,25 +18,25 @@ type Card = {
 
 const cards: Card[] = [
   {
-    src: "/all/r3.PNG",
-    alt: "Sea experience",
-    title: "Sea",
+    src: "https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/villa-carmen/images/2025/09/21/10de50c2-49b5-4816-8ddc-9b2e96e6c9d2.jpg",
+    alt: "Airport transfer to villa",
+    title: "Arrival & Transfers",
     description:
-      "Your concierge will arrange seamless port or airport welcomes and private transfers to your villa.",
+      "Seamless airport greetings and private transfers arranged to your door—relax from the first moment.",
   },
   {
-    src: "/all/r4.png",
-    alt: "Villa driveway",
-    title: "Villa Arrival",
+    src: "https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/villa-carmen/images/2025/09/21/63c08583-856e-4990-8fd7-ebed9100d71f.jpg",
+    alt: "Villa prepared for guests",
+    title: "Villa Readiness",
     description:
-      "From pre-stocking to curated amenities, arrive to everything perfectly prepared for you.",
+      "Groceries pre-stocked, amenities curated, and every detail set to your preferences before you arrive.",
   },
   {
-    src: "/all/r5.png",
-    alt: "Beach restaurant",
-    title: "Dining",
+    src: "https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/villa-carmen/images/2025/09/21/8809caaf-ad56-44f1-b573-1e36a799f04c.jpg",
+    alt: "Dining by the beach",
+    title: "Dining & Reservations",
     description:
-      "We’ll secure the best tables, beach clubs and sunset spots—no hassle, just enjoy.",
+      "From hard-to-get tables to sunset spots, we handle the bookings so you can simply enjoy.",
   },
 ];
 
@@ -45,23 +45,23 @@ export default function TailoredExperiences() {
     <section className="container max-w-8xl mx-auto px-5 2xl:px-0 py-20">
       <div className="text-center max-w-3xl mx-auto mb-12">
         <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-dark dark:text-white">
-          Tailored Experiences
+          Warm & Inviting
         </h2>
         <p className="mt-3 text-dark/70 dark:text-white/70">
-          Indulge in a collection of bespoke experiences curated exclusively for
-          you. Every detail is designed to align with your desires and elevate
-          your stay.
+          From your first step in to your last goodbye, we shape each experience{" "}
+          <br />
+          to feel truly personal.
         </p>
       </div>
 
       <div className="relative">
-        <Carousel
-          opts={{ align: "start", loop: false }}
-          className="w-full"
-        >
+        <Carousel opts={{ align: "start", loop: false }} className="w-full">
           <CarouselContent className="gap-6">
             {cards.map((card, idx) => (
-              <CarouselItem key={idx} className="basis-full md:basis-1/2 lg:basis-1/3">
+              <CarouselItem
+                key={idx}
+                className="basis-full md:basis-1/2 lg:basis-1/3"
+              >
                 <div className="group relative overflow-hidden">
                   <Image
                     src={card.src}
@@ -87,5 +87,3 @@ export default function TailoredExperiences() {
     </section>
   );
 }
-
-

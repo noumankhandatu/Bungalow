@@ -72,14 +72,21 @@ export type PropertiesResult = {
   pagination?: PropertiesResponse["pagination"];
 };
 
-export async function fetchProperties(page = 1, limit = 6): Promise<PropertiesResult> {
+export async function fetchProperties(
+  page = 1,
+  limit = 6
+): Promise<PropertiesResult> {
   const url = "/properties/search";
-  const response = await instance.get<PropertiesResponse>(url, { params: { page, limit } });
+  const response = await instance.get<PropertiesResponse>(url, {
+    params: { page, limit },
+  });
   const payload = response.data;
   const list = payload?.responseObject || [];
   const items = list.map((p) => {
     const title = p.title || p.title_fr || "Untitled";
-    const imageUrl = p.imageFeatured || (p.imageUrls && p.imageUrls.length > 0 ? p.imageUrls[0] : undefined);
+    const imageUrl =
+      p.imageFeatured ||
+      (p.imageUrls && p.imageUrls.length > 0 ? p.imageUrls[0] : undefined);
     return {
       id: p.id,
       title,
@@ -151,11 +158,14 @@ export type SimplifiedPropertyDetails = {
   };
 };
 
-export async function fetchPropertyDetailsBySlug(slug: string): Promise<SimplifiedPropertyDetails> {
+export async function fetchPropertyDetailsBySlug(
+  slug: string
+): Promise<SimplifiedPropertyDetails> {
   const url = `/properties/villa/${slug}`;
   const response = await instance.get<PropertyDetailsResponse>(url);
   const payload = response.data;
-  const v = payload.responseObject?.villa as PropertyDetailsResponse["responseObject"]["villa"];
+  const v = payload.responseObject
+    ?.villa as PropertyDetailsResponse["responseObject"]["villa"];
   const outer = payload.responseObject as {
     amenities?: { id: string; name?: string; icon?: string }[];
     categories?: { id: string; name?: string }[];
@@ -170,11 +180,15 @@ export async function fetchPropertyDetailsBySlug(slug: string): Promise<Simplifi
   };
   const details: SimplifiedPropertyDetails = {
     id: v.id,
-    title: v.title || (v as unknown as { title_fr?: string }).title_fr || "Untitled",
+    title:
+      v.title || (v as unknown as { title_fr?: string }).title_fr || "Untitled",
     description: v.description,
     bedrooms: v.bedrooms,
     bathrooms: v.bathrooms,
-    startingPrice: typeof v.startingPrice === "number" ? String(v.startingPrice) : v.startingPrice,
+    startingPrice:
+      typeof v.startingPrice === "number"
+        ? String(v.startingPrice)
+        : v.startingPrice,
     maxGuests: v.maxGuests,
     imageUrls: v.imageUrls || [],
     categories: v.categories || outer?.categories?.[0]?.name,
@@ -201,16 +215,22 @@ export async function fetchPropertyDetailsBySlug(slug: string): Promise<Simplifi
   return details;
 }
 
-
 // ---- Similar properties by propertyId ----
-export async function fetchSimilarProperties(propertyId: string, limit = 12): Promise<SimplifiedProperty[]> {
+export async function fetchSimilarProperties(
+  propertyId: string,
+  limit = 12
+): Promise<SimplifiedProperty[]> {
   const url = `/properties/${propertyId}/similar`;
-  const response = await instance.get<PropertiesResponse>(url, { params: { limit } });
+  const response = await instance.get<PropertiesResponse>(url, {
+    params: { limit },
+  });
   const payload = response.data;
   const list = payload?.responseObject || [];
   const items = list.map((p) => {
     const title = p.title || (p as any).title_fr || "Untitled";
-    const imageUrl = p.imageFeatured || (p.imageUrls && p.imageUrls.length > 0 ? p.imageUrls[0] : undefined);
+    const imageUrl =
+      p.imageFeatured ||
+      (p.imageUrls && p.imageUrls.length > 0 ? p.imageUrls[0] : undefined);
     return {
       id: p.id,
       title,
@@ -228,4 +248,43 @@ export async function fetchSimilarProperties(propertyId: string, limit = 12): Pr
   return items;
 }
 
+// ---- Fetch a single featured property ----
+export async function fetchFeaturedProperty(): Promise<SimplifiedProperty | null> {
+  try {
+    const url = "/properties/search";
+    const response = await instance.get<PropertiesResponse>(url, {
+      params: { page: 1, limit: 1 },
+    });
+    const payload = response.data;
+    const list = payload?.responseObject || [];
 
+    if (list.length === 0) {
+      return null;
+    }
+
+    const p = list[0];
+    const title = p.title || p.title_fr || "Untitled";
+    const imageUrl =
+      p.imageFeatured ||
+      (p.imageUrls && p.imageUrls.length > 0 ? p.imageUrls[0] : undefined);
+
+    return {
+      id: p.id,
+      title,
+      slug: p.slug,
+      imageUrl,
+      imageUrls: p.imageUrls,
+      price: typeof p.price === "number" ? String(p.price) : p.price,
+      bedrooms: p.bedrooms,
+      bathrooms: p.bathrooms,
+      maxGuests: p.maxGuests,
+      city: p.location?.city,
+      areaName: p.area?.name,
+      description: p.description || (p as any).description_fr,
+      amenities: p.amenities,
+    } as SimplifiedProperty;
+  } catch (error) {
+    console.error("Error fetching featured property:", error);
+    return null;
+  }
+}

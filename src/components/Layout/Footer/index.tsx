@@ -26,8 +26,8 @@ const footerColumns = [
 ];
 
 const legalLinks = [
-  { href: "#", label: "Terms of service" },
-  { href: "#", label: "Privacy policy" },
+  { href: "/faqs", label: "FAQs" },
+  { href: "/privacy-policy", label: "Privacy policy" },
 ];
 
 const Footer = () => {

@@ -5,6 +5,8 @@ import PopularAreas from "@/components/Home/PopularAreas";
 // import Testimonial from "@/components/Home/Testimonial";
 import GetInTouch from "@/components/Home/GetInTouch";
 import FAQ from "@/components/Home/FAQs";
+import Categories from "@/components/Home/Categories";
+import FeaturedProperty from "@/components/Home/FeaturedProperty";
 
 export default function Home() {
   return (
@@ -12,6 +14,8 @@ export default function Home() {
       <Hero />
       <Properties />
       <PopularAreas />
+      <Categories />
+      <FeaturedProperty />
       {/* <FeaturedProperty /> */}
       {/* <Testimonial /> */}
       <GetInTouch />

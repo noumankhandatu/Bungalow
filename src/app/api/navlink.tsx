@@ -6,4 +6,6 @@ export const navLinks: NavLinks[] = [
   // { label: 'Discover', href: '/properties' },
   { label: "Concierge-service", href: "/concierge-service" },
   { label: "Contact Us", href: "/contactus" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
 ];

@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "madamerealty.nyc3.cdn.digitaloceanspaces.com",
       },
+      {
+        protocol: "https",
+        hostname: "villa-carmen.nyc3.cdn.digitaloceanspaces.com",
+      },
     ],
   },
   async redirects() {
