@@ -1,100 +1,126 @@
-import { Icon } from '@iconify/react'
-import Image from 'next/image'
-import Link from 'next/link'
-import { SimplifiedProperty } from '@/../utils/apis/properties'
+import { Icon } from "@iconify/react";
+import Image from "next/image";
+import Link from "next/link";
+import { SimplifiedProperty } from "@/../utils/apis/properties";
 
-const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({ item }) => {
-  const { title, slug, imageUrl, bedrooms, bathrooms, maxGuests, city, areaName } = item
-  const hasBedrooms = typeof bedrooms === 'number' ? bedrooms > 0 : false
-  const hasBathrooms = typeof bathrooms === 'number'
-    ? bathrooms > 0
-    : (typeof bathrooms === 'string' ? (bathrooms.trim() !== '' && bathrooms.trim() !== '0') : false)
-  const hasGuests = typeof maxGuests === 'number' ? maxGuests > 0 : false
+const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
+  item,
+}) => {
+  const {
+    title,
+    slug,
+    imageUrl,
+    bedrooms,
+    bathrooms,
+    maxGuests,
+    city,
+    areaName,
+  } = item;
+  const formattedPrice = (() => {
+    const raw = (item as { price?: string | number }).price;
+    if (raw === undefined || raw === null) return undefined;
+    const numeric =
+      typeof raw === "number"
+        ? raw
+        : Number(String(raw).replace(/[^\d.]/g, ""));
+    if (Number.isNaN(numeric)) return undefined;
+    return numeric.toLocaleString();
+  })();
+  const hasBedrooms = typeof bedrooms === "number" ? bedrooms > 0 : false;
+  const hasBathrooms =
+    typeof bathrooms === "number"
+      ? bathrooms > 0
+      : typeof bathrooms === "string"
+      ? bathrooms.trim() !== "" && bathrooms.trim() !== "0"
+      : false;
+  const hasGuests = typeof maxGuests === "number" ? maxGuests > 0 : false;
 
   return (
     <div>
-      <div className='relative rounded-2xl border border-dark/10 dark:border-white/10 group hover:shadow-3xl duration-300 dark:hover:shadow-white/20'>
-        <div className='overflow-hidden rounded-t-2xl'>
+      <div className="relative rounded-2xl border border-dark/10 dark:border-white/10 group hover:shadow-3xl duration-300 dark:hover:shadow-white/20">
+        <div className="overflow-hidden rounded-t-2xl">
           <Link href={`/properties/${slug}`}>
             {imageUrl && (
-              <div className='relative w-full aspect-[16/10]'>
+              <div className="relative w-full aspect-[16/10]">
                 <Image
                   src={imageUrl}
                   alt={title}
                   fill
-                  sizes='(max-width: 768px) 100vw, 33vw'
-                  className='object-cover rounded-t-2xl group-hover:brightness-50 group-hover:scale-110 transition duration-300 delay-75'
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover rounded-t-2xl group-hover:brightness-50 group-hover:scale-110 transition duration-300 delay-75"
                   unoptimized={true}
                 />
               </div>
             )}
           </Link>
-          <div className='absolute top-6 right-6 p-4 bg-white rounded-full hidden group-hover:block'>
+          <div className="absolute top-6 right-6 p-4 bg-white rounded-full hidden group-hover:block">
             <Icon
-              icon={'solar:arrow-right-linear'}
+              icon={"solar:arrow-right-linear"}
               width={24}
               height={24}
-              className='text-black'
+              className="text-black"
             />
           </div>
         </div>
-        <div className='p-6'>
-          <div className='flex flex-col mobile:flex-row gap-5 mobile:gap-0 justify-between mb-6'>
+        <div className="p-6">
+          <div className="flex flex-col mobile:flex-row gap-5 mobile:gap-0 justify-between mb-6">
             <div>
               <Link href={`/properties/${slug}`}>
-                <h6 className='text-xl font-medium text-black dark:text-white duration-300 group-hover:text-primary' title={title}>
-                  {title && title.length > 15 ? `${title.slice(0, 15)}...` : title}
+                <h6
+                  className="text-xl font-medium text-black dark:text-white duration-300 group-hover:text-primary"
+                  title={title}
+                >
+                  {title && title.length > 15
+                    ? `${title.slice(0, 15)}...`
+                    : title}
                 </h6>
               </Link>
-              <p className='text-base font-normal text-black/50 dark:text-white/50'>
-                {[city, areaName].filter(Boolean).join(', ')}
+              <p className="text-base font-normal text-black/50 dark:text-white/50">
+                {[city, areaName].filter(Boolean).join(", ")}
               </p>
             </div>
-            {/* <div>
-              {formattedPrice ? (
-                <button className='text-base font-normal text-primary px-5 py-2 rounded-full bg-primary/10'>
+            <div>
+              {formattedPrice && formattedPrice !== "0" ? (
+                <button className="text-base font-normal text-primary px-5 py-2 rounded-full bg-primary/10">
                   ${formattedPrice}
                 </button>
               ) : (
-                <span className='text-sm font-normal text-primary px-4 py-1.5 rounded-full bg-primary/10'>
+                <span className="text-sm font-normal text-primary px-4 py-1.5 rounded-full bg-primary/10">
                   Contact for pricing
                 </span>
               )}
-            </div> */}
+            </div>
           </div>
-          <div className='flex items-start gap-8'>
+          <div className="flex items-start gap-8">
             {hasBedrooms && (
-              <div className='flex items-center gap-2'>
-                <Icon icon={'solar:bed-linear'} width={20} height={20} />
-                <p className='text-sm mobile:text-base font-normal text-black dark:text-white'>
+              <div className="flex items-center gap-2">
+                <Icon icon={"solar:bed-linear"} width={20} height={20} />
+                <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
                   {bedrooms} Beds
                 </p>
               </div>
             )}
             {hasBathrooms && (
-              <div className='flex items-center gap-2'>
-                <Icon icon={'solar:bath-linear'} width={20} height={20} />
-                <p className='text-sm mobile:text-base font-normal text-black dark:text-white'>
+              <div className="flex items-center gap-2">
+                <Icon icon={"solar:bath-linear"} width={20} height={20} />
+                <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
                   {bathrooms} Baths
                 </p>
               </div>
             )}
             {hasGuests && (
-              <div className='flex items-center gap-2'>
-                <Icon icon={'ph:users'} width={20} height={20} />
-                <p className='text-sm mobile:text-base font-normal text-black dark:text-white'>
+              <div className="flex items-center gap-2">
+                <Icon icon={"ph:users"} width={20} height={20} />
+                <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
                   {maxGuests} Guests
                 </p>
               </div>
             )}
           </div>
-          
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default DynamicPropertyCard
-
-
+export default DynamicPropertyCard;

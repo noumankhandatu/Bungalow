@@ -27,4 +27,27 @@ export async function fetchSeasonRates(payload: SeasonRatesPayload) {
   return res.data?.responseObject;
 }
 
+// ---- Seasonal rates by property (public) ----
+export type PropertySeasonalRatesResponse = {
+  success: boolean;
+  message: string;
+  responseObject: Array<{
+    seasonName: string;
+    startDate: string; // yyyy-MM-dd
+    endDate: string; // yyyy-MM-dd
+    minNights: number;
+    rates: Array<{
+      bedrooms: number; // number of rooms
+      dailyRate: string; // decimal as string
+      weeklyRate: string; // decimal as string
+    }>;
+  }>;
+  statusCode: number;
+};
 
+export async function fetchPropertySeasonalRates(propertyId: string) {
+  if (!propertyId) return [] as PropertySeasonalRatesResponse["responseObject"];
+  const url = `https://api.madamerealty.com/rates/season-rates/${propertyId}`;
+  const res = await instance.get<PropertySeasonalRatesResponse>(url);
+  return res.data?.responseObject || [];
+}

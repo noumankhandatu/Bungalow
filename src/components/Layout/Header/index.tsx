@@ -163,7 +163,7 @@ const Header: React.FC = () => {
             <div>
               <button
                 onClick={() => setNavbarOpen(!navbarOpen)}
-                className={`flex items-center gap-3 p-2 sm:px-5 sm:py-3  font-semibold hover:cursor-pointer  duration-300 ${
+                className={`flex rounded-full items-center gap-3 p-2 sm:px-5 sm:py-3  font-semibold hover:cursor-pointer  duration-300 ${
                   isHomepage
                     ? sticky
                       ? "text-white bg-primary  dark:bg-white dark:text-dark  dark:hover:bg-dark dark:hover:text-white hover:bg-white hover:text-dark"
@@ -235,10 +235,10 @@ const Header: React.FC = () => {
               Contact
             </p>
             <Link
-              href={`mailto:${contactInfo?.supportEmail || "hello@beyond.com"}`}
+              href={`mailto:${contactInfo?.supportEmail || "hello@carmen.com"}`}
               className="text-base sm:text-xm font-medium text-inherit hover:text-primary"
             >
-              {contactInfo?.supportEmail || "hello@beyond.com"}
+              {contactInfo?.supportEmail || "hello@carmen.com"}
             </Link>
             <Link
               href={`tel:${contactInfo?.phone || "+1-212-456-7890"}`}

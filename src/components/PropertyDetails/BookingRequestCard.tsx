@@ -8,11 +8,24 @@ import "react-date-range/dist/theme/default.css";
 import { toast } from "sonner";
 import { validateEmail } from "@/components/utils/validateEmail";
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
 
-type Props = { maxRooms?: number; maxGuests?: number; propertyId?: string; totalPrice?: string | number; isSticky?: boolean };
+type Props = {
+  maxRooms?: number;
+  maxGuests?: number;
+  propertyId?: string;
+  totalPrice?: string | number;
+  isSticky?: boolean;
+};
 
-const BookingRequestCard: React.FC<Props> = ({ maxRooms = 10, maxGuests = 10, propertyId, totalPrice, isSticky = true }) => {
+const BookingRequestCard: React.FC<Props> = ({
+  maxRooms = 10,
+  maxGuests = 10,
+  propertyId,
+  totalPrice,
+  isSticky = true,
+}) => {
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
   const [rooms, setRooms] = useState<number>(1);
@@ -31,7 +44,10 @@ const BookingRequestCard: React.FC<Props> = ({ maxRooms = 10, maxGuests = 10, pr
 
   const dateDisplay = useMemo(() => {
     try {
-      return `${format(startDate, "dd/MM/yyyy")} - ${format(endDate, "dd/MM/yyyy")}`;
+      return `${format(startDate, "dd/MM/yyyy")} - ${format(
+        endDate,
+        "dd/MM/yyyy"
+      )}`;
     } catch {
       return "Select dates";
     }
@@ -66,7 +82,12 @@ const BookingRequestCard: React.FC<Props> = ({ maxRooms = 10, maxGuests = 10, pr
     if (!showCalendar) return;
     const onDocClick = (e: MouseEvent) => {
       const target = e.target as Node;
-      if (calendarRef.current && !calendarRef.current.contains(target) && toggleBtnRef.current && !toggleBtnRef.current.contains(target)) {
+      if (
+        calendarRef.current &&
+        !calendarRef.current.contains(target) &&
+        toggleBtnRef.current &&
+        !toggleBtnRef.current.contains(target)
+      ) {
         setShowCalendar(false);
       }
     };
@@ -82,21 +103,26 @@ const BookingRequestCard: React.FC<Props> = ({ maxRooms = 10, maxGuests = 10, pr
   }, [showCalendar]);
 
   return (
-    <div className={`${isSticky ? 'sticky top-36 mb-8 z-1' : 'mb-8'}`}>
-      <div className=' border border-dark/10 dark:border-white/15 p-6 bg-white dark:bg-dark'>
-        <h3 className='text-lg font-semibold text-dark dark:text-white text-center'>Request Booking</h3>
+    <div className={`${isSticky ? "sticky top-36 mb-8 z-1" : "mb-8"}`}>
+      <div className=" border border-dark/10 dark:border-white/15 p-6 bg-white dark:bg-dark rounded-lg">
+        <h3 className="text-lg font-semibold text-dark dark:text-white text-center">
+          Request Booking
+        </h3>
 
-        <div className='mt-5 flex flex-col gap-4'>
+        <div className="mt-5 flex flex-col gap-4">
           <button
-            type='button'
+            type="button"
             ref={toggleBtnRef}
             onClick={() => setShowCalendar((s) => !s)}
-            className=' border border-dark/10 dark:border-white/15 px-6 py-3 text-center text-sm text-dark dark:text-white hover:bg-black/5 dark:hover:bg-white/5 duration-200'
+            className="border border-dark/10 dark:border-white/15 px-6 py-3 text-center text-sm text-dark dark:text-white hover:bg-black/5 dark:hover:bg-white/5 duration-200"
           >
             {dateDisplay}
           </button>
           {showCalendar && (
-            <div ref={calendarRef} className='border border-dark/10 dark:border-white/15 overflow-hidden bg-white dark:bg-dark'>
+            <div
+              ref={calendarRef}
+              className="border border-dark/10 dark:border-white/15 overflow-hidden bg-white dark:bg-dark rounded-lg"
+            >
               <DateRange
                 ranges={[{ startDate, endDate, key: "selection" }]}
                 onChange={(r: RangeKeyDict) => {
@@ -105,7 +131,10 @@ const BookingRequestCard: React.FC<Props> = ({ maxRooms = 10, maxGuests = 10, pr
                   if (sel?.endDate) {
                     const nextEnd = sel.endDate || sel.startDate || new Date();
                     setEndDate(nextEnd);
-                    const isRange = sel.startDate && nextEnd && sel.startDate.getTime() !== nextEnd.getTime();
+                    const isRange =
+                      sel.startDate &&
+                      nextEnd &&
+                      sel.startDate.getTime() !== nextEnd.getTime();
                     if (isRange) {
                       // Close only after a real range (start != end)
                       setShowCalendar(false);
@@ -115,35 +144,45 @@ const BookingRequestCard: React.FC<Props> = ({ maxRooms = 10, maxGuests = 10, pr
                 moveRangeOnFirstSelection={false}
                 rangeColors={["#CBB386"]}
                 months={1}
-                direction='horizontal'
+                direction="horizontal"
                 showDateDisplay={false}
                 minDate={new Date()}
               />
             </div>
           )}
 
-          <div className='grid grid-cols-2 gap-4'>
-            <div className='border border-dark/10 dark:border-white/15 px-4 py-2'>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="border border-dark/10 dark:border-white/15 px-4 py-2 rounded-lg">
               <select
                 value={rooms}
-                onChange={(e) => setRooms(clamp(parseInt(e.target.value, 10), 1, maxRooms))}
-                className='w-full bg-transparent text-sm text-dark dark:text-white focus:outline-none'
+                onChange={(e) =>
+                  setRooms(clamp(parseInt(e.target.value, 10), 1, maxRooms))
+                }
+                className="w-full bg-transparent text-sm text-dark dark:text-white focus:outline-none"
               >
-                {Array.from({ length: Math.max(1, maxRooms) }, (_, i) => i + 1).map((n) => (
-                  <option key={n} value={n} className='text-dark'>
+                {Array.from(
+                  { length: Math.max(1, maxRooms) },
+                  (_, i) => i + 1
+                ).map((n) => (
+                  <option key={n} value={n} className="text-dark">
                     {n} Room{n > 1 ? "s" : ""}
                   </option>
                 ))}
               </select>
             </div>
-            <div className=' border border-dark/10 dark:border-white/15 px-4 py-2'>
+            <div className=" border border-dark/10 dark:border-white/15 px-4 py-2 rounded-lg">
               <select
                 value={guests}
-                onChange={(e) => setGuests(clamp(parseInt(e.target.value, 10), 1, maxGuests))}
-                className='w-full bg-transparent text-sm text-dark dark:text-white focus:outline-none'
+                onChange={(e) =>
+                  setGuests(clamp(parseInt(e.target.value, 10), 1, maxGuests))
+                }
+                className="w-full bg-transparent text-sm text-dark dark:text-white focus:outline-none"
               >
-                {Array.from({ length: Math.max(1, maxGuests) }, (_, i) => i + 1).map((n) => (
-                  <option key={n} value={n} className='text-dark'>
+                {Array.from(
+                  { length: Math.max(1, maxGuests) },
+                  (_, i) => i + 1
+                ).map((n) => (
+                  <option key={n} value={n} className="text-dark">
                     {n} Guest{n > 1 ? "s" : ""}
                   </option>
                 ))}
@@ -152,53 +191,58 @@ const BookingRequestCard: React.FC<Props> = ({ maxRooms = 10, maxGuests = 10, pr
           </div>
 
           <button
-            type='button'
+            type="button"
             onClick={onCheckAvailability}
             disabled={loading || !propertyId}
-            className='mt-2 w-full  bg-primary hover:bg-dark disabled:opacity-60 duration-300 text-white py-4 text-sm font-semibold flex items-center justify-center gap-2'
+            className="mt-2 w-full  bg-primary hover:bg-dark disabled:opacity-60 duration-300 text-white py-4 text-sm font-semibold flex items-center justify-center gap-2 rounded-full"
           >
-            {loading ? "Checking..." : canBook ? "Check Again" : "Check Availability"} <ChevronRight size={18} />
+            {loading
+              ? "Checking..."
+              : canBook
+              ? "Check Again"
+              : "Check Availability"}{" "}
+            <ChevronRight size={18} />
           </button>
         </div>
 
-        {error && (
-          <p className='mt-3 text-sm text-red-500'>{error}</p>
-        )}
+        {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
         {canBook && (
           <>
             {summary && summary.trim().length > 0 && (
-              <p className='mt-3 text-sm text-dark dark:text-white'>{summary}</p>
+              <p className="mt-3 text-sm text-dark dark:text-white">
+                {summary}
+              </p>
             )}
-            <div className='mt-4 flex flex-col gap-3'>
+            <div className="mt-4 flex flex-col gap-3">
               <input
-                type='text'
-                placeholder='Guest Name'
+                type="text"
+                placeholder="Guest Name"
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
-                className='border border-dark/10 dark:border-white/15 px-6 py-3 text-sm bg-transparent text-dark dark:text-white focus:outline-none'
+                className="border border-dark/10 dark:border-white/15 px-6 py-3 text-sm bg-transparent text-dark dark:text-white focus:outline-none rounded-lg"
               />
               <input
-                type='email'
-                placeholder='Email'
+                type="email"
+                placeholder="Email"
                 value={guestEmail}
                 onChange={(e) => setGuestEmail(e.target.value)}
-                className='border border-dark/10 dark:border-white/15 px-6 py-3 text-sm bg-transparent text-dark dark:text-white focus:outline-none'
+                className="border border-dark/10 dark:border-white/15 px-6 py-3 text-sm bg-transparent text-dark dark:text-white focus:outline-none rounded-lg"
               />
               <input
-                type='tel'
-                placeholder='Phone'
+                type="tel"
+                placeholder="Phone"
                 value={guestPhone}
                 onChange={(e) => setGuestPhone(e.target.value)}
-                className=' border border-dark/10 dark:border-white/15 px-6 py-3 text-sm bg-transparent text-dark dark:text-white focus:outline-none'
+                className=" border border-dark/10 dark:border-white/15 px-6 py-3 text-sm bg-transparent text-dark dark:text-white focus:outline-none rounded-lg"
               />
               <textarea
-                placeholder='Notes'
+                placeholder="Notes"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className='border border-dark/10 dark:border-white/15 px-6 py-3 text-sm bg-transparent text-dark dark:text-white focus:outline-none min-h-28'
+                className="border border-dark/10 dark:border-white/15 px-6 py-3 text-sm bg-transparent text-dark dark:text-white focus:outline-none min-h-28 rounded-lg"
               />
               <button
-                type='button'
+                type="button"
                 onClick={async () => {
                   if (!propertyId) {
                     toast.error("Missing property.");
@@ -229,7 +273,9 @@ const BookingRequestCard: React.FC<Props> = ({ maxRooms = 10, maxGuests = 10, pr
                     return;
                   }
                   try {
-                    const { createBooking } = await import("@/../utils/apis/bookings");
+                    const { createBooking } = await import(
+                      "@/../utils/apis/bookings"
+                    );
                     const payload = {
                       checkInDate: yyyyMmDd(startDate),
                       checkOutDate: yyyyMmDd(endDate),
@@ -242,7 +288,10 @@ const BookingRequestCard: React.FC<Props> = ({ maxRooms = 10, maxGuests = 10, pr
                       numberOfRooms: rooms,
                       propertyId: propertyId as string,
                       status: "pending" as const,
-                      totalPrice: typeof totalPrice === "number" ? String(totalPrice) : totalPrice,
+                      totalPrice:
+                        typeof totalPrice === "number"
+                          ? String(totalPrice)
+                          : totalPrice,
                     };
                     await createBooking(payload);
                     toast.success("Booking submitted.");
@@ -259,7 +308,7 @@ const BookingRequestCard: React.FC<Props> = ({ maxRooms = 10, maxGuests = 10, pr
                   }
                 }}
                 disabled={!guestName || !guestEmail || !guestPhone}
-                className='w-full  bg-primary hover:bg-dark disabled:opacity-60 duration-300 text-white py-4 text-sm font-semibold'
+                className="w-full  bg-primary hover:bg-dark disabled:opacity-60 duration-300 text-white py-4 text-sm font-semibold"
               >
                 Submit Booking
               </button>
@@ -272,5 +321,3 @@ const BookingRequestCard: React.FC<Props> = ({ maxRooms = 10, maxGuests = 10, pr
 };
 
 export default BookingRequestCard;
-
-

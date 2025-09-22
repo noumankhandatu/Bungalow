@@ -1,114 +1,131 @@
 "use client";
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import SectionTitle from "./SectionTitle";
+import { fetchPropertySeasonalRates } from "@/../utils/apis/rates";
 
-type RatePeriod = {
-  name: string;
-  startDate: string;
-  endDate: string;
-  isActive?: boolean;
+type SeasonRate = {
+  seasonName: string;
+  startDate: string; // yyyy-MM-dd
+  endDate: string; // yyyy-MM-dd
+  minNights: number;
+  rates: Array<{
+    bedrooms: number;
+    dailyRate: string; // decimal string
+    weeklyRate: string; // decimal string
+  }>;
 };
 
-type RoomRates = {
-  "1 room": number;
-  "2 rooms": number;
-  "3 rooms": number;
-};
+type Props = { propertyId: string };
 
-type RatesData = RatePeriod & RoomRates;
+const Rates: React.FC<Props> = ({ propertyId }) => {
+  const [items, setItems] = useState<SeasonRate[]>([]);
 
-const Rates: React.FC<{ rates?: RatesData[] }> = ({ rates }) => {
-  const defaultRates: RatesData[] = [
-    {
-      name: "ETE 2025",
-      startDate: "Apr 15, 2025",
-      endDate: "Dec 15, 2025",
-      "1 room": 125000,
-      "2 rooms": 125000,
-      "3 rooms": 125000,
-      isActive: true,
-    },
-    {
-      name: "ThanksGiving 2025",
-      startDate: "Nov 20, 2025",
-      endDate: "Nov 30, 2025",
-      "1 room": 125000,
-      "2 rooms": 125000,
-      "3 rooms": 125000,
-    },
-    {
-      name: "Hiver 2026",
-      startDate: "Jan 10, 2026",
-      endDate: "Mar 15, 2026",
-      "1 room": 125000,
-      "2 rooms": 125000,
-      "3 rooms": 125000,
-    },
-    {
-      name: "Festive 2025",
-      startDate: "Dec 20, 2025",
-      endDate: "Jan 5, 2026",
-      "1 room": 125000,
-      "2 rooms": 125000,
-      "3 rooms": 125000,
-    },
-  ];
+  useEffect(() => {
+    let mounted = true;
+    fetchPropertySeasonalRates(propertyId)
+      .then((res) => {
+        if (!mounted) return;
+        setItems(res as SeasonRate[]);
+      })
+      .catch(() => setItems([]));
+    return () => {
+      mounted = false;
+    };
+  }, [propertyId]);
 
-  const ratesData = rates || defaultRates;
+  // Collect all unique bedroom counts to build dynamic columns
+  const bedroomCounts = useMemo(() => {
+    const set = new Set<number>();
+    items.forEach((s) => s.rates.forEach((r) => set.add(r.bedrooms)));
+    return Array.from(set).sort((a, b) => a - b);
+  }, [items]);
 
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('en-US').format(price) + "$";
+  const formatMoney = (value: string | number) => {
+    const num = typeof value === "string" ? Number(value) : value;
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    }).format(num);
   };
 
   return (
     <div className="w-full mb-10">
-      <h2 className="text-2xl md:text-3xl font-serif text-dark dark:text-white mb-6">Rates</h2>
-      
+      <SectionTitle>Rates</SectionTitle>
+
       <div className="overflow-hidden border border-dark/10 dark:border-white/15 rounded-lg">
         {/* Header */}
         <div className="bg-primary text-white">
-          <div className="grid grid-cols-4 gap-0">
-            <div className="p-4 text-left font-medium">Time</div>
-            <div className="p-4 text-center font-medium">1 room</div>
-            <div className="p-4 text-center font-medium">2 rooms</div>
-            <div className="p-4 text-center font-medium">3 rooms</div>
+          <div
+            className={`grid gap-0`}
+            style={{
+              gridTemplateColumns: `repeat(${
+                1 + bedroomCounts.length
+              }, minmax(0, 1fr))`,
+            }}
+          >
+            <div className="p-4 text-left font-medium">Season</div>
+            {bedroomCounts.map((b) => (
+              <div key={b} className="p-4 text-center font-medium">
+                {b} {b === 1 ? "bedroom" : "bedrooms"}
+              </div>
+            ))}
           </div>
         </div>
 
         {/* Data Rows */}
         <div className="bg-white dark:bg-gray-900">
-          {ratesData.map((rate) => (
+          {items.map((season) => (
             <div
-              key={rate.name}
+              key={season.seasonName}
               className="border-b border-dark/10 dark:border-white/15 last:border-b-0"
             >
-              <div className="grid grid-cols-4 gap-0">
-                {/* Time Column */}
+              <div
+                className={`grid gap-0`}
+                style={{
+                  gridTemplateColumns: `repeat(${
+                    1 + bedroomCounts.length
+                  }, minmax(0, 1fr))`,
+                }}
+              >
+                {/* Season Column */}
                 <div className="p-4 border-r border-dark/10 dark:border-white/15">
                   <div className="font-medium text-dark dark:text-white mb-1">
-                    {rate.name}
+                    {season.seasonName}
                   </div>
                   <div className="text-sm text-gray-600 dark:text-gray-400">
-                    <div>From {rate.startDate}</div>
-                    <div>To {rate.endDate}</div>
+                    <div>From {season.startDate}</div>
+                    <div>To {season.endDate}</div>
+                    <div>Min {season.minNights} night(s)</div>
                   </div>
                 </div>
 
-                {/* Room Columns */}
-                <div className="p-4 text-center border-r border-dark/10 dark:border-white/15">
-                  <div className="font-medium text-dark dark:text-white">
-                    {formatPrice(rate["1 room"])}
-                  </div>
-                </div>
-                <div className="p-4 text-center border-r border-dark/10 dark:border-white/15">
-                  <div className="font-medium text-dark dark:text-white">
-                    {formatPrice(rate["2 rooms"])}
-                  </div>
-                </div>
-                <div className="p-4 text-center">
-                  <div className="font-medium text-dark dark:text-white">
-                    {formatPrice(rate["3 rooms"])}
-                  </div>
-                </div>
+                {/* Dynamic bedroom columns */}
+                {bedroomCounts.map((b, idx) => {
+                  const rate = season.rates.find((r) => r.bedrooms === b);
+                  return (
+                    <div
+                      key={`${season.seasonName}-${b}`}
+                      className={`p-4 text-center ${
+                        idx < bedroomCounts.length - 1
+                          ? "border-r border-dark/10 dark:border-white/15"
+                          : ""
+                      }`}
+                    >
+                      {rate ? (
+                        <div className="font-medium text-dark dark:text-white">
+                          {formatMoney(rate.dailyRate)}
+                          <span className="text-xs text-gray-500 dark:text-gray-400">
+                            {" "}
+                            /night
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="text-gray-400">—</div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           ))}

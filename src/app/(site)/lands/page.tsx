@@ -4,22 +4,20 @@ import React from "react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Lands | Beyond",
+  title: "Lands | Carmen",
 };
 
 const page = () => {
-    return (
-        <>
-            <HeroSub
-                title="Lands."
-                description="Find lands for rent or sale — ideal for investment or development."
-                badge="Properties"
-            />
-            <OfficeSpace />
-        </>
-    );
+  return (
+    <>
+      <HeroSub
+        title="Lands."
+        description="Find lands for rent or sale — ideal for investment or development."
+        badge="Properties"
+      />
+      <OfficeSpace />
+    </>
+  );
 };
 
 export default page;
-
-

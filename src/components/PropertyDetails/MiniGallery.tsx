@@ -2,7 +2,14 @@
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import SectionTitle from "./SectionTitle";
 
 type Props = { images?: string[] };
 
@@ -13,7 +20,7 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
   const hasAtLeastOne = images && images.length > 0;
   const previewImages = useMemo(() => {
     if (images.length <= 8) return images;
-    
+
     // Create a shuffled copy of all images
     const shuffled = [...images].sort(() => Math.random() - 0.5);
     return shuffled.slice(0, 8);
@@ -30,12 +37,18 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
     return (
       <div className="grid grid-cols-4 gap-4">
         {previewImages.map((src, idx) => (
-          <button 
-            key={idx} 
-            onClick={() => openAt(idx)} 
+          <button
+            key={idx}
+            onClick={() => openAt(idx)}
             className="relative w-full aspect-[4/3] overflow-hidden rounded-lg"
           >
-            <Image src={src} alt={`Gallery ${idx + 1}`} fill className="object-cover" unoptimized />
+            <Image
+              src={src}
+              alt={`Gallery ${idx + 1}`}
+              fill
+              className="object-cover"
+              unoptimized
+            />
           </button>
         ))}
       </div>
@@ -44,7 +57,7 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
 
   return (
     <section className="mt-10">
-      <h3 className="text-lg font-semibold text-dark dark:text-white mb-4 text-center mb-10 mt-10">Gallery</h3>
+      <SectionTitle className="text-center mt-10 mb-10">Gallery</SectionTitle>
       <GridAuto />
 
       {isOpen && (
@@ -57,12 +70,22 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
             <X size={28} />
           </button>
           <div className="w-[92vw] max-w-7xl">
-            <Carousel className="w-full" opts={{ align: "start", loop: true, startIndex }}>
+            <Carousel
+              className="w-full"
+              opts={{ align: "start", loop: true, startIndex }}
+            >
               <CarouselContent>
                 {images.map((src, idx) => (
                   <CarouselItem key={idx} className="basis-full">
                     <div className="relative w-full h-[80vh] bg-black rounded-2xl overflow-hidden">
-                      <Image src={src} alt={`Image ${idx + 1}`} fill className="object-contain" priority unoptimized />
+                      <Image
+                        src={src}
+                        alt={`Image ${idx + 1}`}
+                        fill
+                        className="object-contain"
+                        priority
+                        unoptimized
+                      />
                     </div>
                   </CarouselItem>
                 ))}
@@ -78,5 +101,3 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
 };
 
 export default MiniGallery;
-
-

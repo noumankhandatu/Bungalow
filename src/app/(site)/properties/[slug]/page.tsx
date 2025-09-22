@@ -16,6 +16,8 @@ import SimilarProperties from "@/components/PropertyDetails/SimilarProperties";
 import MiniGallery from "@/components/PropertyDetails/MiniGallery";
 import Description from "@/components/PropertyDetails/Description";
 import Rates from "@/components/PropertyDetails/Rates";
+import Availability from "@/components/PropertyDetails/Availability";
+import PolicyAndNotes from "@/components/PropertyDetails/PolicyAndNotes";
 import Conciergerie from "@/components/PropertyDetails/Conciergerie";
 import PropertyTabs from "@/components/PropertyDetails/PropertyTabs";
 
@@ -82,8 +84,13 @@ export default function Details() {
             <div id="features-section">
               <Amenities items={data.amenities || []} />
             </div>
+            <div style={{ height: "30px" }} />
             <div id="rates-section">
-              <Rates />
+              <Rates propertyId={data.id} />
+              <Availability propertyId={data.id} />
+            </div>
+            <div id="policy-notes-section">
+              <PolicyAndNotes />
             </div>
           </div>
           <div className="lg:col-span-4 col-span-12">
@@ -103,9 +110,6 @@ export default function Details() {
         </div>
       </div>
       <div className="container mx-auto max-w-8xl px-5 2xl:px-0">
-        <div id="details-section">
-          <Conciergerie />
-        </div>
         <div id="gallery-section">
           <MiniGallery images={data.imageUrls} />
         </div>
