@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { DateRange, RangeKeyDict } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
@@ -62,8 +62,8 @@ const FilterBar: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto -mt-6 mb-8">
-      <div className="w-full bg-white/90 dark:bg-dark/90 backdrop-blur border border-dark/10 dark:border-white/15 shadow-3xl rounded-full">
+    <div className="w-full max-w-6xl mx-auto -mt-6 mb-8 relative z-50">
+      <div className="w-full bg-white/90 dark:bg-dark/90 backdrop-blur border border-dark/10 dark:border-white/15 shadow-3xl rounded-full relative">
         <div className="flex flex-col sm:flex-row items-stretch gap-3 p-3">
           <button
             ref={toggleBtnRef}
@@ -143,7 +143,8 @@ const FilterBar: React.FC = () => {
         {showCalendar && (
           <div
             ref={calendarRef}
-            className="absolute left-1/2 -translate-x-1/2 mt-2 z-20 border border-primary dark:border-primary overflow-hidden bg-white dark:bg-dark"
+            className="absolute left-1/2 -translate-x-1/2 mt-2 z-[9999] border border-primary dark:border-primary overflow-hidden bg-white dark:bg-dark shadow-3xl"
+            style={{ top: "100%" }}
           >
             <DateRange
               ranges={[{ startDate, endDate, key: "selection" }]}

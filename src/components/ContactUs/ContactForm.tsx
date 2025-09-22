@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -14,14 +15,14 @@ const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
     setIsSubmitting(true);
 
     const formData = new FormData(e.currentTarget);
-    
+
     try {
       // Call custom onSubmit handler if provided
       if (onSubmit) {
         await onSubmit(formData);
       } else {
         // Default form handling - you can replace this with actual API call
-        await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API call
+        await new Promise((resolve) => setTimeout(resolve, 1000)); // Simulate API call
         toast.success("Message sent successfully!");
       }
     } catch (error) {
@@ -73,7 +74,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
             required
             className="px-6 py-3.5 border border-black/10 dark:border-white/10 rounded-2xl outline-primary focus:outline"
           />
-          <button 
+          <button
             type="submit"
             disabled={isSubmitting}
             className="px-8 py-4 rounded-full bg-primary text-white text-base font-semibold w-full mobile:w-fit hover:cursor-pointer hover:bg-dark duration-300 disabled:opacity-50 disabled:cursor-not-allowed"

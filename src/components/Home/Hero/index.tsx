@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { DateRange, RangeKeyDict } from "react-date-range";
 import "react-date-range/dist/styles.css";
@@ -53,17 +53,6 @@ const Hero: React.FC = () => {
       document.removeEventListener("keydown", onEsc);
     };
   }, [showCalendar]);
-
-  const dateLabel = useMemo(() => {
-    try {
-      return `${format(startDate, "dd/MM/yyyy")}  →  ${format(
-        endDate,
-        "dd/MM/yyyy"
-      )}`;
-    } catch {
-      return "Check In  →  Check Out";
-    }
-  }, [startDate, endDate]);
 
   return (
     <section className="relative h-screen">
