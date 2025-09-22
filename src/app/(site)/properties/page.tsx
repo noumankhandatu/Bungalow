@@ -10,8 +10,8 @@ const page = () => {
   return (
     <>
       <HeroSub
-        title="Discover inspiring designed homes."
-        description="Experience elegance and comfort with our exclusive luxury  villas, designed for sophisticated living."
+        title="Luxury Redefined"
+        description="Step into inspiring spaces where elegance meets comfort—exclusive villas crafted for the way you live."
         badge="Properties"
       />
       <PropertiesListing />

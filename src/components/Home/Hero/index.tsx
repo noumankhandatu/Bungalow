@@ -152,7 +152,7 @@ const Hero: React.FC = () => {
                 >
                   <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm-7.5 9a7.5 7.5 0 1 1 15 0 .75.75 0 0 1-.75.75h-13.5A.75.75 0 0 1 4.5 21Z" />
                 </svg>
-                <span>Invite</span>
+                <span>Guests</span>
               </span>
               <div className="flex items-center gap-4">
                 <button
