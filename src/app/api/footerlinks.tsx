@@ -1,8 +1,8 @@
-import { footerlinks } from "@/types/footerlinks"
+import { footerlinks } from "@/types/footerlinks";
 
 export const FooterLinks: footerlinks[] = [
-    { label: 'Luxury Villas', href: '/luxury-villa' },
-    { label: 'Apartments', href: '/appartment' },
-    { label: 'Contact Us', href: '/contactus' },
-    { label: '404 Page', href: '/not-found' },
-]
+  { label: "Luxury Villas", href: "/luxury-villa" },
+  { label: "Apartments", href: "/appartment" },
+  { label: "Contact Us", href: "/contactus" },
+  { label: "404 Page", href: "/not-found" },
+];

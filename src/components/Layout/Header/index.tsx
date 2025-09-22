@@ -90,32 +90,6 @@ const Header: React.FC = () => {
               )}
             </Link>
           </div>
-          {/* Centered desktop navigation */}
-          <div className="hidden lg:flex items-center justify-center gap-8">
-            {navLinks.map((item) => {
-              const active =
-                pathname === item.href ||
-                pathname.startsWith(
-                  `/${item.label.toLowerCase().replace(/\s+/g, "-")}`
-                );
-              const baseColor = isHomepage
-                ? sticky
-                  ? "text-dark dark:text-white"
-                  : "text-white"
-                : "text-dark dark:text-white";
-              return (
-                <Link
-                  key={`${item.href}-${item.label}`}
-                  href={item.href}
-                  className={`text-sm w font-medium transition-colors ${baseColor} hover:text-primary ${
-                    active ? "text-primary" : ""
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
           <div className="flex items-center gap-2 sm:gap-6">
             <button
               className="hover:cursor-pointer"

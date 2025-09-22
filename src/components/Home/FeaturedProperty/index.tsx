@@ -9,22 +9,48 @@ import {
   CarouselItem,
   type CarouselApi,
 } from "@/components/ui/carousel";
-import { fetchProperties, SimplifiedProperty } from "@/../utils/apis/properties";
+import {
+  fetchFeaturedProperty,
+  SimplifiedProperty,
+} from "@/../utils/apis/properties";
 
 const FeaturedProperty: React.FC = () => {
   const [api, setApi] = React.useState<CarouselApi | undefined>(undefined);
   const [current, setCurrent] = React.useState(0);
-  const [items, setItems] = React.useState<SimplifiedProperty[]>([]);
+  const [count, setCount] = React.useState(0);
+  const [property, setProperty] = React.useState<SimplifiedProperty | null>(
+    null
+  );
+  const [loading, setLoading] = React.useState<boolean>(true);
+  const [error, setError] = React.useState<string | null>(null);
 
+  // Fetch featured property data
   React.useEffect(() => {
-    fetchProperties(1, 6)
-      .then((res) => setItems(res.items));
+    const fetchData = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await fetchFeaturedProperty();
+        setProperty(data);
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Failed to load featured property"
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
   }, []);
 
   React.useEffect(() => {
     if (!api) {
       return;
     }
+    setCount(api.scrollSnapList().length);
     setCurrent(api.selectedScrollSnap() + 1);
 
     api.on("select", () => {
@@ -32,10 +58,15 @@ const FeaturedProperty: React.FC = () => {
     });
   }, [api]);
 
+  const handleDotClick = (index: number) => {
+    if (api) {
+      api.scrollTo(index);
+    }
+  };
 
   return (
-    <section className="py-24">
-      <div className="container max-w-8xl mx-auto px-5 2xl:px-0 relative">
+    <section className="py-20">
+      <div className="container max-w-8xl mx-auto px-5 2xl:px-0">
         <div className="grid lg:grid-cols-2 gap-10">
           <div className="relative">
             <Carousel
@@ -45,231 +76,276 @@ const FeaturedProperty: React.FC = () => {
               }}
             >
               <CarouselContent>
-                {(items.length ? items : new Array(3).fill(null)).map((item, index) => (
-                  <CarouselItem key={index}>
-                    {/* Inner carousel for villa images with dots only (no arrows) */}
-                    {item ? (
-                      <div
-                        className="relative w-full"
-                        onMouseDownCapture={(e) => e.stopPropagation()}
-                        onTouchStartCapture={(e) => e.stopPropagation()}
-                      >
-                        <InnerImageCarousel
-                          title={item.title}
-                          images={([item.imageUrl, ...((item as SimplifiedProperty & { imageUrls?: string[] }).imageUrls || [])]
-                            .filter(Boolean) as string[])}
-                        />
-                      </div>
-                    ) : (
-                      <div className="relative w-full aspect-[16/12]">
-                        <div className="w-full h-full rounded-2xl bg-black/10 dark:bg-white/10 animate-pulse" />
-                      </div>
-                    )}
+                {loading ? (
+                  <CarouselItem>
+                    <div className="rounded-2xl w-full h-540 bg-gray-200 dark:bg-gray-700 animate-pulse flex items-center justify-center">
+                      <Icon
+                        icon="ph:image"
+                        className="text-4xl text-gray-400"
+                      />
+                    </div>
                   </CarouselItem>
-                ))}
+                ) : error || !property ? (
+                  <CarouselItem>
+                    <div className="rounded-2xl w-full h-540 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                      <div className="text-center">
+                        <Icon
+                          icon="ph:warning-circle"
+                          className="text-4xl text-gray-400 mx-auto mb-2"
+                        />
+                        <p className="text-gray-500 dark:text-gray-400">
+                          Failed to load property images
+                        </p>
+                      </div>
+                    </div>
+                  </CarouselItem>
+                ) : property.imageUrls && property.imageUrls.length > 0 ? (
+                  property.imageUrls.map((imageUrl, index) => (
+                    <CarouselItem key={index}>
+                      <Image
+                        src={imageUrl}
+                        alt={`${property.title} - Image ${index + 1}`}
+                        width={680}
+                        height={530}
+                        className="rounded-2xl w-full h-540 object-cover"
+                        unoptimized={true}
+                      />
+                    </CarouselItem>
+                  ))
+                ) : property.imageUrl ? (
+                  <CarouselItem>
+                    <Image
+                      src={property.imageUrl}
+                      alt={property.title}
+                      width={680}
+                      height={530}
+                      className="rounded-2xl w-full h-540 object-cover"
+                      unoptimized={true}
+                    />
+                  </CarouselItem>
+                ) : (
+                  <CarouselItem>
+                    <div className="rounded-2xl w-full h-540 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                      <div className="text-center">
+                        <Icon
+                          icon="ph:image"
+                          className="text-4xl text-gray-400 mx-auto mb-2"
+                        />
+                        <p className="text-gray-500 dark:text-gray-400">
+                          No images available
+                        </p>
+                      </div>
+                    </div>
+                  </CarouselItem>
+                )}
               </CarouselContent>
             </Carousel>
-            {/* Removed outer carousel dots */}
+            <div className="absolute left-2/5 bg-dark/50 rounded-full py-2.5 bottom-10 flex justify-center mt-4 gap-2.5 px-2.5">
+              {Array.from({ length: count }).map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleDotClick(index)}
+                  className={`w-2.5 h-2.5 rounded-full ${
+                    current === index + 1 ? "bg-white" : "bg-white/50"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
           <div className="flex flex-col gap-10">
             <div>
               <p className="text-dark/75 dark:text-white/75 text-base font-semibold flex gap-2">
-                <Icon icon="ph:house-simple-fill" className="text-2xl text-primary " />
+                <Icon
+                  icon="ph:house-simple-fill"
+                  className="text-2xl text-primary "
+                />
                 Featured property
               </p>
-              <h2 className="lg:text-52 text-40 font-medium text-dark dark:text-white">
-                {items[ (current-1) % (items.length || 1) ]?.title || 'Loading...'}
-              </h2>
-              <div className="flex items-center gap-2.5">
-                <Icon icon="ph:map-pin" width={28} height={26} className="text-dark/50 dark:text-white/50" />
-                <p className="text-dark/50 dark:text-white/50 text-base">
-                  {[items[(current-1) % (items.length || 1)]?.city, items[(current-1) % (items.length || 1)]?.areaName].filter(Boolean).join(', ') || ' '}
-                </p>
-              </div>
+              {loading ? (
+                <div className="space-y-4">
+                  <div className="h-12 bg-gray-200 dark:bg-gray-700 rounded animate-pulse w-3/4"></div>
+                  <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse w-1/2"></div>
+                </div>
+              ) : error || !property ? (
+                <div className="space-y-4">
+                  <h2 className="lg:text-52 text-40 font-medium text-dark dark:text-white">
+                    Property Not Available
+                  </h2>
+                  <p className="text-dark/50 dark:text-white/50 text-base">
+                    Unable to load property details at this time.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <h2 className="lg:text-52 text-40 font-medium text-dark dark:text-white">
+                    {property.title}
+                  </h2>
+                  <div className="flex items-center gap-2.5">
+                    <Icon
+                      icon="ph:map-pin"
+                      width={28}
+                      height={26}
+                      className="text-dark/50 dark:text-white/50"
+                    />
+                    <p className="text-dark/50 dark:text-white/50 text-base">
+                      {property.city ||
+                        property.areaName ||
+                        "Location not specified"}
+                    </p>
+                  </div>
+                </>
+              )}
             </div>
-            <div className="grid grid-cols-2 gap-10">
-              <div className="flex items-center gap-4">
-                <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
-                  <Image
-                    src={'/images/hero/sofa.svg'}
-                    alt='sofa'
-                    width={24}
-                    height={24}
-                    className='block dark:hidden'
-                    unoptimized={true}
-                  />
-                  <Image
-                    src={'/images/hero/dark-sofa.svg'}
-                    alt='sofa'
-                    width={24}
-                    height={24}
-                    className='hidden dark:block'
-                    unoptimized={true}
-                  />
-                </div>
-                <h6 className="">4 Bedrooms</h6>
+            {loading ? (
+              <div className="space-y-3">
+                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse w-5/6"></div>
+                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse w-4/6"></div>
               </div>
-              <div className="flex items-center gap-4">
-                <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
-                  <Image
-                    src={'/images/hero/tube.svg'}
-                    alt='tube'
-                    width={24}
-                    height={24}
-                    className='block dark:hidden'
-                    unoptimized={true}
-                  />
-                  <Image
-                    src={'/images/hero/dark-tube.svg'}
-                    alt='tube'
-                    width={24}
-                    height={24}
-                    className='hidden dark:block'
-                    unoptimized={true}
-                  />
-                </div>
-                <h6 className="">{items[(current-1) % (items.length || 1)]?.bathrooms ?? '-'} Bathrooms</h6>
+            ) : error || !property ? (
+              <p className="text-base text-dark/50 dark:text-white/50">
+                Unable to load property description.
+              </p>
+            ) : (
+              <p className="text-base text-dark/50 dark:text-white/50">
+                {property.description ||
+                  "No description available for this property."}
+              </p>
+            )}
+            {loading ? (
+              <div className="grid grid-cols-2 gap-10">
+                {Array.from({ length: 4 }).map((_, index) => (
+                  <div key={index} className="flex items-center gap-4">
+                    <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px] w-9 h-9 animate-pulse"></div>
+                    <div className="h-5 bg-gray-200 dark:bg-gray-700 rounded animate-pulse w-20"></div>
+                  </div>
+                ))}
               </div>
-              <div className="flex items-center gap-4">
-                <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
-                  <Image
-                    src={'/images/hero/parking.svg'}
-                    alt='parking'
-                    width={24}
-                    height={24}
-                    className='block dark:hidden'
-                    unoptimized={true}
-                  />
-                  <Image
-                    src={'/images/hero/dark-parking.svg'}
-                    alt='parking'
-                    width={24}
-                    height={24}
-                    className='hidden dark:block'
-                    unoptimized={true}
-                  />
+            ) : error || !property ? (
+              <div className="grid grid-cols-2 gap-10">
+                <div className="flex items-center gap-4">
+                  <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
+                    <Icon
+                      icon="ph:question"
+                      className="text-xl text-gray-400"
+                    />
+                  </div>
+                  <h6 className="text-gray-500 dark:text-gray-400">
+                    Details unavailable
+                  </h6>
                 </div>
-                <h6 className="">Parking Space</h6>
               </div>
-              <div className="flex items-center gap-4">
-                <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
-                  <Image
-                    src={'/images/hero/bar.svg'}
-                    alt='bar'
-                    width={24}
-                    height={24}
-                    className='block dark:hidden'
-                    unoptimized={true}
-                  />
-                  <Image
-                    src={'/images/hero/dark-bar.svg'}
-                    alt='bar'
-                    width={24}
-                    height={24}
-                    className='hidden dark:block'
-                    unoptimized={true}
-                  />
-                </div>
-                <h6 className="">Guests {items[(current-1) % (items.length || 1)]?.maxGuests ?? '-'}</h6>
+            ) : (
+              <div className="grid grid-cols-2 gap-10">
+                {property.bedrooms && (
+                  <div className="flex items-center gap-4">
+                    <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
+                      <Image
+                        src={"/images/hero/sofa.svg"}
+                        alt="bedrooms"
+                        width={24}
+                        height={24}
+                        className="block dark:hidden"
+                        unoptimized={true}
+                      />
+                      <Image
+                        src={"/images/hero/dark-sofa.svg"}
+                        alt="bedrooms"
+                        width={24}
+                        height={24}
+                        className="hidden dark:block"
+                        unoptimized={true}
+                      />
+                    </div>
+                    <h6 className="">
+                      {property.bedrooms}{" "}
+                      {property.bedrooms === 1 ? "Bedroom" : "Bedrooms"}
+                    </h6>
+                  </div>
+                )}
+                {property.bathrooms && (
+                  <div className="flex items-center gap-4">
+                    <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
+                      <Image
+                        src={"/images/hero/tube.svg"}
+                        alt="bathrooms"
+                        width={24}
+                        height={24}
+                        className="block dark:hidden"
+                        unoptimized={true}
+                      />
+                      <Image
+                        src={"/images/hero/dark-tube.svg"}
+                        alt="bathrooms"
+                        width={24}
+                        height={24}
+                        className="hidden dark:block"
+                        unoptimized={true}
+                      />
+                    </div>
+                    <h6 className="">
+                      {property.bathrooms}{" "}
+                      {property.bathrooms === 1 ? "Bathroom" : "Bathrooms"}
+                    </h6>
+                  </div>
+                )}
+                {property.maxGuests && (
+                  <div className="flex items-center gap-4">
+                    <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
+                      <Icon icon="ph:users" className="text-xl text-primary" />
+                    </div>
+                    <h6 className="">Up to {property.maxGuests} Guests</h6>
+                  </div>
+                )}
+                {property.amenities && property.amenities.length > 0 && (
+                  <div className="flex items-center gap-4">
+                    <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
+                      <Icon icon="ph:star" className="text-xl text-primary" />
+                    </div>
+                    <h6 className="">Premium Amenities</h6>
+                  </div>
+                )}
               </div>
-            </div>
+            )}
             <div className="flex gap-10">
-              <Link href="/contactus" className="py-4 px-8 bg-primary hover:bg-dark duration-300 rounded-full text-white">
+              <Link
+                href="/contactus"
+                className="py-4 px-8 bg-primary hover:bg-dark duration-300 rounded-full text-white"
+              >
                 Get in touch
               </Link>
-              <div>
-                <h4 className="text-3xl text-dark dark:text-white font-medium">
-                  {(() => {
-                    const p = items[(current-1) % (items.length || 1)]?.price
-                    if (!p) return '--'
-                    const floor = Math.floor(Number(p))
-                    return `$${floor.toLocaleString()}`
-                  })()}
-                </h4>
-                <p className="text-base text-dark/50">
-                  Discounted price
-                </p>
-              </div>
+              {loading ? (
+                <div>
+                  <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded animate-pulse w-32 mb-2"></div>
+                  <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse w-24"></div>
+                </div>
+              ) : error || !property ? (
+                <div>
+                  <h4 className="text-3xl text-dark dark:text-white font-medium">
+                    Price unavailable
+                  </h4>
+                  <p className="text-base text-dark/50">Contact for pricing</p>
+                </div>
+              ) : (
+                <div>
+                  <h4 className="text-3xl text-dark dark:text-white font-medium">
+                    {property.price
+                      ? `$${property.price}`
+                      : "Contact for pricing"}
+                  </h4>
+                  <p className="text-base text-dark/50">
+                    {property.price
+                      ? "Starting price"
+                      : "Contact us for details"}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
-        {/* Outer arrows at section edges (not overlapping image) */}
-        <button
-          aria-label="Previous villa"
-          onClick={() => api?.scrollPrev()}
-          className="absolute left-0 top-1/2 -translate-y-1/2 bg-white text-dark shadow rounded-full w-10 h-10 flex items-center justify-center z-10"
-        >
-          <Icon icon="ph:arrow-left" width={20} height={20} />
-        </button>
-        <button
-          aria-label="Next villa"
-          onClick={() => api?.scrollNext()}
-          className="absolute right-0 top-1/2 -translate-y-1/2 bg-white text-dark shadow rounded-full w-10 h-10 flex items-center justify-center z-10"
-        >
-          <Icon icon="ph:arrow-right" width={20} height={20} />
-        </button>
       </div>
     </section>
   );
 };
 
 export default FeaturedProperty;
-
-// Inner images carousel with dots pagination only
-const InnerImageCarousel: React.FC<{ images: string[]; title: string }> = ({ images, title }) => {
-  const [innerApi, setInnerApi] = React.useState<CarouselApi | undefined>(undefined)
-  const [innerCurrent, setInnerCurrent] = React.useState(0)
-  const [innerCount, setInnerCount] = React.useState(0)
-
-  React.useEffect(() => {
-    if (!innerApi) return
-    setInnerCount(innerApi.scrollSnapList().length)
-    setInnerCurrent(innerApi.selectedScrollSnap())
-    innerApi.on('select', () => setInnerCurrent(innerApi.selectedScrollSnap()))
-  }, [innerApi])
-
-  return (
-    <div className="relative">
-      <Carousel setApi={setInnerApi} opts={{ loop: true }}>
-        <CarouselContent>
-          {images.map((img, idx) => (
-            <CarouselItem key={idx}>
-              <div className="relative w-full aspect-[16/12]">
-                <Image
-                  src={img}
-                  alt={title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="rounded-2xl object-cover"
-                  unoptimized={true}
-                />
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-      </Carousel>
-      {/* Show only 3 dots (prev, current, next). If less than 3 images, show that many. */}
-      <div className="absolute left-1/2 -translate-x-1/2 bg-dark/50 rounded-full py-2 bottom-3 flex justify-center gap-2 px-2">
-        {(() => {
-          const total = innerCount;
-          if (total === 0) return null;
-          const indices = total <= 3
-            ? Array.from({ length: total }, (_, i) => i)
-            : [
-                (innerCurrent - 1 + total) % total,
-                innerCurrent % total,
-                (innerCurrent + 1) % total,
-              ];
-          return indices.map((idx) => (
-            <button
-              key={idx}
-              onClick={(e) => { e.stopPropagation(); innerApi?.scrollTo(idx) }}
-              className={`w-2.5 h-2.5 rounded-full ${innerCurrent === idx ? 'bg-white' : 'bg-white/50'}`}
-              aria-label={`Go to image ${idx + 1}`}
-            />
-          ));
-        })()}
-      </div>
-    </div>
-  )
-}
