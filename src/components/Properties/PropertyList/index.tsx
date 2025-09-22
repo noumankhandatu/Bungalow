@@ -9,6 +9,8 @@ import {
   fetchProperties,
   SimplifiedProperty,
 } from "@/../utils/apis/properties";
+import PropertyMap from "@/components/Home/AllPropertyMap";
+import FilterBar from "./FilterBar";
 
 const PropertiesListing: React.FC = () => {
   const [items, setItems] = useState<SimplifiedProperty[]>([]);
@@ -19,6 +21,7 @@ const PropertiesListing: React.FC = () => {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const gridRef = useRef<HTMLDivElement | null>(null);
   const [gridHeight, setGridHeight] = useState<number>(0);
+  const [showMap, setShowMap] = useState<boolean>(true);
 
   useEffect(() => {
     let mounted = true;
@@ -49,84 +52,71 @@ const PropertiesListing: React.FC = () => {
 
   return (
     <section className="py-24">
-      <div className="container max-w-8xl mx-auto px-5 2xl:px-0">
-        <Controls
-          viewMode={viewMode}
-          onChangeView={setViewMode}
-          pageSize={pageSize}
-          onChangePageSize={setPageSize}
-        />
-        {loading && (
-          <div style={{ minHeight: gridHeight || undefined }}>
-            {viewMode === "grid" ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10">
-                {Array.from({ length: pageSize }).map((_, idx) => (
-                  <SkeletonCard key={idx} />
-                ))}
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 gap-8">
-                {Array.from({ length: Math.min(pageSize, 6) }).map((_, idx) => (
-                  <SkeletonRow key={idx} />
-                ))}
+      {/* colmn 1 */}
+      <div className="mx-auto px-5">
+        <FilterBar />
+        <div
+          className={`grid grid-cols-1 ${
+            showMap ? "lg:grid-cols-2" : ""
+          } gap-10`}
+        >
+          {/* Left column: Property list */}
+          <div>
+            <Controls
+              viewMode={viewMode}
+              onChangeView={setViewMode}
+              pageSize={pageSize}
+              onChangePageSize={setPageSize}
+              showMap={showMap}
+              onToggleMap={() => setShowMap((prev) => !prev)}
+            />
+            {loading && (
+              <div style={{ minHeight: gridHeight || undefined }}>
+                {viewMode === "grid" ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10">
+                    {Array.from({ length: pageSize }).map((_, idx) => (
+                      <SkeletonCard key={idx} />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 gap-8">
+                    {Array.from({ length: Math.min(pageSize, 6) }).map(
+                      (_, idx) => (
+                        <SkeletonRow key={idx} />
+                      )
+                    )}
+                  </div>
+                )}
               </div>
             )}
+            {error && !loading && <ErrorMessage message={error} />}
+            {!loading && !error && items.length === 0 && <EmptyMessage />}
+            {!loading &&
+              !error &&
+              items.length > 0 &&
+              (viewMode === "grid" ? (
+                <PropertyGrid items={items} gridRef={gridRef} />
+              ) : (
+                <PropertyListView items={items} listRef={gridRef} />
+              ))}
           </div>
-        )}
-        {error && !loading && <ErrorMessage message={error} />}
-        {!loading && !error && items.length === 0 && <EmptyMessage />}
-        {!loading &&
-          !error &&
-          items.length > 0 &&
-          (viewMode === "grid" ? (
-            <PropertyGrid items={items} gridRef={gridRef} />
-          ) : (
-            <PropertyListView items={items} listRef={gridRef} />
-          ))}
-        {/* <div className='flex items-center justify-end mt-10'>
-          <nav className='inline-flex items-center gap-2 text-sm' aria-label='Pagination'>
-            <button
-              className='px-3 py-1.5 rounded-md border border-dark/10 dark:border-white/20 disabled:opacity-40'
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={page <= 1 || loading}
-            >
-              Previous
-            </button>
-            {(() => {
-              const items: React.ReactNode[] = []
-              const makeBtn = (p: number, key?: string): React.ReactNode => (
-                <button
-                  key={key || p}
-                  aria-current={p === page ? 'page' : undefined}
-                  onClick={() => setPage(p)}
-                  disabled={loading}
-                  className={`min-w-8 h-8 px-2 rounded-md border border-dark/10 dark:border-white/20 ${p === page ? 'bg-primary text-white border-primary' : ''}`}
-                >
-                  {p}
-                </button>
-              )
-              const makeEllipsis = (key: string): React.ReactNode => (
-                <span key={key} className='px-1 text-dark/50 dark:text-white/50'>…</span>
-              )
-              const showRange = 1
-              const left = Math.max(2, page - showRange)
-              const right = Math.min(totalPages - 1, page + showRange)
-              items.push(makeBtn(1, 'first'))
-              if (left > 2) items.push(makeEllipsis('l'))
-              for (let i = left; i <= right; i++) items.push(makeBtn(i))
-              if (right < totalPages - 1) items.push(makeEllipsis('r'))
-              if (totalPages > 1) items.push(makeBtn(totalPages, 'last'))
-              return items
-            })()}
-            <button
-              className='px-3 py-1.5 rounded-md border border-dark/10 dark:border-white/20 disabled:opacity-40'
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={page >= totalPages || loading}
-            >
-              Next
-            </button>
-          </nav>
-        </div> */}
+          {/* Right column: Property map */}
+          {showMap && (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                  Property Locations
+                </h2>
+              </div>
+              <div
+                className="bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg"
+                style={{ height: "500px" }}
+              >
+                <PropertyMap type="sale" />
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
