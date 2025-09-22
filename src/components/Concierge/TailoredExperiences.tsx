@@ -80,8 +80,8 @@ export default function TailoredExperiences() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="bg-[#7A2D31] text-white border-0 hover:bg-[#5d2124]" />
-          <CarouselNext className="bg-[#7A2D31] text-white border-0 hover:bg-[#5d2124]" />
+          <CarouselPrevious className="bg-[#ff3b59] text-white border-0 hover:bg-[#ff3b59]" />
+          <CarouselNext className="bg-[#ff3b59] text-white border-0 hover:bg-[#ff3b59]" />
         </Carousel>
       </div>
     </section>

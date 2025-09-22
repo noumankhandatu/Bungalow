@@ -11,7 +11,7 @@ export type SeasonRatesResponse = {
   success: boolean;
   message: string;
   responseObject: {
-    dailyRates: Array<any>;
+    dailyRates: unknown[];
     summary: string;
     totalNights: number;
     baseTotal: number;
@@ -47,7 +47,7 @@ export type PropertySeasonalRatesResponse = {
 
 export async function fetchPropertySeasonalRates(propertyId: string) {
   if (!propertyId) return [] as PropertySeasonalRatesResponse["responseObject"];
-  const url = `https://api.madamerealty.com/rates/season-rates/${propertyId}`;
+  const url = `/rates/season-rates/${propertyId}`;
   const res = await instance.get<PropertySeasonalRatesResponse>(url);
   return res.data?.responseObject || [];
 }

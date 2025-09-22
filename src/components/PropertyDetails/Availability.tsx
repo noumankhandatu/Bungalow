@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 import React, { useEffect, useMemo, useState } from "react";
-import { addDays, isSameDay, parseISO } from "date-fns";
+import { addDays, isSameDay, parseISO, format } from "date-fns";
 import { DateRange, Range, RangeKeyDict } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
@@ -46,6 +46,10 @@ const Availability: React.FC<Props> = ({ propertyId }) => {
     return (date: Date) => blocked.some((b) => isSameDay(b, date));
   }, [blocked]);
 
+  const blockedSet = useMemo(() => {
+    return new Set(blocked.map((d) => format(d, "yyyy-MM-dd")));
+  }, [blocked]);
+
   // View-only calendar: keep internal state but ignore external interactions
   const onChange = (_r: RangeKeyDict) => {
     // no-op to keep it read-only
@@ -57,20 +61,37 @@ const Availability: React.FC<Props> = ({ propertyId }) => {
         Availability
       </h2>
       <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-        Unavailable dates are disabled
+        Unavailable dates are shown with strikethrough
       </p>
-      <div className="rounded-lg border border-dark/10 dark:border-white/15 p-2 overflow-hidden pointer-events-none">
+      <div className="rounded-lg border border-dark/10 dark:border-white/15 p-2 overflow-hidden">
         <DateRange
           ranges={[range]}
           onChange={onChange}
           months={3}
           direction="horizontal"
           showDateDisplay={false}
+          showMonthArrow
+          showMonthAndYearPickers
           minDate={new Date()}
           disabledDay={disabledDay}
           dragSelectionEnabled={false}
           editableDateInputs={false}
           rangeColors={["#00000000"]}
+          dayContentRenderer={(date) => {
+            const key = format(date, "yyyy-MM-dd");
+            const isBlocked = blockedSet.has(key);
+            return (
+              <div
+                className={
+                  isBlocked
+                    ? "blocked-day line-through text-red-500/80"
+                    : "text-black dark:text-white"
+                }
+              >
+                {date.getDate()}
+              </div>
+            );
+          }}
         />
       </div>
     </div>

@@ -60,7 +60,11 @@ const Header: React.FC = () => {
     };
   }, []);
 
-  const isHomepage = pathname === "/";
+  const isHomepage =
+    pathname === "/" ||
+    pathname === "/faqs" ||
+    pathname === "/privacy-policy" ||
+    pathname === "/contactus";
 
   return (
     <header

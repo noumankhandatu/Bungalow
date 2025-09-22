@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@iconify/react";
-import { FooterLinks } from "@/app/api/footerlinks";
+import { navLinks } from "@/app/api/navlink";
 
 const socialLinks = [
   {
@@ -21,8 +21,8 @@ const socialLinks = [
 ];
 
 const footerColumns = [
-  { start: 0, end: 4, className: "md:col-span-3 sm:col-span-6 col-span-12" },
-  { start: 4, end: 8, className: "md:col-span-2 sm:col-span-6 col-span-12" },
+  { start: 0, end: 3, className: "md:col-span-3 sm:col-span-6 col-span-12" },
+  { start: 3, end: 6, className: "md:col-span-2 sm:col-span-6 col-span-12" },
 ];
 
 const legalLinks = [
@@ -92,18 +92,16 @@ const Footer = () => {
             {footerColumns.map((col, index) => (
               <div className={col.className} key={index}>
                 <div className="flex flex-col gap-4 w-fit">
-                  {FooterLinks.slice(col.start, col.end).map(
-                    (item, itemIndex) => (
-                      <div key={itemIndex}>
-                        <Link
-                          href={item.href}
-                          className="text-white/40 text-xm hover:text-white"
-                        >
-                          {item.label}
-                        </Link>
-                      </div>
-                    )
-                  )}
+                  {navLinks.slice(col.start, col.end).map((item, itemIndex) => (
+                    <div key={itemIndex}>
+                      <Link
+                        href={item.href}
+                        className="text-white/40 text-xm hover:text-white"
+                      >
+                        {item.label}
+                      </Link>
+                    </div>
+                  ))}
                 </div>
               </div>
             ))}

@@ -82,7 +82,7 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
             <div>
               {formattedPrice && formattedPrice !== "0" ? (
                 <button className="text-base font-normal text-primary px-5 py-2 rounded-full bg-primary/10">
-                  ${formattedPrice}
+                  From ${formattedPrice} / night
                 </button>
               ) : (
                 <span className="text-sm font-normal text-primary px-4 py-1.5 rounded-full bg-primary/10">
