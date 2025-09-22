@@ -64,7 +64,7 @@ const Header: React.FC = () => {
 
   return (
     <header
-      className={`fixed h-24 py-1 z-50 w-full bg-transparent transition-all duration-300 lg:px-0 px-4 ${
+      className={`fixed h-24 py-1 z-[3000] w-full bg-transparent transition-all duration-300 lg:px-0 px-4 ${
         sticky ? "top-3" : "top-0"
       }`}
     >
@@ -157,14 +157,14 @@ const Header: React.FC = () => {
       </nav>
 
       {navbarOpen && (
-        <div className="fixed top-0 left-0 w-full h-full bg-black/50 z-40" />
+        <div className="fixed top-0 left-0 w-full h-full bg-black/50 z-[3001]" />
       )}
 
       <div
         ref={sideMenuRef}
         className={`fixed top-0 right-0 h-full w-full bg-dark shadow-lg transition-transform duration-300 max-w-2xl ${
           navbarOpen ? "translate-x-0" : "translate-x-full"
-        } z-50 px-20 overflow-auto no-scrollbar`}
+        } z-[3002] px-20 overflow-auto no-scrollbar`}
       >
         <div className="flex flex-col h-full justify-between">
           <div className="">

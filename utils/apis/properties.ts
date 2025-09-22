@@ -72,13 +72,32 @@ export type PropertiesResult = {
   pagination?: PropertiesResponse["pagination"];
 };
 
+export type PropertiesSearchParams = {
+  checkInDate?: string; // yyyy-MM-dd
+  checkOutDate?: string; // yyyy-MM-dd
+  maxGuests?: number;
+};
+
 export async function fetchProperties(
   page = 1,
-  limit = 6
+  limit = 6,
+  searchParams?: PropertiesSearchParams
 ): Promise<PropertiesResult> {
   const url = "/properties/search";
   const response = await instance.get<PropertiesResponse>(url, {
-    params: { page, limit },
+    params: {
+      page,
+      limit,
+      ...(searchParams?.checkInDate
+        ? { checkInDate: searchParams.checkInDate }
+        : {}),
+      ...(searchParams?.checkOutDate
+        ? { checkOutDate: searchParams.checkOutDate }
+        : {}),
+      ...(typeof searchParams?.maxGuests === "number"
+        ? { maxGuests: searchParams.maxGuests }
+        : {}),
+    },
   });
   const payload = response.data;
   const list = payload?.responseObject || [];

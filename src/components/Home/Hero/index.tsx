@@ -163,7 +163,17 @@ const Hero: React.FC = () => {
             </div>
 
             {/* Book Now */}
-            <Link href="/properties" className="w-full sm:w-auto">
+            <Link
+              href={{
+                pathname: "/properties",
+                query: {
+                  checkInDate: format(startDate, "yyyy-MM-dd"),
+                  checkOutDate: format(endDate, "yyyy-MM-dd"),
+                  maxGuests: String(guests),
+                },
+              }}
+              className="w-full sm:w-auto"
+            >
               <button className="w-full h-12 px-6 rounded-full bg-primary text-white font-semibold hover:bg-dark duration-200">
                 Book Now
               </button>

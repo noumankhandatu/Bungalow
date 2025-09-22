@@ -11,13 +11,19 @@ const FilterBar: React.FC = () => {
   const router = useRouter();
   const params = useSearchParams();
 
-  const initialStart = params.get("checkIn")
-    ? new Date(params.get("checkIn") as string)
-    : new Date();
-  const initialEnd = params.get("checkOut")
-    ? new Date(params.get("checkOut") as string)
-    : new Date();
-  const initialGuests = Number(params.get("guests") || 1);
+  const initialStart =
+    params.get("checkInDate") || params.get("checkIn")
+      ? new Date((params.get("checkInDate") || params.get("checkIn")) as string)
+      : new Date();
+  const initialEnd =
+    params.get("checkOutDate") || params.get("checkOut")
+      ? new Date(
+          (params.get("checkOutDate") || params.get("checkOut")) as string
+        )
+      : new Date();
+  const initialGuests = Number(
+    params.get("maxGuests") || params.get("guests") || 1
+  );
 
   const [startDate, setStartDate] = useState<Date>(initialStart);
   const [endDate, setEndDate] = useState<Date>(initialEnd);
@@ -55,9 +61,9 @@ const FilterBar: React.FC = () => {
 
   const handleSubmit = () => {
     const q = new URLSearchParams();
-    q.set("checkIn", format(startDate, "yyyy-MM-dd"));
-    q.set("checkOut", format(endDate, "yyyy-MM-dd"));
-    q.set("guests", String(guests));
+    q.set("checkInDate", format(startDate, "yyyy-MM-dd"));
+    q.set("checkOutDate", format(endDate, "yyyy-MM-dd"));
+    q.set("maxGuests", String(guests));
     router.push(`/properties?${q.toString()}`);
   };
 
