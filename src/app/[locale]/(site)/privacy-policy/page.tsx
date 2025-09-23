@@ -1,6 +1,5 @@
 import TailoredExperiences from "@/components/Concierge/TailoredExperiences";
 import ConciergeHero from "@/components/Concierge/Hero";
-import { fetchOrganizationContactInfo } from "../../../../utils/apis/organization";
 import {
   Info,
   Database,
@@ -15,6 +14,7 @@ import {
   User as UserIcon,
   Mail,
 } from "lucide-react";
+import { fetchOrganizationContactInfo } from "../../../../../utils/apis/organization";
 
 export default async function PrivacyPolicyPage() {
   const collected = [
