@@ -11,6 +11,7 @@ import {
   OrganizationContactInfo,
 } from "@/../utils/apis/organization";
 import Image from "next/image";
+import LanguageSelector from "@/components/LanguageSelector";
 
 const Header: React.FC = () => {
   const [sticky, setSticky] = useState(false);
@@ -95,6 +96,7 @@ const Header: React.FC = () => {
             </Link>
           </div>
           <div className="flex items-center gap-2 sm:gap-6">
+            <LanguageSelector showText={false} />
             <button
               className="hover:cursor-pointer"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
