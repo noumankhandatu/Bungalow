@@ -12,7 +12,7 @@ import Testing from "./testing";
 export default function Home() {
   return (
     <main>
-      <Testing />
+      {/* <Testing /> */}
       <Hero />
       <Properties />
       <PopularAreas />
