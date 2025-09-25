@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { useTranslations } from 'next-intl';
 
 const GetInTouch: React.FC = () => {
+  const t = useTranslations();
   return (
     <section className="py-24">
       <div className="container max-w-8xl mx-auto px-5 2xl:px-0">
@@ -24,14 +26,13 @@ const GetInTouch: React.FC = () => {
                 className="text-white lg:text-52 md:text-40 text-3xl max-w-3/4 text-center font-medium w"
                 style={{ color: "white" }}
               >
-                Enter a realm where exquisite design and timeless luxury come
-                together.
+               {t("enterRealm")}
               </h2>
               <Link
                 href="#"
                 className="bg-white py-4 px-8 rounded-full text-dark hover:bg-dark hover:text-white duration-300"
               >
-                Get In Touch
+               {t("FeaturedProperty.GetInTouch")}
               </Link>
             </div>
           </div>
@@ -42,25 +43,25 @@ const GetInTouch: React.FC = () => {
               style={{ color: "white" }}
               className="text-white whitespace-nowrap relative after:absolute after:w-20 after:h-px after:bg-white after:top-3 after:-right-32 w"
             >
-              GET A FREE PROPERTY VALUATION—SELL YOUR HOME WITH CONFIDENCE!
+              {t("GetAFree")}
             </p>
             <p
               style={{ color: "white" }}
               className="text-white whitespace-nowrap relative after:absolute after:w-20 after:h-px after:bg-white after:top-3 after:-right-32 w"
             >
-              BROWSE THOUSANDS OF LISTINGS IN PRIME LOCATIONS AT GREAT PRICES!
+               {t("BrowseThou")}
             </p>
             <p
               style={{ color: "white" }}
               className="text-white whitespace-nowrap relative after:absolute after:w-20 after:h-px after:bg-white after:top-3 after:-right-32 w"
             >
-              GET A FREE PROPERTY VALUATION—SELL YOUR HOME WITH CONFIDENCE!
+              {t("GetAFreeProperty")}
             </p>
             <p
               style={{ color: "white" }}
               className="text-white whitespace-nowrap relative after:absolute after:w-20 after:h-px after:bg-white after:top-3 after:-right-32 w"
             >
-              BROWSE THOUSANDS OF LISTINGS IN PRIME LOCATIONS AT GREAT PRICES!
+              {t("BROWSE")}
             </p>
           </div>
         </div>

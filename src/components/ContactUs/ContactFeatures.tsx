@@ -1,19 +1,23 @@
-const items = [
-  {
-    title: "Authenticity",
-    text: "Discover the charm and hidden treasures of St. Barths",
-  },
-  {
-    title: "Expertise",
-    text: "Our experience ensures you enjoy the very best of our island",
-  },
-  {
-    title: "Availability 7 days a week",
-    text: "Our team is here to assist you with any request",
-  },
-];
+import { useTranslations } from "next-intl";
+
+
 
 const ContactFeatures: React.FC = () => {
+  const t = useTranslations('ContactUS');
+  const items = [
+    {
+      title: t("Authenticity"),
+      text: t("DiscoverCharm"),
+    },
+    {
+      title: t("Expertise"),
+      text: t("OurExperience"),
+    },
+    {
+      title:  t("Availability"),
+      text:  t("OurTeamSubHeading"),
+    },
+  ];
   return (
     <section className="bg-transparent mb-10">
       <div className="container max-w-6xl mx-auto px-5 2xl:px-0 pt-10 md:pt-16">

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useContext, useState } from "react";
 import SocialSignIn from "../SocialSignIn";
 import { Toaster } from 'react-hot-toast';
-import AuthDialogContext from "@/app/context/AuthDialogContext";
+import AuthDialogContext from "@/app/[locale]/context/AuthDialogContext";
 import Logo from "@/components/Layout/Header/BrandLogo/Logo";
 
 interface SignInProps {

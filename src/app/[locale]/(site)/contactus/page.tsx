@@ -7,11 +7,11 @@ import {
 import { ContactHero, ContactIntro, ContactSection, ContactFeatures } from "@/components/ContactUs";
 import PopularAreas from "@/components/Home/PopularAreas";
 import GoogleMapWithMarkers from "@/components/shared/GoogleMapWithMarkers";
-
+import { useTranslations } from 'next-intl';
 export default function ContactUs() {
   const [contactInfo, setContactInfo] =
     useState<OrganizationContactInfo | null>(null);
-
+  const t = useTranslations('ContactUS');
   useEffect(() => {
     let mounted = true;
     fetchOrganizationContactInfo()
@@ -40,8 +40,8 @@ export default function ContactUs() {
         <div className="shadow-xl dark:shadow-white/10 top-[-100px] absolute z-10 bg-white dark:bg-dark p-10 rounded-2xl">
           <ContactFeatures />
           <ContactIntro 
-            title="Have questions? ready to help!"
-            subtitle="Contact Saint-Barth villa rental agency, Saint-Barthélemy concierge, local villa rental team"
+            title={t("contactUs")}
+            subtitle={t("OurTeam")}
           />
           <ContactSection 
             contactInfo={contactInfo} 

@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import Link from "next/link";
+import { useTranslations } from 'next-intl';
 
 const Categories = () => {
+  const t = useTranslations('PropertyCategory');
   return (
     <section className="relative overflow-hidden py-20">
       <div className="absolute left-0 top-0">
@@ -31,20 +33,19 @@ const Categories = () => {
                 icon="ph:house-simple-fill"
                 className="text-2xl text-primary "
               />
-              Property Categories
+              {t("Categories")}
             </p>
             <h2 className="lg:text-52 text-40 mt-4 mb-2 lg:max-w-full font-medium leading-[1.2] text-dark dark:text-white">
-              Find the right home for your lifestyle.
+            {t("findTheRight")}
             </h2>
             <p className="text-dark/50 dark:text-white/50 text-lg lg:max-w-full leading-[1.3] md:max-w-3/4">
-              Explore a curated selection of apartments, villas, and more—
-              thoughtfully matched to how you live and where you want to be.
+            {t("ExploreA")}
             </p>
             <Link
               href="/properties"
               className="py-4 px-8 bg-primary text-base leading-4 block w-fit text-white rounded-full font-semibold mt-8 hover:bg-dark duration-300"
             >
-              Browse properties
+              {t("BrowseProperties")}
             </Link>
           </div>
           <div className="lg:col-span-6 col-span-12">
@@ -69,10 +70,9 @@ const Categories = () => {
                   </div>
                 </div>
                 <div className="flex flex-col gap-2.5">
-                  <h3 className="text-white text-2xl">Luxury Villas</h3>
+                  <h3 className="text-white text-2xl">{t("LuxuryVillas")}</h3>
                   <p className="text-white/80 text-base leading-6">
-                    Exquisite villas designed for comfort, style, and
-                    unforgettable stays by the sea.
+                  {t("ExquisiteVillas")}
                   </p>
                 </div>
               </Link>

@@ -1,5 +1,5 @@
 "use client";
-import { navLinks } from "@/app/api/navlink";
+
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import { useEffect, useRef, useState, useCallback } from "react";
@@ -10,7 +10,9 @@ import {
   fetchOrganizationContactInfo,
   OrganizationContactInfo,
 } from "@/../utils/apis/organization";
-import Image from "next/image";
+import Logo from "./BrandLogo/Logo";
+import LanguageSelector from "@/components/Home/LanguageTranslation";
+import { useTranslations } from 'next-intl';
 
 const Header: React.FC = () => {
   const [sticky, setSticky] = useState(false);
@@ -19,6 +21,11 @@ const Header: React.FC = () => {
     useState<OrganizationContactInfo | null>(null);
   const { theme, setTheme } = useTheme();
   const pathname = usePathname();
+  const t = useTranslations('navigation');
+  const tHeader = useTranslations('header');
+  
+  // Get current locale for re-rendering
+  const currentLocale = pathname.split('/')[1] || 'en';
 
   const sideMenuRef = useRef<HTMLDivElement>(null);
 
@@ -61,10 +68,19 @@ const Header: React.FC = () => {
   }, []);
 
   const isHomepage =
-    pathname === "/" ||
-    pathname === "/faqs" ||
-    pathname === "/privacy-policy" ||
-    pathname === "/contactus";
+    pathname === `/${currentLocale}` ||
+    pathname === `/${currentLocale}/faqs` ||
+    pathname === `/${currentLocale}/privacy-policy` ||
+    pathname === `/${currentLocale}/contactus`;
+
+  // Translated navigation links with locale prefix
+  const translatedNavLinks = [
+    { labelKey: t('home'), href: `/${currentLocale}` },
+    { labelKey: t('properties'), href: `/${currentLocale}/properties` },
+    { labelKey: t('privacy'), href: `/${currentLocale}/privacy-policy` },
+    { labelKey: t('faqs'), href: `/${currentLocale}/faqs` },
+    { labelKey: t('contact'), href: `/${currentLocale}/contactus` },
+  ];
 
   return (
     <header
@@ -81,20 +97,32 @@ const Header: React.FC = () => {
       >
         <div className="flex justify-between items-center gap-2 w-full">
           <div>
-            <Link href="/">
-              {isHomepage && !sticky ? (
-                <Image src="/svg/logo.svg" alt="" width={200} height={66} />
-              ) : (
-                <Image
-                  src="/svg/logo-dark.svg"
-                  alt=""
-                  width={200}
-                  height={66}
-                />
-              )}
+            <Link href={`/${currentLocale}`}>
+              <Logo />
             </Link>
           </div>
+          
+          {/* Desktop Navigation Links - Centered */}
+          <nav className="flex items-center gap-8" key={currentLocale}>
+            {translatedNavLinks.map((item, index) => (
+              <Link
+                key={`${currentLocale}-${index}`}
+                href={item.href}
+                className={`text-sm font-medium transition-colors duration-200 ${
+                  isHomepage
+                    ? sticky
+                      ? "text-dark dark:text-white hover:text-primary"
+                      : "text-white hover:text-primary"
+                    : "text-dark dark:text-white hover:text-primary"
+                }`}
+              >
+                {item.labelKey}
+              </Link>
+            ))}
+          </nav>
+          
           <div className="flex items-center gap-2 sm:gap-6">
+            
             <button
               className="hover:cursor-pointer"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -118,6 +146,13 @@ const Header: React.FC = () => {
                 className="dark:block hidden text-white"
               />
             </button>
+            
+            {/* Language Selector */}
+            <LanguageSelector 
+              className="hidden md:block"
+              flagSize={{ width: 20, height: 14 }}
+              showText={false}
+            />
             <div className={`hidden md:block`}>
               <Link
                 href={`tel:${contactInfo?.phone || "+1-212-456-789"}`}
@@ -195,11 +230,11 @@ const Header: React.FC = () => {
                 </svg>
               </button>
             </div>
-            <nav className="flex flex-col items-start gap-4">
+            <nav className="flex flex-col items-start gap-4" key={`mobile-${currentLocale}`}>
               <ul className="w-full">
-                {navLinks.map((item, index) => (
+                {translatedNavLinks.map((item, index) => (
                   <NavLink
-                    key={index}
+                    key={`${currentLocale}-mobile-${index}`}
                     item={item}
                     onClick={() => setNavbarOpen(false)}
                   />
@@ -209,8 +244,19 @@ const Header: React.FC = () => {
           </div>
 
           <div className="flex flex-col gap-1 my-16 text-white">
-            <p className="text-base sm:text-xm font-normal text-white/40">
-              Contact
+            <div className="mb-6" key={`labels-${currentLocale}`}>
+              <p className="text-base sm:text-xm font-normal text-white/40 mb-3">
+                {tHeader('language')}
+              </p>
+              <LanguageSelector 
+                className="md:hidden"
+                flagSize={{ width: 24, height: 16 }}
+                showText={true}
+              />
+            </div>
+            
+            <p className="text-base sm:text-xm font-normal text-white/40" key={`contact-label-${currentLocale}`}>
+              {tHeader('contact')}
             </p>
             <Link
               href={`mailto:${contactInfo?.supportEmail || "hello@carmen.com"}`}

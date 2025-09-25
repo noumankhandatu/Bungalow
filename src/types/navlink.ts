@@ -1,4 +1,4 @@
 export type NavLinks = {
-  label: string
+  labelKey: string
   href: string
 }

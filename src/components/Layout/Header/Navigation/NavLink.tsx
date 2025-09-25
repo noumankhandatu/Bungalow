@@ -10,7 +10,7 @@ interface NavLinkProps {
 
 const NavLink: React.FC<NavLinkProps> = ({ item, onClick }) => {
   const path = usePathname()
-  const itemLabelToPath = `/${item.label.toLowerCase().replace(/\s+/g, '-')}`
+  const itemLabelToPath = `/${item.labelKey.toLowerCase().replace(/\s+/g, '-')}`
 
   const linkclasses = clsx(
     'py-3 text-3xl sm:text-5xl font-medium text-white/40 rounded-full group-hover:text-primary',
@@ -33,7 +33,7 @@ const NavLink: React.FC<NavLinkProps> = ({ item, onClick }) => {
     <li className='flex items-center group w-fit'>
       <div className={liststyle} />
       <Link href={item.href} className={linkclasses} onClick={onClick}>
-        {item.label}
+        {item.labelKey}
       </Link>
     </li>
   )
