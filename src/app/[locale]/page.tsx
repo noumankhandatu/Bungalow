@@ -7,10 +7,12 @@ import GetInTouch from "@/components/Home/GetInTouch";
 import FAQ from "@/components/Home/FAQs";
 import Categories from "@/components/Home/Categories";
 import FeaturedProperty from "@/components/Home/FeaturedProperty";
+import Testing from "./testing";
 
 export default function Home() {
   return (
     <main>
+      <Testing />
       <Hero />
       <Properties />
       <PopularAreas />

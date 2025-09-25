@@ -194,7 +194,7 @@ const Hero: React.FC = () => {
                     setEndDate(sel.endDate || sel.startDate || new Date());
                 }}
                 moveRangeOnFirstSelection={false}
-                rangeColors={["#7a2f34"]}
+                rangeColors={["#ff3b59"]}
                 months={2}
                 direction="horizontal"
                 showDateDisplay={false}
