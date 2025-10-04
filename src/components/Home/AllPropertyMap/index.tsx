@@ -2,12 +2,8 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import {
-  GoogleMap,
-  useLoadScript,
-  Marker,
-  OverlayView,
-} from "@react-google-maps/api";
+import { GoogleMap, Marker, OverlayView } from "@react-google-maps/api";
+import { useGoogleMaps } from "../../shared/GoogleMapsProvider";
 import { useRouter } from "next/navigation";
 import React, { useMemo, useState, useEffect } from "react";
 import { fetchProperties } from "../../../../utils/apis/properties";
@@ -48,9 +44,7 @@ export default function PropertyMap({ type }: PropertyMapProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const { isLoaded } = useLoadScript({
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAP_KEY as string,
-  });
+  const { isLoaded } = useGoogleMaps();
 
   useEffect(() => {
     const loadProperties = async () => {

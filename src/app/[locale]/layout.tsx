@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
@@ -7,6 +6,7 @@ import "./globals.css";
 import Header from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
 import ScrollToTop from "@/components/shared/ScrollToTop";
+import { GoogleMapsProvider } from "@/components/shared/GoogleMapsProvider";
 import { ThemeProvider } from "next-themes";
 import NextTopLoader from "nextjs-toploader";
 import { Toaster } from "sonner";
@@ -37,11 +37,13 @@ export default async function RootLayout({
             enableSystem={true}
             defaultTheme="light"
           >
-            <Header />
-            <Toaster richColors position="top-center" />
-            {children}
-            <Footer />
-            <ScrollToTop />
+            <GoogleMapsProvider>
+              <Header />
+              <Toaster richColors position="top-center" />
+              {children}
+              <Footer />
+              <ScrollToTop />
+            </GoogleMapsProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

@@ -68,10 +68,10 @@ const Header: React.FC = () => {
   }, []);
 
   const isHomepage =
-    pathname === `/${currentLocale}` ||
-    pathname === `/${currentLocale}/faqs` ||
-    pathname === `/${currentLocale}/privacy-policy` ||
-    pathname === `/${currentLocale}/contactus`;
+    pathname === `/` ||
+    pathname === `/faqs` ||
+    pathname === `/privacy-policy` ||
+    pathname === `/contactus`;
 
   // Translated navigation links without locale prefix (next-intl Link handles this)
   const translatedNavLinks = [
@@ -81,7 +81,7 @@ const Header: React.FC = () => {
     { labelKey: t("faqs"), href: "/faqs" },
     { labelKey: t("contact"), href: "/contactus" },
   ];
-
+  console.log(pathname);
   return (
     <header
       className={`fixed h-24 py-1 z-[3000] w-full bg-transparent transition-all duration-300 lg:px-0 px-4 ${
