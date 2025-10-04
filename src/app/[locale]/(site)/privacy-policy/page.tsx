@@ -1,7 +1,7 @@
 import TailoredExperiences from "@/components/Concierge/TailoredExperiences";
 import ConciergeHero from "@/components/Concierge/Hero";
 import { fetchOrganizationContactInfo } from "@/../utils/apis/organization";
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from "next-intl/server";
 import {
   Info,
   Database,
@@ -19,58 +19,28 @@ import {
 
 export default async function PrivacyPolicyPage() {
   const t = await getTranslations("PrivacyPolicy");
-  
+
   const collected = [
-    t('infoWeCollect1'),
-    t('infoWeCollect2'),
-    t('infoWeCollect3'),
+    t("infoWeCollect1"),
+    t("infoWeCollect2"),
+    t("infoWeCollect3"),
   ];
-  const uses = [
-    t('howWeUse1'),
-    t('howWeUse2'),
-    t('howWeUse3'),
-  ];
-  const rights = [
-    t('yourRights1'),
-    t('yourRights2'),
-    t('yourRights3'),
-  ];
+  const uses = [t("howWeUse1"), t("howWeUse2"), t("howWeUse3")];
+  const rights = [t("yourRights1"), t("yourRights2"), t("yourRights3")];
 
-  const legalBases = [
-    t('legalBases1'),
-    t('legalBases2'),
-    t('legalBases3'),
-  ];
+  const legalBases = [t("legalBases1"), t("legalBases2"), t("legalBases3")];
 
-  const dataSharing = [
-    t('dataSharing1'),
-    t('dataSharing2'),
-    t('dataSharing3'),
-  ];
+  const dataSharing = [t("dataSharing1"), t("dataSharing2"), t("dataSharing3")];
 
-  const retention = [
-    t('dataRetention1'),
-  ];
+  const retention = [t("dataRetention1")];
 
-  const security = [
-    t('security1'),
-    t('security2'),
-    t('security3'),
-  ];
+  const security = [t("security1"), t("security2"), t("security3")];
 
-  const internationalTransfers = [
-    t('internationalTransfers1'),
-  ];
+  const internationalTransfers = [t("internationalTransfers1")];
 
-  const cookiesPoints = [
-    t('cookies1'),
-    t('cookies2'),
-  ];
+  const cookiesPoints = [t("cookies1"), t("cookies2")];
 
-  const childrenPoints = [
-    t('children1'),
-    t('children2'),
-  ];
+  const childrenPoints = [t("children1"), t("children2")];
 
   const contact = await fetchOrganizationContactInfo();
   const contactList = [
@@ -187,8 +157,8 @@ export default async function PrivacyPolicyPage() {
   return (
     <main>
       <ConciergeHero
-        title={t('PrivacyPolicy')}
-        subtitle={t('YourTrust')}
+        title={t("PrivacyPolicy")}
+        subtitle={t("YourTrust")}
         backgroundImage="https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/villa-carmen/images/2025/09/21/10de50c2-49b5-4816-8ddc-9b2e96e6c9d2.jpg"
         alt="Ocean cliffs in St. Barts"
       />
@@ -197,48 +167,46 @@ export default async function PrivacyPolicyPage() {
         <div className="container mx-auto  px-5">
           <div className="relative rounded-2xl border border-dark/10 dark:border-white/10 bg-white/70 dark:bg-white/5 backdrop-blur p-6 md:p-10 shadow-sm">
             <div className="prose dark:prose-invert max-w-none prose-headings:text-dark dark:prose-headings:text-white prose-p:text-dark/70 dark:prose-p:text-white/70 prose-li:marker:text-dark/40 dark:prose-li:marker:text-white/40">
-              <Heading icon={Icons.info}>1. {t('Overview')}</Heading>
+              <Heading icon={Icons.info}>1. {t("Overview")}</Heading>
               <ul>
                 <li>
-                  <p>
-                    {t('WeCollect')}
-                  </p>
+                  <p>{t("WeCollect")}</p>
                 </li>
               </ul>
 
-              <Heading icon={Icons.database}>2. {t('InfoWeCollect')}</Heading>
+              <Heading icon={Icons.database}>2. {t("InfoWeCollect")}</Heading>
               <MappedList items={collected} />
 
-              <Heading icon={Icons.sparkles}>
-                3. {t('HowWeUse')}
-              </Heading>
+              <Heading icon={Icons.sparkles}>3. {t("HowWeUse")}</Heading>
               <MappedList items={uses} />
 
-              <Heading icon={Icons.scale}>4. {t('LegalBases')}</Heading>
+              <Heading icon={Icons.scale}>4. {t("LegalBases")}</Heading>
               <MappedList items={legalBases} />
 
-              <Heading icon={Icons.users}>5. {t('DataSharing')}</Heading>
+              <Heading icon={Icons.users}>5. {t("DataSharing")}</Heading>
               <MappedList items={dataSharing} />
 
-              <Heading icon={Icons.clock}>6. {t('DataRetention')}</Heading>
+              <Heading icon={Icons.clock}>6. {t("DataRetention")}</Heading>
               <MappedList items={retention} />
 
-              <Heading icon={Icons.shieldCheck}>7. {t('YourRights')}</Heading>
+              <Heading icon={Icons.shieldCheck}>7. {t("YourRights")}</Heading>
               <MappedList items={rights} />
 
-              <Heading icon={Icons.shieldLock}>8. {t('Security')}</Heading>
+              <Heading icon={Icons.shieldLock}>8. {t("Security")}</Heading>
               <MappedList items={security} />
 
-              <Heading icon={Icons.globe}>9. {t('InternationalTransfers')}</Heading>
+              <Heading icon={Icons.globe}>
+                9. {t("InternationalTransfers")}
+              </Heading>
               <MappedList items={internationalTransfers} />
 
-              <Heading icon={Icons.cookie}>10. {t('Cookies')}</Heading>
+              <Heading icon={Icons.cookie}>10. {t("Cookies")}</Heading>
               <MappedList items={cookiesPoints} />
 
-              <Heading icon={Icons.user}>11. {t('Children')}</Heading>
+              <Heading icon={Icons.user}>11. {t("Children")}</Heading>
               <MappedList items={childrenPoints} />
 
-              <Heading icon={Icons.mail}>12. {t('ContactUs')}</Heading>
+              <Heading icon={Icons.mail}>12. {t("ContactUs")}</Heading>
               <MappedList
                 items={
                   contactList.length

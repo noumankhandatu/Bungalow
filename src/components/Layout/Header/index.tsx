@@ -81,7 +81,6 @@ const Header: React.FC = () => {
     { labelKey: t("faqs"), href: "/faqs" },
     { labelKey: t("contact"), href: "/contactus" },
   ];
-  console.log(pathname);
   return (
     <header
       className={`fixed h-24 py-1 z-[3000] w-full bg-transparent transition-all duration-300 lg:px-0 px-4 ${
@@ -125,6 +124,7 @@ const Header: React.FC = () => {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-6">
+            <LanguageSelector showText={false} />
             <button
               className="hover:cursor-pointer"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}

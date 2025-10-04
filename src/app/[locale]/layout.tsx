@@ -10,6 +10,7 @@ import { GoogleMapsProvider } from "@/components/shared/GoogleMapsProvider";
 import { ThemeProvider } from "next-themes";
 import NextTopLoader from "nextjs-toploader";
 import { Toaster } from "sonner";
+import "./globals.css";
 
 const font = Bricolage_Grotesque({ subsets: ["latin"] });
 
