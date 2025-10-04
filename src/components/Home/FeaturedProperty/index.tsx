@@ -1,9 +1,9 @@
 "use client";
 import * as React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Icon } from "@iconify/react";
-import { useTranslations } from 'next-intl';
+import { useTranslations } from "next-intl";
 import {
   Carousel,
   CarouselContent,
@@ -16,7 +16,7 @@ import {
 } from "@/../utils/apis/properties";
 
 const FeaturedProperty: React.FC = () => {
-  const t = useTranslations('FeaturedProperty');
+  const t = useTranslations("FeaturedProperty");
   const [api, setApi] = React.useState<CarouselApi | undefined>(undefined);
   const [current, setCurrent] = React.useState(0);
   const [count, setCount] = React.useState(0);
@@ -287,7 +287,9 @@ const FeaturedProperty: React.FC = () => {
                     </div>
                     <h6 className="">
                       {property.bathrooms}{" "}
-                      {property.bathrooms === 1 ? t("Bathroom") : t("Bathrooms")}
+                      {property.bathrooms === 1
+                        ? t("Bathroom")
+                        : t("Bathrooms")}
                     </h6>
                   </div>
                 )}
@@ -296,7 +298,9 @@ const FeaturedProperty: React.FC = () => {
                     <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
                       <Icon icon="ph:users" className="text-xl text-primary" />
                     </div>
-                    <h6 className="">Up to {property.maxGuests} {t("Guests")}</h6>
+                    <h6 className="">
+                      Up to {property.maxGuests} {t("Guests")}
+                    </h6>
                   </div>
                 )}
                 {property.amenities && property.amenities.length > 0 && (
@@ -314,7 +318,7 @@ const FeaturedProperty: React.FC = () => {
                 href="/contactus"
                 className="py-4 px-8 bg-primary hover:bg-dark duration-300 rounded-full text-white"
               >
-               {t("GetInTouch")}
+                {t("GetInTouch")}
               </Link>
               {loading ? (
                 <div>
@@ -324,9 +328,12 @@ const FeaturedProperty: React.FC = () => {
               ) : error || !property ? (
                 <div>
                   <h4 className="text-3xl text-dark dark:text-white font-medium">
-                  {t("ContactForPricing")}
+                    {t("ContactForPricing")}
                   </h4>
-                  <p className="text-base text-dark/50"> {t("PriceUnavailable")}</p>
+                  <p className="text-base text-dark/50">
+                    {" "}
+                    {t("PriceUnavailable")}
+                  </p>
                 </div>
               ) : (
                 <div>

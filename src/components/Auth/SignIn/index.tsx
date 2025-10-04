@@ -1,9 +1,9 @@
 "use client";
 import { signIn } from "next-auth/react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useContext, useState } from "react";
 import SocialSignIn from "../SocialSignIn";
-import { Toaster } from 'react-hot-toast';
+import { Toaster } from "react-hot-toast";
 import AuthDialogContext from "@/app/[locale]/context/AuthDialogContext";
 import Logo from "@/components/Layout/Header/BrandLogo/Logo";
 
@@ -25,7 +25,7 @@ const Signin = ({ signInOpen }: SignInProps) => {
     });
     if (result?.error) {
       // Handle error if needed
-      console.error('Sign in error:', result.error);
+      console.error("Sign in error:", result.error);
     }
     if (result?.status === 200) {
       setTimeout(() => {
@@ -87,7 +87,6 @@ const Signin = ({ signInOpen }: SignInProps) => {
           >
             Sign In
           </button>
-
         </div>
       </form>
 

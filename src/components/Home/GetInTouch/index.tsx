@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { useTranslations } from 'next-intl';
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 const GetInTouch: React.FC = () => {
   const t = useTranslations();
@@ -26,13 +26,13 @@ const GetInTouch: React.FC = () => {
                 className="text-white lg:text-52 md:text-40 text-3xl max-w-3/4 text-center font-medium w"
                 style={{ color: "white" }}
               >
-               {t("enterRealm")}
+                {t("enterRealm")}
               </h2>
               <Link
                 href="#"
                 className="bg-white py-4 px-8 rounded-full text-dark hover:bg-dark hover:text-white duration-300"
               >
-               {t("FeaturedProperty.GetInTouch")}
+                {t("FeaturedProperty.GetInTouch")}
               </Link>
             </div>
           </div>
@@ -49,7 +49,7 @@ const GetInTouch: React.FC = () => {
               style={{ color: "white" }}
               className="text-white whitespace-nowrap relative after:absolute after:w-20 after:h-px after:bg-white after:top-3 after:-right-32 w"
             >
-               {t("BrowseThou")}
+              {t("BrowseThou")}
             </p>
             <p
               style={{ color: "white" }}

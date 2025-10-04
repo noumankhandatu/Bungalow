@@ -68,16 +68,18 @@ export default function LanguageSelector({
   const changeLocale = (newLocale: string) => {
     // Remove the current locale from the pathname
     let pathWithoutLocale = pathname;
-    
+
     // Remove locale prefix (e.g., /en or /fr)
-    if (pathname.startsWith('/en/') || pathname.startsWith('/fr/')) {
+    if (pathname.startsWith("/en/") || pathname.startsWith("/fr/")) {
       pathWithoutLocale = pathname.substring(3); // Remove /en/ or /fr/
-    } else if (pathname === '/en' || pathname === '/fr') {
-      pathWithoutLocale = '/';
+    } else if (pathname === "/en" || pathname === "/fr") {
+      pathWithoutLocale = "/";
     }
-    
+
     // Ensure the path starts with /
-    const cleanPath = pathWithoutLocale.startsWith('/') ? pathWithoutLocale : `/${pathWithoutLocale}`;
+    const cleanPath = pathWithoutLocale.startsWith("/")
+      ? pathWithoutLocale
+      : `/${pathWithoutLocale}`;
     router.push(cleanPath, { locale: newLocale });
     setIsOpen(false);
   };

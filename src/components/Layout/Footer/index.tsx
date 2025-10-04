@@ -1,7 +1,7 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Icon } from "@iconify/react";
 import { navLinks } from "@/app/[locale]/api/navlink";
-import { useTranslations } from 'next-intl';
+import { useTranslations } from "next-intl";
 
 const socialLinks = [
   {
@@ -32,7 +32,7 @@ const legalLinks = [
 ];
 
 const Footer = () => {
-  const t = useTranslations('Footer');
+  const t = useTranslations("Footer");
   return (
     <footer className="relative z-10 bg-dark">
       <div className="container mx-auto max-w-8xl pt-14 px-4 sm:px-6 lg:px-0">
@@ -41,24 +41,24 @@ const Footer = () => {
             className="text-white text-sm lg:max-w-1/5 w"
             style={{ color: "white" }}
           >
-           {t("StayUptoDate")}
+            {t("StayUptoDate")}
           </p>
           <div className="flex lg:flex-row flex-col items-center lg:gap-10 gap-3">
             <div className="flex gap-2 lg:order-1 order-2">
               <input
                 type="email"
-                placeholder= {t("EnterYourEmail")}
+                placeholder={t("EnterYourEmail")}
                 className="rounded-full py-4 px-6 bg-white/10 placeholder:text-white text-white focus-visible:outline-0"
               />
               <button className="text-dark bg-white py-4 px-8 font-semibold rounded-full hover:bg-primary hover:text-white duration-300 hover:cursor-pointer">
-              {t("Subscribe")}
+                {t("Subscribe")}
               </button>
             </div>
             <p
               style={{ color: "white" }}
               className="text-white/40 text-sm lg:max-w-[45%] order-1 lg:order-2 w"
             >
-             {t("BySubscribing")}
+              {t("BySubscribing")}
             </p>
           </div>
           <div className="flex items-center gap-6">
@@ -81,13 +81,13 @@ const Footer = () => {
                 style={{ color: "white" }}
                 className="text-white leading-[1.2] text-40 font-medium mb-6 lg:max-w-3/4 w"
               >
-               {t("BeginYourPath")}
+                {t("BeginYourPath")}
               </h2>
               <Link
                 href="/contactus"
                 className="bg-primary text-base font-semibold py-4 px-8 rounded-full text-white hover:bg-white hover:text-dark duration-300 hover:cursor-pointer"
               >
-               {t("GetInTouch")}
+                {t("GetInTouch")}
               </Link>
             </div>
             {footerColumns.map((col, index) => (

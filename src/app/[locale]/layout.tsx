@@ -1,15 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
 import "./globals.css";
 import Header from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
 import ScrollToTop from "@/components/shared/ScrollToTop";
 import { ThemeProvider } from "next-themes";
 import NextTopLoader from "nextjs-toploader";
-import SessionProviderComp from "@/components/nextauth/SessionProvider";
 import { Toaster } from "sonner";
 
 const font = Bricolage_Grotesque({ subsets: ["latin"] });
@@ -22,20 +21,17 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
   params,
-  session,
 }: Readonly<{
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
-  session: any;
 }>) {
   const { locale } = await params;
   const messages = await getMessages();
   return (
     <html lang={locale}>
       <body className={`${font.className} bg-white dark:bg-black antialiased`}>
-      <NextIntlClientProvider locale={locale} messages={messages}>
-        <NextTopLoader color="#07be8a" />
-        <SessionProviderComp session={session}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <NextTopLoader color="#07be8a" />
           <ThemeProvider
             attribute="class"
             enableSystem={true}
@@ -47,7 +43,6 @@ export default async function RootLayout({
             <Footer />
             <ScrollToTop />
           </ThemeProvider>
-        </SessionProviderComp>
         </NextIntlClientProvider>
       </body>
     </html>

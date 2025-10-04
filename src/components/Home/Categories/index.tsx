@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { Icon } from "@iconify/react/dist/iconify.js";
-import Link from "next/link";
-import { useTranslations } from 'next-intl';
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 const Categories = () => {
-  const t = useTranslations('PropertyCategory');
+  const t = useTranslations("PropertyCategory");
   return (
     <section className="relative overflow-hidden py-20">
       <div className="absolute left-0 top-0">
@@ -36,10 +36,10 @@ const Categories = () => {
               {t("Categories")}
             </p>
             <h2 className="lg:text-52 text-40 mt-4 mb-2 lg:max-w-full font-medium leading-[1.2] text-dark dark:text-white">
-            {t("findTheRight")}
+              {t("findTheRight")}
             </h2>
             <p className="text-dark/50 dark:text-white/50 text-lg lg:max-w-full leading-[1.3] md:max-w-3/4">
-            {t("ExploreA")}
+              {t("ExploreA")}
             </p>
             <Link
               href="/properties"
@@ -72,7 +72,7 @@ const Categories = () => {
                 <div className="flex flex-col gap-2.5">
                   <h3 className="text-white text-2xl">{t("LuxuryVillas")}</h3>
                   <p className="text-white/80 text-base leading-6">
-                  {t("ExquisiteVillas")}
+                    {t("ExquisiteVillas")}
                   </p>
                 </div>
               </Link>
