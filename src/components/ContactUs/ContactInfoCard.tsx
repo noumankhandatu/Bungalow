@@ -1,8 +1,8 @@
 import { Icon } from "@iconify/react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { OrganizationContactInfo } from "@/../utils/apis/organization";
-
+import { useTranslations } from "next-intl";
 interface ContactInfoCardProps {
   contactInfo: OrganizationContactInfo | null;
   imageSrc?: string;
@@ -15,9 +15,8 @@ const ContactInfoCard: React.FC<ContactInfoCardProps> = ({
   contactInfo,
   imageSrc = "/images/contactUs/contactUs.jpg",
   imageAlt = "wall",
-  title = "Contact information",
-  subtitle = "Ready to find your dream home or sell your property? We're here to help!"
 }) => {
+  const t = useTranslations("ContactUS");
   return (
     <div className="relative w-fit">
       <Image
@@ -30,10 +29,10 @@ const ContactInfoCard: React.FC<ContactInfoCardProps> = ({
       />
       <div className="absolute top-6 left-6 lg:top-12 lg:left-12 flex flex-col gap-2">
         <h5 className="text-xl xs:text-2xl mobile:text-3xl font-medium tracking-tight text-white w">
-          {title}
+          {t("contactInfo")}
         </h5>
         <p className="text-sm xs:text-base mobile:text-xm font-normal text-white/80 w">
-          {subtitle}
+          {t("ready")}
         </p>
       </div>
       <div className="absolute bottom-6 left-6 lg:bottom-12 lg:left-12 flex flex-col gap-4 text-white">

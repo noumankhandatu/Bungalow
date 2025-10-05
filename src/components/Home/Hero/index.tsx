@@ -7,11 +7,13 @@ import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { format } from "date-fns";
 import LocationModal from "@/components/shared/LocationModal";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 const HERO_BG_IMAGE = "/img/homebg.svg";
 
 const Hero: React.FC = () => {
+  const t = useTranslations("HeroSection");
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
   // Home filter UI state
@@ -76,13 +78,13 @@ const Hero: React.FC = () => {
               style={{ color: "white" }}
               className="text-white text-6xl sm:text-9xl font-semibold -tracking-wider mt-4 mb-6"
             >
-              Villa Carmen
+              {t("VillaCarmen")}
             </h1>
             <p
               style={{ color: "white" }}
               className="text-inherit text-xm font-medium w"
             >
-              Exquisite properties, exceptional expertise
+              {t("Exquisite")}
             </p>
             {/* Filter bar */}
           </div>
@@ -141,7 +143,7 @@ const Hero: React.FC = () => {
                 >
                   <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm-7.5 9a7.5 7.5 0 1 1 15 0 .75.75 0 0 1-.75.75h-13.5A.75.75 0 0 1 4.5 21Z" />
                 </svg>
-                <span>Guests</span>
+                <span>{t("Guests")}</span>
               </span>
               <div className="flex items-center gap-4">
                 <button
@@ -175,7 +177,7 @@ const Hero: React.FC = () => {
               className="w-full sm:w-auto"
             >
               <button className="w-full h-12 px-6 rounded-full bg-primary text-white font-semibold hover:bg-dark duration-200">
-                Book Now
+                {t("BookNow")}
               </button>
             </Link>
           </div>

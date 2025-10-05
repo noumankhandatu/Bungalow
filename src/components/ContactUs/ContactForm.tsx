@@ -2,14 +2,14 @@
 "use client";
 import { useState } from "react";
 import { toast } from "sonner";
-
+import { useTranslations } from "next-intl";
 interface ContactFormProps {
   onSubmit?: (formData: FormData) => void;
 }
 
 const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-
+  const t = useTranslations('ContactUS');
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -42,7 +42,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
               name="username"
               id="username"
               autoComplete="username"
-              placeholder="Name *"
+              placeholder={t("Name")}
               required
               className="px-6 py-3.5 border border-black/10 dark:border-white/10 rounded-full outline-primary focus:outline w-full"
             />
@@ -51,7 +51,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
               name="mobile"
               id="mobile"
               autoComplete="mobile"
-              placeholder="Phone number *"
+              placeholder={t("Phone")}
               required
               className="px-6 py-3.5 border border-black/10 dark:border-white/10 rounded-full outline-primary focus:outline w-full"
             />
@@ -61,7 +61,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
             name="email"
             id="email"
             autoComplete="email"
-            placeholder="Email address *"
+            placeholder={t("Email")}
             required
             className="px-6 py-3.5 border border-black/10 dark:border-white/10 rounded-full outline-primary focus:outline"
           />
@@ -70,7 +70,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
             cols={50}
             name="message"
             id="message"
-            placeholder="Write here your message"
+            placeholder={t("Message")}
             required
             className="px-6 py-3.5 border border-black/10 dark:border-white/10 rounded-2xl outline-primary focus:outline"
           />
@@ -79,7 +79,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
             disabled={isSubmitting}
             className="px-8 py-4 rounded-full bg-primary text-white text-base font-semibold w-full mobile:w-fit hover:cursor-pointer hover:bg-dark duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isSubmitting ? "Sending..." : "Send message"}
+            {isSubmitting ? "Sending..." : t("SendMessage")}
           </button>
         </div>
       </form>

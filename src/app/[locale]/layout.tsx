@@ -1,15 +1,15 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
+import "./globals.css";
 import Header from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
 import ScrollToTop from "@/components/shared/ScrollToTop";
+import { GoogleMapsProvider } from "@/components/shared/GoogleMapsProvider";
 import { ThemeProvider } from "next-themes";
 import NextTopLoader from "nextjs-toploader";
 import { Toaster } from "sonner";
-import { routing } from "@/i18n/routing";
-import { notFound } from "next/navigation";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
 import "./globals.css";
 
 const font = Bricolage_Grotesque({ subsets: ["latin"] });
@@ -27,25 +27,24 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }>) {
   const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
-
+  const messages = await getMessages();
   return (
-    <html lang="en">
+    <html lang={locale}>
       <body className={`${font.className} bg-white dark:bg-black antialiased`}>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <NextTopLoader color="#07be8a" />
           <ThemeProvider
             attribute="class"
             enableSystem={true}
             defaultTheme="light"
           >
-            <Header />
-            <Toaster richColors position="top-center" />
-            {children}
-            <Footer />
-            <ScrollToTop />
+            <GoogleMapsProvider>
+              <Header />
+              <Toaster richColors position="top-center" />
+              {children}
+              <Footer />
+              <ScrollToTop />
+            </GoogleMapsProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

@@ -11,8 +11,10 @@ import {
 import { useRef } from "react";
 import ListPropertyRow from "./Card/ListPropertyRow";
 import { List } from "lucide-react";
+import { useTranslations } from 'next-intl';
 
 const Properties: React.FC = () => {
+  const t = useTranslations('Accommodation');
   const [items, setItems] = useState<SimplifiedProperty[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -49,10 +51,10 @@ const Properties: React.FC = () => {
       <div className="container max-w-8xl mx-auto px-5 2xl:px-0 pb-24">
         <div className="mb-16 flex flex-col gap-3 ">
           <h2 className="text-40 lg:text-52 font-medium text-black dark:text-white text-center tracking-tight leading-11 mb-2">
-            Accommodation
+            {t("Accommodation")}
           </h2>
           <p className="text-xm font-normal text-black/50 dark:text-white/50 text-center">
-            Discover our pick of the best St Barth luxury villas and apartments{" "}
+          {t("Discover")}{" "}
           </p>
           <div className="flex items-center justify-end gap-2 mt-2">
             <button

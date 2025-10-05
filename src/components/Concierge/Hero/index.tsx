@@ -26,6 +26,9 @@ export default function ConciergeHero({
         className="object-cover object-center brightness-75"
       />
 
+      {/* Black overlay */}
+      <div className="absolute inset-0 bg-black opacity-50 z-0 pointer-events-none" />
+
       <div className="relative z-10 container max-w-8xl mx-auto px-5 2xl:px-0 pt-36 md:pt-52 pb-16 md:pb-24">
         <div className="text-white text-center max-w-5xl mx-auto">
           <h1

@@ -1,5 +1,7 @@
 import TailoredExperiences from "@/components/Concierge/TailoredExperiences";
 import ConciergeHero from "@/components/Concierge/Hero";
+import { fetchOrganizationContactInfo } from "@/../utils/apis/organization";
+import { getTranslations } from "next-intl/server";
 import {
   Info,
   Database,
@@ -14,60 +16,31 @@ import {
   User as UserIcon,
   Mail,
 } from "lucide-react";
-import { fetchOrganizationContactInfo } from "../../../../../utils/apis/organization";
 
 export default async function PrivacyPolicyPage() {
+  const t = await getTranslations("PrivacyPolicy");
+
   const collected = [
-    "Contact details: name, email, phone number",
-    "Booking details: dates, guest counts, preferences",
-    "Usage data: device information, pages viewed, interactions",
+    t("infoWeCollect1"),
+    t("infoWeCollect2"),
+    t("infoWeCollect3"),
   ];
-  const uses = [
-    "Process and manage booking requests and communications",
-    "Provide personalized concierge services and recommendations",
-    "Improve site performance, security, and user experience",
-  ];
-  const rights = [
-    "Access, correct, or delete your personal data",
-    "Object to processing or request restriction",
-    "Data portability, where technically feasible",
-  ];
+  const uses = [t("howWeUse1"), t("howWeUse2"), t("howWeUse3")];
+  const rights = [t("yourRights1"), t("yourRights2"), t("yourRights3")];
 
-  const legalBases = [
-    "Legitimate interests: to operate, secure, and improve our services",
-    "Contract necessity: to process booking requests and related communications",
-    "Consent: for optional experiences, marketing, or where required",
-  ];
+  const legalBases = [t("legalBases1"), t("legalBases2"), t("legalBases3")];
 
-  const dataSharing = [
-    "Trusted processors for payments, infrastructure, analytics, and messaging",
-    "Only the minimum data necessary for each service is shared",
-    "We do not sell your personal data",
-  ];
+  const dataSharing = [t("dataSharing1"), t("dataSharing2"), t("dataSharing3")];
 
-  const retention = [
-    "We retain data only as long as needed for the purposes outlined or as required by law",
-  ];
+  const retention = [t("dataRetention1")];
 
-  const security = [
-    "Encryption in transit and at rest where appropriate",
-    "Access controls, monitoring, and regular security reviews",
-    "Vendor due diligence and least‑privilege practices",
-  ];
+  const security = [t("security1"), t("security2"), t("security3")];
 
-  const internationalTransfers = [
-    "Where data crosses borders, we apply appropriate safeguards consistent with applicable regulations",
-  ];
+  const internationalTransfers = [t("internationalTransfers1")];
 
-  const cookiesPoints = [
-    "Cookies help us operate core features and understand performance",
-    "You can manage preferences via your browser settings",
-  ];
+  const cookiesPoints = [t("cookies1"), t("cookies2")];
 
-  const childrenPoints = [
-    "Our services are not directed to children under 16",
-    "We do not knowingly collect children’s data",
-  ];
+  const childrenPoints = [t("children1"), t("children2")];
 
   const contact = await fetchOrganizationContactInfo();
   const contactList = [
@@ -184,8 +157,8 @@ export default async function PrivacyPolicyPage() {
   return (
     <main>
       <ConciergeHero
-        title="Privacy Policy"
-        subtitle="Your trust matters to us. Learn how we safeguard your personal information and ensure a secure booking experience."
+        title={t("PrivacyPolicy")}
+        subtitle={t("YourTrust")}
         backgroundImage="https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/villa-carmen/images/2025/09/21/10de50c2-49b5-4816-8ddc-9b2e96e6c9d2.jpg"
         alt="Ocean cliffs in St. Barts"
       />
@@ -194,50 +167,46 @@ export default async function PrivacyPolicyPage() {
         <div className="container mx-auto  px-5">
           <div className="relative rounded-2xl border border-dark/10 dark:border-white/10 bg-white/70 dark:bg-white/5 backdrop-blur p-6 md:p-10 shadow-sm">
             <div className="prose dark:prose-invert max-w-none prose-headings:text-dark dark:prose-headings:text-white prose-p:text-dark/70 dark:prose-p:text-white/70 prose-li:marker:text-dark/40 dark:prose-li:marker:text-white/40">
-              <Heading icon={Icons.info}>1. Overview</Heading>
+              <Heading icon={Icons.info}>1. {t("Overview")}</Heading>
               <ul>
                 <li>
-                  <p>
-                    We collect only what we need to deliver and improve our
-                    services, including facilitating bookings, providing
-                    concierge support, and enhancing your experience.
-                  </p>
+                  <p>{t("WeCollect")}</p>
                 </li>
               </ul>
 
-              <Heading icon={Icons.database}>2. Information We Collect</Heading>
+              <Heading icon={Icons.database}>2. {t("InfoWeCollect")}</Heading>
               <MappedList items={collected} />
 
-              <Heading icon={Icons.sparkles}>
-                3. How We Use Your Information
-              </Heading>
+              <Heading icon={Icons.sparkles}>3. {t("HowWeUse")}</Heading>
               <MappedList items={uses} />
 
-              <Heading icon={Icons.scale}>4. Legal Bases</Heading>
+              <Heading icon={Icons.scale}>4. {t("LegalBases")}</Heading>
               <MappedList items={legalBases} />
 
-              <Heading icon={Icons.users}>5. Data Sharing</Heading>
+              <Heading icon={Icons.users}>5. {t("DataSharing")}</Heading>
               <MappedList items={dataSharing} />
 
-              <Heading icon={Icons.clock}>6. Data Retention</Heading>
+              <Heading icon={Icons.clock}>6. {t("DataRetention")}</Heading>
               <MappedList items={retention} />
 
-              <Heading icon={Icons.shieldCheck}>7. Your Rights</Heading>
+              <Heading icon={Icons.shieldCheck}>7. {t("YourRights")}</Heading>
               <MappedList items={rights} />
 
-              <Heading icon={Icons.shieldLock}>8. Security</Heading>
+              <Heading icon={Icons.shieldLock}>8. {t("Security")}</Heading>
               <MappedList items={security} />
 
-              <Heading icon={Icons.globe}>9. International Transfers</Heading>
+              <Heading icon={Icons.globe}>
+                9. {t("InternationalTransfers")}
+              </Heading>
               <MappedList items={internationalTransfers} />
 
-              <Heading icon={Icons.cookie}>10. Cookies</Heading>
+              <Heading icon={Icons.cookie}>10. {t("Cookies")}</Heading>
               <MappedList items={cookiesPoints} />
 
-              <Heading icon={Icons.user}>11. Children</Heading>
+              <Heading icon={Icons.user}>11. {t("Children")}</Heading>
               <MappedList items={childrenPoints} />
 
-              <Heading icon={Icons.mail}>12. Contact Us</Heading>
+              <Heading icon={Icons.mail}>12. {t("ContactUs")}</Heading>
               <MappedList
                 items={
                   contactList.length

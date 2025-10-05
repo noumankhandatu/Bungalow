@@ -1,11 +1,11 @@
 "use client";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import SocialSignUp from "../SocialSignUp";
 import Logo from "@/components/Layout/Header/BrandLogo/Logo";
 import { useContext } from "react";
-import AuthDialogContext from "@/app/context/AuthDialogContext";
+import AuthDialogContext from "@/app/[locale]/context/AuthDialogContext";
 interface SignUpProps {
   signUpOpen?: (open: boolean) => void;
 }

@@ -1,0 +1,176 @@
+{
+    "navigation": {
+        "home": "Home",
+        "properties": "All Properties",
+        "privacy": "Privacy Policy",
+        "faqs": "FAQs",
+        "contact": "Contact Us"
+    },
+    "header": {
+        "language": "Language",
+        "contact": "Contact"
+    },
+    "HeroSection" : {
+        "VillaCarmen": "Villa Carmen",
+        "Exquisite" : "Exquisite properties, exceptional expertise",
+        "Guests" : "Guests",
+        "BookNow" : "Book Now"
+      
+    } ,
+      "Accommodation" : {
+        "Accommodation" : "Accommodation",
+        "Discover" : "Discover our pick of the best St Barth luxury villas and apartments"
+      },
+      "PropertyCategory" : {
+        "Categories" : "Property Categories",
+        "findTheRight" : "Find the right home for your lifestyle.",
+        "ExploreA" : "Explore a curated selection of apartments, villas, and more— thoughtfully matched to how you live and where you want to be.",
+        "BrowseProperties" : "Browse properties",
+        "LuxuryVillas" : "Luxury Villas",
+        "ExquisiteVillas" : "Exquisite villas designed for comfort, style, and unforgettable stays by the sea."
+      },
+      "FeaturedProperty" : {
+        "FeaturedProperties" : "Featured Properties",
+        "Welcome" : "Welcome to Villa Carmen! I am proud to welcome you to my home, a place where charm, comfort, and serenity come together to offer a unique experience. I have carefully designed each space in my villa to ensure an unforgettable stay. Enjoy this modern, highly functional and well-equipped 3-bedroom villa with family or friends, guaranteed to provide a great time. Relax by the heated pool and let yourself be seduced by the soothing atmosphere of the setting. CARMEN For your comfort, Villa Carmen offers you a large private parking lot that can accommodate up to three cars.",
+        "Bedrooms" : "Bedrooms",
+        "Bathrooms" : "Bathrooms",
+        "Guests" : "Guests",
+        "GetInTouch" : "Get in touch",
+        "startingPrice" : "Starting price",
+        "Error" : "Failed to load property images",
+        "ContactForPricing" : "Contact for pricing",
+        "PriceUnavailable" : "Price unavailable",
+        "PremiumAmenities" : "Premium Amenities",
+        "ContactForDetails" : "Contact  for details"
+
+        
+      },
+
+      "ExploreAreas" : {
+        "ExploreAreas" : "Explore Areas",
+        "ExploreTheIsland" : "Explore the island",
+        "DiscoverTheBest" : "Discover the best of St Barth",
+        "BrowseProperties" : "Browse properties"
+      },
+      "GetAFree" : " GET A FREE PROPERTY VALUATION—SELL YOUR HOME WITH CONFIDENCE!",
+      "BrowseThou" : "BROWSE THOUSANDS OF LISTINGS IN PRIME LOCATIONS AT GREAT PRICES!",
+      "GetAFreeProperty" : "GET A FREE PROPERTY VALUATION—SELL YOUR HOME WITH CONFIDENCE!",
+      "BROWSE" : "BROWSE THOUSANDS OF LISTINGS IN PRIME LOCATIONS AT GREAT PRICES!",
+      "enterRealm" : "Enter a realm where exquisite design and timeless luxury come together.",
+      "PopularAreas" : "Popular Areas",
+    
+      "HomeFAQ" : {
+        "everThing" : "Everything about Carmen homes",
+        "Weknow" : "We know that buying, selling, or investing in real estate can be overwhelming. Here are some frequently asked questions to help guide you through the process",
+        "canIPersonalize" : "Can I personalize my Carmen home?",
+        "whereCanIFind" : "Where can I find Carmen homes?",
+        "whatSteps" : "What steps to buy a Carmen?",
+        "DiscoverNeed" : "Discover a diverse range of premium properties, from luxurious apartments to spacious villas, tailored to your needs."
+      },
+      "Footer" : {
+        "StayUptoDate" : "Stay updated with the latest news, promotions, and exclusive offers.",
+        "EnterYourEmail" : "Enter Your Email",
+        "Subscribe" : "Subscribe",
+        "BySubscribing" : "By subscribing, you agree to receive our promotional emails. You can unsubscribe at any time.",
+        "BeginYourPath" : "Begin your path to success contact us today.",
+        "GetInTouch" : "Get In Touch",
+        "ContactUs" : "Contact Us",
+        "LuxuryVillas" : "Luxury Villas"
+      },
+      "AllProperties" : {
+        "Properties" : "Properties",
+        "LuxuryRedefined" : "Luxury Redefined",
+        "StepInto" : "Step into inspiring spaces where elegance meets comfort—exclusive villas crafted for the way you live.",
+        "PropertyLocations" : "Property Locations"
+      },
+      "PrivacyPolicy" : {
+        "PrivacyPolicy" : "Privacy Policy",
+        "YourTrust" : "Your trust matters to us. Learn how we safeguard your personal information and ensure a secure booking experience.",
+        "Overview" : "Overview",
+        "WeCollect" : "We collect only what we need to deliver and improve our services, including facilitating bookings, providing concierge support, and enhancing your experience.",
+        "InfoWeCollect" : "Information We Collect",
+        "infoWeCollect1" : "Contact details: name, email, phone number",
+        "infoWeCollect2" : "Booking details: dates, guest counts, preferences",
+        "infoWeCollect3" : "Usage data: device information, pages viewed, interactions",
+        "HowWeUse" : "How We Use Your Information",
+        "howWeUse1" : "Process and manage booking requests and communications",
+        "howWeUse2" : "Provide personalized concierge services and recommendations",
+        "howWeUse3" : "Improve site performance, security, and user experience",
+        "LegalBases" : "Legal Bases",
+        "legalBases1" : "Legitimate interests: to operate, secure, and improve our services",
+        "legalBases2" : "Contract necessity: to process booking requests and related communications",
+        "legalBases3" : "Consent: for optional experiences, marketing, or where required",
+        "DataSharing" : "Data Sharing",
+        "dataSharing1" : "Trusted processors for payments, infrastructure, analytics, and messaging",
+        "dataSharing2" : "Only the minimum data necessary for each service is shared",
+        "dataSharing3" : "We do not sell your personal data",
+        "DataRetention" : "Data Retention",
+        "dataRetention1" : "We retain data only as long as needed for the purposes outlined or as required by law",
+        "YourRights" : "Your Rights",
+        "yourRights1" : "Access, correct, or delete your personal data",
+        "yourRights2" : "Object to processing or request restriction",
+        "yourRights3" : "Data portability, where technically feasible",
+        "Security" : "Security",
+        "security1" : "Encryption in transit and at rest where appropriate",
+        "security2" : "Access controls, monitoring, and regular security reviews",
+        "security3" : "Vendor due diligence and least‑privilege practices",
+        "InternationalTransfers" : "International Transfers",
+        "internationalTransfers1" : "Where data crosses borders, we apply appropriate safeguards consistent with applicable regulations",
+        "Cookies" : "Cookies",
+        "cookies1" : "Cookies help us operate core features and understand performance",
+        "cookies2" : "You can manage preferences via your browser settings",
+        "Children" : "Children",
+        "children1" : "Our services are not directed to children under 16",
+        "children2" : "We do not knowingly collect children’s data",
+        "ContactUs" : "Contact Us",
+        "contactUs1" : "Address: 127 rue camille bernier, Vitet 97133, St Barthélemy",
+        "contactUs2" : "Phone: +590690629016",
+        "contactUs3" : "Email: contact@villacarmensbh.com",
+        "contactUs4" : "WhatsApp: +590690629016",
+        "Warm" : "Warm & Inviting",
+        "FromyourFirst" : "From your first step in to your last goodbye, we shape each experience",
+        "ToFeel" : "to feel truly personal."
+      },
+      "FAQ" : {
+        "FAq" : "Frequently Asked Questions",
+        "FindQuick" : "Find quick answers to help you plan your stay with confidence—everything you need to know, all in one place.",
+        "HowDoI" : "How do I make a booking request?",
+        "Answer1" : "You can submit a booking request directly on a property page using the booking card. We’ll confirm availability and follow up with next steps.",
+        "WhatPayment" : "What payment methods do you accept?",
+        "Answer2" : "We accept major credit/debit cards and bank transfers. For high‑value stays, split payments can be arranged upon request.",
+        "WhatIs" : "What is your cancellation policy?",
+        "Answer3" : "Cancellation terms vary by property. Before you book, review the policy on the property page. Your confirmation email will also include the specific terms.",
+        "DoYouOffer" : "Do you offer concierge services?",
+        "Answer4" : "Yes. From airport transfers and private chefs to curated local experiences, our concierge team can tailor your stay. Visit the concierge page to learn more.",
+        "IsMyPersonal" : "Is my personal information secure?",
+        "Answer5" : "We take privacy seriously and follow industry best practices to protect your data. See our Privacy Policy for full details."
+   
+      },
+      "ContactUS" : {
+        "contactUs" : "Contact Us",
+        "OurTeam" : "Our team is available to answer all your questions about villa rentals in Saint-Barth. Contact us without obligation",
+        "Authenticity" : "Authenticity",
+        "DiscoverCharm" : "Discover the charm and hidden treasures of St. Barths",
+        "Expertise" : "Expertise",
+        "OurExperience" : "Our experience ensures you enjoy the very best of our island",
+        "Availability" : "Availability 7 days a week",
+        "OurTeamSubHeading" : "Our team is here to assist you with any request",
+        "HaveQuestions" : "Have questions? ready to help!",
+        "Name" : "Name *",
+        "Phone" : "Phone Number *",
+        "Email" : "Email Address *",
+        "Message" : "Write here your message",
+        "SendMessage" : "Send message",
+        "Sending" : "Sending...",
+        "contactInfo" : "Contact information",
+        "ready" : "Ready to find your dream home or sell your property? We're here to help!"
+       
+      },
+      "GetInTouch" : {
+        "GetInTouch" : "Get In Touch",
+        "ContactUs" : "Contact Us"
+      }
+     
+
+
+}

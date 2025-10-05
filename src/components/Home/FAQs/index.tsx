@@ -5,8 +5,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useTranslations } from 'next-intl';
 
 const FAQ: React.FC = () => {
+  const t = useTranslations('HomeFAQ');
+  
   return (
     <section id="faqs" className="py-24">
       <div className="container max-w-8xl mx-auto px-5 2xl:px-0">
@@ -52,12 +55,10 @@ const FAQ: React.FC = () => {
           {/* FAQ Content */}
           <div className="lg:px-12 flex flex-col justify-center">
             <h2 className="lg:text-52 text-40 leading-[1.2] font-medium text-dark dark:text-white mb-4">
-              Everything about Carmen homes
+              {t("everThing")}
             </h2>
             <p className="text-dark/50 dark:text-white/50 pr-0 lg:pr-20 mb-6">
-              We know that buying, selling, or investing in real estate can be
-              overwhelming. Here are some frequently asked questions to help
-              guide you through the process
+            {t("Weknow")}
             </p>
             <div className="my-8">
               <Accordion
@@ -68,32 +69,26 @@ const FAQ: React.FC = () => {
               >
                 <AccordionItem value="item-1">
                   <AccordionTrigger>
-                    1. Can I personalize my Carmen home?
+                  1. {t("canIPersonalize")}
                   </AccordionTrigger>
                   <AccordionContent>
-                    Discover a diverse range of premium properties, from
-                    luxurious apartments to spacious villas, tailored to your
-                    needs.
+                  {t("DiscoverNeed")}
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-2">
                   <AccordionTrigger>
-                    2. Where can I find Carmen homes?
+                  2. {t("whereCanIFind")}
                   </AccordionTrigger>
                   <AccordionContent>
-                    Discover a diverse range of premium properties, from
-                    luxurious apartments to spacious villas, tailored to your
-                    needs.
+                  {t("DiscoverNeed")}
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-3">
                   <AccordionTrigger>
-                    3. What steps to buy a Carmen?
+                    3. {t("whereCanIFind")}
                   </AccordionTrigger>
                   <AccordionContent>
-                    Discover a diverse range of premium properties, from
-                    luxurious apartments to spacious villas, tailored to your
-                    needs.
+                  {t("DiscoverNeed")}
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>

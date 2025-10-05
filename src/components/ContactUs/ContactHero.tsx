@@ -1,4 +1,5 @@
 import ConciergeHero from "@/components/Concierge/Hero";
+import { useTranslations } from "next-intl";
 
 interface ContactHeroProps {
   title?: string;
@@ -8,15 +9,14 @@ interface ContactHeroProps {
 }
 
 const ContactHero: React.FC<ContactHeroProps> = ({
-  title = "Contact Us",
-  subtitle = "Our team is available to answer all your questions about villa rentals in Saint-Barth. Contact us without obligation",
-  backgroundImage = "/all/r6.png",
-  alt = "Ocean cliffs in St. Barts"
+  backgroundImage = "https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/villa-carmen/images/2025/09/21/ee56b857-5bf2-49f8-b21f-0d47b1a7120e.jpg",
+  alt = "Ocean cliffs in St. Barts",
 }) => {
+  const t = useTranslations("ContactUS");
   return (
     <ConciergeHero
-      title={title}
-      subtitle={subtitle}
+      title={t("contactUs")}
+      subtitle={t("OurTeam")}
       backgroundImage={backgroundImage}
       alt={alt}
     />

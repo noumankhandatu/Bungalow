@@ -8,7 +8,7 @@ import {
   CarouselItem,
   type CarouselApi,
 } from "@/components/ui/carousel";
-import { testimonials } from "@/app/api/testimonial";
+import { testimonials } from "@/app/[locale]/api/testimonial";
 
 const Testimonial = () => {
   const [api, setApi] = React.useState<CarouselApi | undefined>(undefined);

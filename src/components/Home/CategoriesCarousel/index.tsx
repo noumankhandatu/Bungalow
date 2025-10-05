@@ -1,11 +1,20 @@
-"use client"
+"use client";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Icon } from "@iconify/react";
-import { fetchCategories, SimplifiedCategory } from "@/../utils/apis/categories";
-import Link from "next/link";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import {
+  fetchCategories,
+  SimplifiedCategory,
+} from "@/../utils/apis/categories";
+import { Link } from "@/i18n/navigation";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const CategoriesCarousel: React.FC = () => {
   const [items, setItems] = useState<SimplifiedCategory[]>([]);
@@ -27,7 +36,9 @@ const CategoriesCarousel: React.FC = () => {
     return (
       <section className="py-14">
         <div className="container max-w-8xl mx-auto px-5 2xl:px-0">
-          <p className="text-dark/50 dark:text-white/50">Loading categories...</p>
+          <p className="text-dark/50 dark:text-white/50">
+            Loading categories...
+          </p>
         </div>
       </section>
     );
@@ -56,13 +67,31 @@ const CategoriesCarousel: React.FC = () => {
           <Carousel className="px-12">
             <CarouselContent className="gap-6">
               {items.map((cat) => (
-                <CarouselItem key={cat.id} className="basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-[16.66%] 2xl:basis-[16.66%]">
-                  <Link href={`/categories/${cat.slug}`} className="group flex flex-col items-center justify-center gap-2 py-2 duration-200">
+                <CarouselItem
+                  key={cat.id}
+                  className="basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-[16.66%] 2xl:basis-[16.66%]"
+                >
+                  <Link
+                    href={`/categories/${cat.slug}`}
+                    className="group flex flex-col items-center justify-center gap-2 py-2 duration-200"
+                  >
                     <div className="h-12 w-full flex items-center justify-center">
                       {cat.imageUrl ? (
-                        <Image src={cat.imageUrl} alt={cat.title} height={28} width={28} unoptimized={true} className="object-contain opacity-80 group-hover:opacity-100" />
+                        <Image
+                          src={cat.imageUrl}
+                          alt={cat.title}
+                          height={28}
+                          width={28}
+                          unoptimized={true}
+                          className="object-contain opacity-80 group-hover:opacity-100"
+                        />
                       ) : (
-                        <Icon icon="ph:image-duotone" width={22} height={22} className="text-dark/40 dark:text-white/40" />
+                        <Icon
+                          icon="ph:image-duotone"
+                          width={22}
+                          height={22}
+                          className="text-dark/40 dark:text-white/40"
+                        />
                       )}
                     </div>
                     <p className="text-xs text-dark/70 dark:text-white/70 group-hover:text-primary text-center leading-tight max-w-[9rem] truncate">
@@ -82,5 +111,3 @@ const CategoriesCarousel: React.FC = () => {
 };
 
 export default CategoriesCarousel;
-
-
