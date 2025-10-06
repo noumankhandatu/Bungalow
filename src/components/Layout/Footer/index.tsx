@@ -1,25 +1,8 @@
 import { Link } from "@/i18n/navigation";
-import { Icon } from "@iconify/react";
 import { navLinks } from "@/app/[locale]/api/navlink";
 import { useTranslations } from "next-intl";
 
-const socialLinks = [
-  {
-    href: "#",
-    icon: "ph:x-logo-bold",
-    label: "X",
-  },
-  {
-    href: "#",
-    icon: "ph:facebook-logo-bold",
-    label: "Facebook",
-  },
-  {
-    href: "#",
-    icon: "ph:instagram-logo-bold",
-    label: "Instagram",
-  },
-];
+// social links removed because the section is commented out
 
 const footerColumns = [
   { start: 0, end: 3, className: "md:col-span-3 sm:col-span-6 col-span-12" },
@@ -75,8 +58,8 @@ const Footer = () => {
           </div>
         </div> */}
         <div className="py-16 border-b border-white/10">
-          <div className="grid grid-cols-12 sm:gap-10 gap-y-6">
-            <div className="md:col-span-7 col-span-12">
+          <div className="grid grid-cols-12 sm:gap-10 gap-y-6 justify-items-center md:justify-items-start">
+            <div className="md:col-span-7 col-span-12 text-center md:text-left">
               <h2
                 style={{ color: "white" }}
                 className="text-white leading-[1.2] text-40 font-medium mb-6 lg:max-w-3/4 w"
@@ -85,14 +68,14 @@ const Footer = () => {
               </h2>
               <Link
                 href="/contactus"
-                className="bg-primary text-base font-semibold py-4 px-8 rounded-full text-white hover:bg-white hover:text-dark duration-300 hover:cursor-pointer"
+                className="bg-primary text-base font-semibold py-4 px-8 rounded-full text-white hover:bg-white hover:text-dark duration-300 hover:cursor-pointer inline-block mx-auto md:mx-0"
               >
                 {t("GetInTouch")}
               </Link>
             </div>
             {footerColumns.map((col, index) => (
               <div className={col.className} key={index}>
-                <div className="flex flex-col gap-4 w-fit">
+                <div className="flex flex-col gap-4 w-fit items-center md:items-start mx-auto md:mx-0">
                   {navLinks.slice(col.start, col.end).map((item, itemIndex) => (
                     <div key={itemIndex}>
                       <Link
@@ -108,11 +91,14 @@ const Footer = () => {
             ))}
           </div>
         </div>
-        <div className="flex justify-between md:flex-nowrap flex-wrap items-center py-6 gap-6">
-          <p style={{ color: "white" }} className="text-white/40 text-sm w">
+        <div className="flex justify-center md:justify-between md:flex-nowrap flex-wrap items-center py-6 gap-6 text-center">
+          <p
+            style={{ color: "white" }}
+            className="text-white/40 text-sm w-full md:w-auto md:text-left"
+          >
             ©2025 Carmen
           </p>
-          <div className="flex gap-8 items-center">
+          <div className="flex gap-8 items-center w-full md:w-auto justify-center md:justify-start">
             {legalLinks.map((item, index) => (
               <Link
                 href={item.href}
