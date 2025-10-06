@@ -9,7 +9,7 @@ interface HeroFilterProps {
   onLocationModalOpen?: () => void;
 }
 
-const HeroFilter: React.FC<HeroFilterProps> = ({ onLocationModalOpen }) => {
+const HeroFilter: React.FC<HeroFilterProps> = ({}) => {
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
   const [guests, setGuests] = useState<number>(1);
