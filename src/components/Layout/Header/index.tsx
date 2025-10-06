@@ -97,7 +97,7 @@ const Header: React.FC = () => {
         <div className="flex justify-between items-center gap-2 w-full">
           <div>
             <Link href="/">
-              <Logo />
+              <Logo isHomepage={isHomepage} sticky={sticky} />
             </Link>
           </div>
 
@@ -124,7 +124,6 @@ const Header: React.FC = () => {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-6">
-            <LanguageSelector showText={false} />
             <button
               className="hover:cursor-pointer"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
