@@ -11,10 +11,10 @@ import {
 import { useRef } from "react";
 import ListPropertyRow from "./Card/ListPropertyRow";
 import { List } from "lucide-react";
-import { useTranslations } from 'next-intl';
+import { useTranslations } from "next-intl";
 
 const Properties: React.FC = () => {
-  const t = useTranslations('Accommodation');
+  const t = useTranslations("Accommodation");
   const [items, setItems] = useState<SimplifiedProperty[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -54,7 +54,7 @@ const Properties: React.FC = () => {
             {t("Accommodation")}
           </h2>
           <p className="text-xm font-normal text-black/50 dark:text-white/50 text-center">
-          {t("Discover")}{" "}
+            {t("Discover")}{" "}
           </p>
           <div className="flex items-center justify-end gap-2 mt-2">
             <button
@@ -109,7 +109,11 @@ const Properties: React.FC = () => {
           (view === "grid" ? (
             <div
               ref={gridRef}
-              className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10"
+              className={`grid gap-10 ${
+                items.length === 2
+                  ? "grid-cols-1 md:grid-cols-2 justify-center max-w-4xl mx-auto"
+                  : "grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
+              }`}
             >
               {items.map((item) => (
                 <div key={item.id} className="">

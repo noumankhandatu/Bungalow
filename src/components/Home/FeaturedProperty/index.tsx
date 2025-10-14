@@ -3,7 +3,7 @@ import * as React from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { Icon } from "@iconify/react";
-import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import {
   Carousel,
   CarouselContent,
@@ -16,7 +16,7 @@ import {
 } from "@/../utils/apis/properties";
 
 const FeaturedProperty: React.FC = () => {
-  const t = useTranslations("FeaturedProperty");
+  const locale = useLocale();
   const [api, setApi] = React.useState<CarouselApi | undefined>(undefined);
   const [current, setCurrent] = React.useState(0);
   const [count, setCount] = React.useState(0);
@@ -96,7 +96,7 @@ const FeaturedProperty: React.FC = () => {
                           className="text-4xl text-gray-400 mx-auto mb-2"
                         />
                         <p className="text-gray-500 dark:text-gray-400">
-                          {t("Error")}
+                          {locale === "en" ? "Error" : "Erreur"}
                         </p>
                       </div>
                     </div>
@@ -134,7 +134,9 @@ const FeaturedProperty: React.FC = () => {
                           className="text-4xl text-gray-400 mx-auto mb-2"
                         />
                         <p className="text-gray-500 dark:text-gray-400">
-                          No images available
+                          {locale === "en"
+                            ? "No images available"
+                            : "Aucune image disponible"}
                         </p>
                       </div>
                     </div>
@@ -161,7 +163,9 @@ const FeaturedProperty: React.FC = () => {
                   icon="ph:house-simple-fill"
                   className="text-2xl text-primary "
                 />
-                {t("FeaturedProperties")}
+                {locale === "en"
+                  ? "Featured Properties"
+                  : "Propriétés en vedette"}
               </p>
               {loading ? (
                 <div className="space-y-4">
@@ -171,10 +175,14 @@ const FeaturedProperty: React.FC = () => {
               ) : error || !property ? (
                 <div className="space-y-4">
                   <h2 className="lg:text-52 text-40 font-medium text-dark dark:text-white">
-                    Property Not Available
+                    {locale === "en"
+                      ? "Property Not Available"
+                      : "Propriété non disponible"}
                   </h2>
                   <p className="text-dark/50 dark:text-white/50 text-base">
-                    Unable to load property details at this time.
+                    {locale === "en"
+                      ? "Unable to load property details at this time."
+                      : "Impossible de charger les détails de la propriété à ce moment."}
                   </p>
                 </div>
               ) : (
@@ -192,7 +200,9 @@ const FeaturedProperty: React.FC = () => {
                     <p className="text-dark/50 dark:text-white/50 text-base">
                       {property.city ||
                         property.areaName ||
-                        "Location not specified"}
+                        (locale === "en"
+                          ? "Location not specified"
+                          : "Emplacement non spécifié")}
                     </p>
                   </div>
                 </>
@@ -206,12 +216,16 @@ const FeaturedProperty: React.FC = () => {
               </div>
             ) : error || !property ? (
               <p className="text-base text-dark/50 dark:text-white/50">
-                Unable to load property description.
+                {locale === "en"
+                  ? "Unable to load property description."
+                  : "Impossible de charger la description de la propriété."}
               </p>
             ) : (
               <p className="text-base text-dark/50 dark:text-white/50">
                 {property.description ||
-                  "No description available for this property."}
+                  (locale === "en"
+                    ? "No description available for this property."
+                    : "Aucune description disponible pour cette propriété.")}
               </p>
             )}
             {loading ? (
@@ -233,7 +247,9 @@ const FeaturedProperty: React.FC = () => {
                     />
                   </div>
                   <h6 className="text-gray-500 dark:text-gray-400">
-                    Details unavailable
+                    {locale === "en"
+                      ? "Details unavailable"
+                      : "Détails non disponibles"}
                   </h6>
                 </div>
               </div>
@@ -261,7 +277,13 @@ const FeaturedProperty: React.FC = () => {
                     </div>
                     <h6 className="">
                       {property.bedrooms}{" "}
-                      {property.bedrooms === 1 ? t("Bedroom") : t("Bedrooms")}
+                      {property.bedrooms === 1
+                        ? locale === "en"
+                          ? "Bedroom"
+                          : "Chambre"
+                        : locale === "en"
+                        ? "Bedrooms"
+                        : "Chambres"}
                     </h6>
                   </div>
                 )}
@@ -288,8 +310,12 @@ const FeaturedProperty: React.FC = () => {
                     <h6 className="">
                       {property.bathrooms}{" "}
                       {property.bathrooms === 1
-                        ? t("Bathroom")
-                        : t("Bathrooms")}
+                        ? locale === "en"
+                          ? "Bathroom"
+                          : "Salle de bain"
+                        : locale === "en"
+                        ? "Bathrooms"
+                        : "Salles de bain"}
                     </h6>
                   </div>
                 )}
@@ -299,7 +325,8 @@ const FeaturedProperty: React.FC = () => {
                       <Icon icon="ph:users" className="text-xl text-primary" />
                     </div>
                     <h6 className="">
-                      Up to {property.maxGuests} {t("Guests")}
+                      Up to {property.maxGuests}{" "}
+                      {locale === "en" ? "Guests" : "Invités"}
                     </h6>
                   </div>
                 )}
@@ -308,17 +335,21 @@ const FeaturedProperty: React.FC = () => {
                     <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
                       <Icon icon="ph:star" className="text-xl text-primary" />
                     </div>
-                    <h6 className="">{t("PremiumAmenities")}</h6>
+                    <h6 className="">
+                      {locale === "en"
+                        ? "Premium Amenities"
+                        : "Équipements haut de gamme"}
+                    </h6>
                   </div>
                 )}
               </div>
             )}
             <div className="flex gap-10">
               <Link
-                href="/contactus"
+                href="/properties"
                 className="py-4 px-8 bg-primary hover:bg-dark duration-300 rounded-full text-white"
               >
-                {t("GetInTouch")}
+                {locale === "en" ? "Learn More" : "En savoir plus"}
               </Link>
               {loading ? (
                 <div>
@@ -328,11 +359,15 @@ const FeaturedProperty: React.FC = () => {
               ) : error || !property ? (
                 <div>
                   <h4 className="text-3xl text-dark dark:text-white font-medium">
-                    {t("ContactForPricing")}
+                    {locale === "en"
+                      ? "Contact For Pricing"
+                      : "Contactez pour le prix"}
                   </h4>
                   <p className="text-base text-dark/50">
                     {" "}
-                    {t("PriceUnavailable")}
+                    {locale === "en"
+                      ? "Price Unavailable"
+                      : "Prix non disponible"}
                   </p>
                 </div>
               ) : (
@@ -344,7 +379,9 @@ const FeaturedProperty: React.FC = () => {
                   </h4>
                   <p className="text-base text-dark/50">
                     {property.price
-                      ? t("startingPrice")
+                      ? locale === "en"
+                        ? "Starting Price"
+                        : "Prix de départ"
                       : "Contact us for details"}
                   </p>
                 </div>

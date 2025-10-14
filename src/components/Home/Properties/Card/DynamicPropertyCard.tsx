@@ -2,10 +2,13 @@ import { Icon } from "@iconify/react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { SimplifiedProperty } from "@/../utils/apis/properties";
+import { useLocale } from "next-intl";
 
 const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
   item,
 }) => {
+  const locale = useLocale();
+
   const {
     title,
     slug,
@@ -82,11 +85,15 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
             <div>
               {formattedPrice && formattedPrice !== "0" ? (
                 <button className="text-base font-normal text-primary px-5 py-2 rounded-full bg-primary/10">
-                  From ${formattedPrice} / night
+                  {locale === "en"
+                    ? `From ${formattedPrice} / night`
+                    : `De ${formattedPrice} / nuit`}
                 </button>
               ) : (
                 <span className="text-sm font-normal text-primary px-4 py-1.5 rounded-full bg-primary/10">
-                  Contact for pricing
+                  {locale === "en"
+                    ? "Contact for pricing"
+                    : "Contactez pour le prix"}
                 </span>
               )}
             </div>
@@ -96,7 +103,7 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
               <div className="flex items-center gap-2">
                 <Icon icon={"solar:bed-linear"} width={20} height={20} />
                 <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
-                  {bedrooms} Beds
+                  {bedrooms} {locale === "en" ? "Beds" : "Lits"}
                 </p>
               </div>
             )}
@@ -104,7 +111,7 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
               <div className="flex items-center gap-2">
                 <Icon icon={"solar:bath-linear"} width={20} height={20} />
                 <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
-                  {bathrooms} Baths
+                  {bathrooms} {locale === "en" ? "Baths" : "Thermes"}
                 </p>
               </div>
             )}
@@ -112,10 +119,24 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
               <div className="flex items-center gap-2">
                 <Icon icon={"ph:users"} width={20} height={20} />
                 <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
-                  {maxGuests} Guests
+                  {maxGuests} {locale === "en" ? "Guests" : "Invités"}
                 </p>
               </div>
             )}
+          </div>
+          <div className="mt-6">
+            <Link href={`/properties/${slug}`}>
+              <button className="w-full bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-primary/90 transition duration-300 flex items-center justify-center gap-2">
+                {locale === "en"
+                  ? "View Villa Details"
+                  : "Voir les détails de la villa"}
+                <Icon
+                  icon={"solar:arrow-right-linear"}
+                  width={18}
+                  height={18}
+                />
+              </button>
+            </Link>
           </div>
         </div>
       </div>

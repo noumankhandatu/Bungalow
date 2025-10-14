@@ -73,6 +73,12 @@ const Header: React.FC = () => {
     pathname === `/privacy-policy` ||
     pathname === `/contactus`;
 
+  const IsPropertyPage =
+    pathname === `/properties` ||
+    pathname === `/properties/villa-carmen` ||
+    pathname === `/properties/loumag-vitet-apartment`;
+
+  console.log(pathname, "pathname");
   // Translated navigation links without locale prefix (next-intl Link handles this)
   const translatedNavLinks = [
     { labelKey: t("home"), href: "/" },
@@ -97,7 +103,11 @@ const Header: React.FC = () => {
         <div className="flex justify-between items-center gap-2 w-full">
           <div>
             <Link href="/">
-              <Logo isHomepage={isHomepage} sticky={sticky} />
+              <Logo
+                isHomepage={isHomepage}
+                sticky={sticky}
+                IsPropertyPage={IsPropertyPage}
+              />
             </Link>
           </div>
 

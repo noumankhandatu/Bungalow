@@ -13,6 +13,7 @@ import {
   CarouselPrevious,
   CarouselApi,
 } from "@/components/ui/carousel";
+import { useLocale } from "next-intl";
 
 type Props = { item: SimplifiedProperty };
 
@@ -31,12 +32,8 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
     amenities,
   } = item;
 
+  const locale = useLocale();
   const [, setApi] = useState<CarouselApi | null>(null);
-  // Remove selectedIndex and slideCount, and related logic for dots
-
-  // const formattedPrice = typeof price !== 'undefined' && price !== null && price !== ''
-  //   ? Math.floor(Number(price)).toLocaleString()
-  //   : undefined
 
   const hasBedrooms = typeof bedrooms === "number" ? bedrooms > 0 : false;
   const hasBathrooms =
@@ -147,19 +144,22 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
 
           {description && (
             <p className="text-sm text-black/70 dark:text-white/70 line-clamp-3">
-              {description} <span className="underline">Read More</span>
+              {description}{" "}
+              <span className="underline">
+                {locale === "en" ? "Read More" : "En savoir plus"}
+              </span>
             </p>
           )}
 
           <h4 className="text-lg font-medium text-black dark:text-white mt-2">
-            Features
+            {locale === "en" ? "Features" : "Caractéristiques"}
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4 pt-2">
             {hasBedrooms && (
               <div className="flex items-center gap-2">
                 <Icon icon={"solar:bed-linear"} width={20} height={20} />
                 <span className="text-sm text-black dark:text-white">
-                  {bedrooms} Beds
+                  {bedrooms} {locale === "en" ? "Beds" : "Lits"}
                 </span>
               </div>
             )}
@@ -167,7 +167,7 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
               <div className="flex items-center gap-2">
                 <Icon icon={"solar:bath-linear"} width={20} height={20} />
                 <span className="text-sm text-black dark:text-white">
-                  {bathrooms} Baths
+                  {bathrooms} {locale === "en" ? "Baths" : "Thermes"}
                 </span>
               </div>
             )}
@@ -175,31 +175,46 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
               <div className="flex items-center gap-2">
                 <Icon icon={"ph:users"} width={20} height={20} />
                 <span className="text-sm text-black dark:text-white">
-                  {maxGuests} Guests
+                  {maxGuests} {locale === "en" ? "Guests" : "Invitées"}
                 </span>
               </div>
             )}
-            {Array.isArray(amenities) &&
-              amenities.slice(0, 9).map((a, idx) => {
-                const iconName = a?.icon?.trim();
-                const showFallback = !isValidIconName(iconName);
-                return (
-                  <div key={idx} className="flex items-center gap-3 py-1">
-                    {showFallback ? (
-                      <Icon
-                        icon={"solar:check-circle-linear"}
-                        width={20}
-                        height={20}
-                      />
-                    ) : (
-                      <Icon icon={iconName as string} width={20} height={20} />
-                    )}
-                    <span className="text-sm text-black dark:text-white">
-                      {a?.name}
-                    </span>
-                  </div>
-                );
-              })}
+            {Array.isArray(amenities) && amenities.length > 0 && (
+              <>
+                <div className="col-span-full mt-2">
+                  <h5 className="text-base font-medium text-black dark:text-white mb-2">
+                    {locale === "en" ? "Amenities" : "Équipements"}
+                  </h5>
+                </div>
+                {amenities.slice(0, 9).map((a, idx) => {
+                  const iconName = a?.icon?.trim();
+                  const showFallback = !isValidIconName(iconName);
+                  return (
+                    <div key={idx} className="flex items-center gap-3 py-1">
+                      {showFallback ? (
+                        <Icon
+                          icon={"solar:check-circle-linear"}
+                          width={20}
+                          height={20}
+                        />
+                      ) : (
+                        <Icon
+                          icon={iconName as string}
+                          width={20}
+                          height={20}
+                        />
+                      )}
+                      <span className="text-sm text-black dark:text-white">
+                        {locale === "en"
+                          ? a?.name
+                          : // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                            (a as any)?.name_fr ?? a?.name}
+                      </span>
+                    </div>
+                  );
+                })}
+              </>
+            )}
           </div>
 
           <div className="pt-4">
@@ -207,7 +222,7 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
               href={`/properties/${slug}`}
               className="inline-flex items-center gap-2 px-5 py-2  border border-dark/10 dark:border-white/20 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition bg-primary text-white"
             >
-              View Property
+              {locale === "en" ? "View Property" : "Voir la propriété"}
               <Icon icon={"solar:arrow-right-linear"} width={18} height={18} />
             </Link>
           </div>

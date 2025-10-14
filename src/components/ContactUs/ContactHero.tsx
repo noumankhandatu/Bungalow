@@ -9,7 +9,7 @@ interface ContactHeroProps {
 }
 
 const ContactHero: React.FC<ContactHeroProps> = ({
-  backgroundImage = "https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/villa-carmen/images/2025/09/21/ee56b857-5bf2-49f8-b21f-0d47b1a7120e.jpg",
+  backgroundImage = "https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/loumag-vitet-apartment/images/2025/09/21/40176bd0-43ac-41ba-b8c3-b04fbda713bb.jpghttps://villa-carmen.nyc3.cdn.digitaloceanspaces.com/loumag-vitet-apartment/images/2025/09/21/631a65e0-4638-431d-b00c-3b96fcad1fa1.jpg",
   alt = "Ocean cliffs in St. Barts",
 }) => {
   const t = useTranslations("ContactUS");
