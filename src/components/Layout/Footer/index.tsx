@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { navLinks } from "@/app/[locale]/api/navlink";
-import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 
 // social links removed because the section is commented out
 
@@ -15,7 +15,7 @@ const legalLinks = [
 ];
 
 const Footer = () => {
-  const t = useTranslations("Footer");
+  const locale = useLocale();
   return (
     <footer className="relative z-10 bg-dark">
       <div className="container mx-auto max-w-8xl pt-14 px-4 sm:px-6 lg:px-0">
@@ -64,13 +64,15 @@ const Footer = () => {
                 style={{ color: "white" }}
                 className="text-white leading-[1.2] text-40 font-medium mb-6 lg:max-w-3/4 w"
               >
-                {t("BeginYourPath")}
+                {locale === "en"
+                  ? "Begin your path to success contact us today."
+                  : "Commencez votre chemin vers le succès, contactez-nous dès aujourd'hui."}
               </h2>
               <Link
                 href="/contactus"
                 className="bg-primary text-base font-semibold py-4 px-8 rounded-full text-white hover:bg-white hover:text-dark duration-300 hover:cursor-pointer inline-block mx-auto md:mx-0"
               >
-                {t("GetInTouch")}
+                {locale === "en" ? "Get In Touch" : "Entrer en contact"}
               </Link>
             </div>
             {footerColumns.map((col, index) => (
@@ -80,7 +82,7 @@ const Footer = () => {
                     <div key={itemIndex}>
                       <Link
                         href={item.href}
-                        className="text-white/40 text-xm hover:text-white"
+                        className="text-white/40 text-xm hover:text-white capitalize"
                       >
                         {item.labelKey}
                       </Link>
@@ -102,7 +104,7 @@ const Footer = () => {
             {legalLinks.map((item, index) => (
               <Link
                 href={item.href}
-                className="text-white/40 hover:text-primary text-sm"
+                className="text-white/40 hover:text-primary text-sm capitalize"
                 key={index}
               >
                 {item.label}

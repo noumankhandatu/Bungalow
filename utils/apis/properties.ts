@@ -65,6 +65,15 @@ export type SimplifiedProperty = {
   areaName?: string;
   description?: string;
   amenities?: { name?: string; icon?: string }[];
+  location?: {
+    address?: string;
+    state?: string;
+    country?: string;
+    city?: string;
+    lat?: number;
+    lng?: number;
+    mapUrl?: string;
+  };
 };
 
 export type PropertiesResult = {
@@ -99,13 +108,52 @@ export async function fetchProperties(
         : {}),
     },
   });
+
   const payload = response.data;
   const list = payload?.responseObject || [];
   const items = list.map((p) => {
-    const title = p.title || p.title_fr || "Untitled";
+    const title = p.title || (p as any).title_fr || "Untitled";
     const imageUrl =
       p.imageFeatured ||
       (p.imageUrls && p.imageUrls.length > 0 ? p.imageUrls[0] : undefined);
+
+    // Compose the location object if available (lat/lng from either lat/lng or latitude/longitude field)
+    let location:
+      | {
+          address?: string;
+          state?: string;
+          country?: string;
+          city?: string;
+          lat?: number;
+          lng?: number;
+          mapUrl?: string;
+        }
+      | undefined = undefined;
+
+    if (p.location) {
+      const loc: any = p.location;
+      location = {
+        address: loc.address,
+        state: loc.state,
+        country: loc.country,
+        city: loc.city,
+        // support for possible latitude/longitude or lat/lng fields
+        lat:
+          typeof loc.lat === "number"
+            ? loc.lat
+            : typeof loc.latitude === "number"
+            ? loc.latitude
+            : undefined,
+        lng:
+          typeof loc.lng === "number"
+            ? loc.lng
+            : typeof loc.longitude === "number"
+            ? loc.longitude
+            : undefined,
+        mapUrl: loc.mapUrl,
+      };
+    }
+
     return {
       id: p.id,
       title,
@@ -120,7 +168,8 @@ export async function fetchProperties(
       areaName: p.area?.name,
       description: p.description || (p as any).description_fr,
       amenities: p.amenities,
-    } as SimplifiedProperty;
+      location,
+    } as SimplifiedProperty & { location?: typeof location };
   });
   return { items, pagination: payload.pagination };
 }

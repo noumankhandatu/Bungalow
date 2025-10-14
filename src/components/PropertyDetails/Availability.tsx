@@ -6,18 +6,21 @@ import { DateRange, Range, RangeKeyDict } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { fetchBlockedDates } from "@/../utils/apis/bookings";
+import { useLocale } from "next-intl";
 
 type Props = {
   propertyId: string;
 };
 
 const Availability: React.FC<Props> = ({ propertyId }) => {
+  const locale = useLocale();
   const [blocked, setBlocked] = useState<Date[]>([]);
   const [range, setRange] = useState<Range>({
     startDate: new Date(),
     endDate: addDays(new Date(), 3),
     key: "selection",
   });
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
 
   useEffect(() => {
     let mounted = true;
@@ -42,6 +45,19 @@ const Availability: React.FC<Props> = ({ propertyId }) => {
     };
   }, [propertyId]);
 
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsSmallScreen(window.innerWidth < 768); // md breakpoint
+    };
+
+    checkScreenSize();
+    window.addEventListener("resize", checkScreenSize);
+
+    return () => {
+      window.removeEventListener("resize", checkScreenSize);
+    };
+  }, []);
+
   const disabledDay = useMemo(() => {
     return (date: Date) => blocked.some((b) => isSameDay(b, date));
   }, [blocked]);
@@ -58,20 +74,22 @@ const Availability: React.FC<Props> = ({ propertyId }) => {
   return (
     <div className="w-full mb-10">
       <h2 className="text-2xl md:text-3xl font-serif text-dark dark:text-white mb-2">
-        Availability
+        {locale === "en" ? "Availability" : "Disponibilité"}
       </h2>
       <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-        Unavailable dates are shown with strikethrough
+        {locale === "en"
+          ? "Unavailable dates are shown with strikethrough"
+          : "Les dates non disponibles sont indiquées barrées"}
       </p>
-      <div className="rounded-lg border border-dark/10 dark:border-white/15 p-2 overflow-hidden">
+
+      <div className="rounded-lg border border-dark/10 dark:border-white/15 p-2 ">
         <DateRange
           ranges={[range]}
           onChange={onChange}
-          months={3}
+          months={isSmallScreen ? 1 : 2}
           direction="horizontal"
           showDateDisplay={false}
           showMonthArrow
-          showMonthAndYearPickers
           minDate={new Date()}
           disabledDay={disabledDay}
           dragSelectionEnabled={false}

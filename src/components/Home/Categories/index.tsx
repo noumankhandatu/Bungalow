@@ -50,7 +50,7 @@ const Categories = () => {
           </div>
           <div className="lg:col-span-6 col-span-12">
             <div className="relative rounded-2xl overflow-hidden group">
-              <Link href="/residential-homes">
+              <Link href="/properties">
                 <Image
                   src="https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/villa-carmen/images/2025/09/21/1e8a42c1-3541-4e67-97d6-b73f6246135f.jpg"
                   alt="villas"
@@ -61,7 +61,7 @@ const Categories = () => {
                 />
               </Link>
               <Link
-                href="/residential-homes"
+                href="/properties"
                 className="absolute w-full h-full bg-gradient-to-b from-black/0 to-black/80 top-full flex flex-col justify-between pl-10 pb-10 group-hover:top-0 duration-500"
               >
                 <div className="flex justify-end mt-6 mr-6">
