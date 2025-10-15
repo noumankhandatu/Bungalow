@@ -68,7 +68,6 @@ const FeaturedProperty: React.FC = () => {
     }
   };
 
-  console.log(property?.price, "property.price");
   return (
     <section className="py-20">
       <div className="container max-w-8xl mx-auto px-5 2xl:px-0">

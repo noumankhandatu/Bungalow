@@ -78,7 +78,6 @@ const Header: React.FC = () => {
     pathname === `/properties/villa-carmen` ||
     pathname === `/properties/loumag-vitet-apartment`;
 
-  console.log(pathname, "pathname");
   // Translated navigation links without locale prefix (next-intl Link handles this)
   const translatedNavLinks = [
     { labelKey: t("home"), href: "/" },

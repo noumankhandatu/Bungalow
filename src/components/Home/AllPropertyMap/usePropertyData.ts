@@ -76,7 +76,6 @@ export function usePropertyData() {
               longitude = coords.lng;
             }
           }
-          console.log(property.location?.country, "property");
           transformedProperties.push({
             id: property.id,
             slug: property.slug,
