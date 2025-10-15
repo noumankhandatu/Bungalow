@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import {
   Accordion,
@@ -5,22 +7,99 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { useTranslations } from 'next-intl';
+import { useLocale } from "next-intl";
 
 const FAQ: React.FC = () => {
-  const t = useTranslations('HomeFAQ');
-  
+  const locale = useLocale();
+
+  // English and French FAQ entries
+  const faqs = [
+    {
+      question: {
+        en: "🏠 Can I rent both accommodations at the same time?",
+        fr: "🏠 Puis-je louer les deux hébergements en même temps ?",
+      },
+      answer: {
+        en: "Yes, it is possible to rent both the apartment and the villa simultaneously to accommodate up to 10 guests. This is the perfect option for families or groups of friends who wish to stay together while maintaining their privacy.",
+        fr: "Oui, il est possible de louer à la fois l'appartement et la villa simultanément pour accueillir jusqu'à 10 personnes. C'est l'option idéale pour les familles ou les groupes d'amis qui souhaitent séjourner ensemble tout en préservant leur intimité.",
+      },
+    },
+    {
+      question: {
+        en: "📍 Where is the villa located?",
+        fr: "📍 Où se trouve la villa ?",
+      },
+      answer: {
+        en: "The villa is located in the Vitet neighborhood, a quiet and green residential area just 10 minutes from the airport. You'll enjoy a peaceful environment while remaining close to the island's best beaches and shops.",
+        fr: "La villa est située dans le quartier de Vitet, un quartier résidentiel calme et verdoyant à seulement 10 minutes de l'aéroport. Vous profiterez d'un environnement paisible tout en restant proche des plus belles plages et commerces de l'île.",
+      },
+    },
+    {
+      question: {
+        en: "🚗 Is there parking available?",
+        fr: "🚗 Y a-t-il un parking disponible ?",
+      },
+      answer: {
+        en: "Yes, the property offers a large private parking area that can accommodate up to 3 cars, ensuring easy and secure access to the villa.",
+        fr: "Oui, la propriété dispose d'un grand parking privé pouvant accueillir jusqu'à 3 voitures, assurant un accès facile et sécurisé à la villa.",
+      },
+    },
+    {
+      question: {
+        en: "🌴 Is the pool heated?",
+        fr: "🌴 La piscine est-elle chauffée ?",
+      },
+      answer: {
+        en: "Yes, the pool is heated all year round for your comfort, allowing you to swim and relax at any time of the day and in any season.",
+        fr: "Oui, la piscine est chauffée toute l'année pour votre confort, ce qui vous permet de nager et de vous détendre à tout moment de la journée et en toute saison.",
+      },
+    },
+    {
+      question: {
+        en: "👧 Are children allowed?",
+        fr: "👧 Les enfants sont-ils acceptés ?",
+      },
+      answer: {
+        en: "Yes, children over 10 years old are welcome. This policy helps ensure the tranquility of the property and safety around the pool and outdoor areas.",
+        fr: "Oui, les enfants de plus de 10 ans sont les bienvenus. Cette politique permet d'assurer la tranquillité de la propriété et la sécurité autour de la piscine et des espaces extérieurs.",
+      },
+    },
+    {
+      question: {
+        en: "💼 Do you offer concierge services?",
+        fr: "💼 Offrez-vous des services de conciergerie ?",
+      },
+      answer: {
+        en: "Yes, I can take care of booking certain services to make your stay even more comfortable — such as babysitting, grocery shopping, massages, or other personalized requests. Feel free to share your needs before your arrival so everything is ready when you check in.",
+        fr: "Oui, je peux m'occuper de la réservation de certains services pour rendre votre séjour encore plus confortable — tels que le babysitting, les courses, les massages, ou d'autres demandes personnalisées. N'hésitez pas à partager vos besoins avant votre arrivée afin que tout soit prêt lors de votre enregistrement.",
+      },
+    },
+  ];
+
+  const heading =
+    locale === "fr"
+      ? "Tout sur les maisons Carmen"
+      : "Everything about Carmen homes";
+  const intro =
+    locale === "fr"
+      ? "Nous savons que l'achat, la vente ou l'investissement immobilier peuvent sembler complexes. Voici quelques questions fréquemment posées pour vous accompagner dans le processus."
+      : "We know that buying, selling, or investing in real estate can be overwhelming. Here are some frequently asked questions to help guide you through the process";
+
   return (
     <section id="faqs" className="py-24">
       <div className="container max-w-8xl mx-auto px-5 2xl:px-0">
-        <div className="grid lg:grid-cols-2 gap-10">
+        <div className="grid lg:grid-cols-2 gap-10 items-stretch">
           {/* Image Grid */}
-          <div className="lg:mx-0 mx-auto flex items-center h-full">
-            <div className="grid grid-cols-2 grid-rows-2 gap-4 mx-auto">
+          <div className="lg:mx-0 mx-auto h-full min-h-[600px]">
+            <div className="grid grid-cols-2 grid-rows-2 gap-4 h-full">
               <div className="row-span-1 col-span-1 rounded-[12px] overflow-hidden shadow-lg">
                 <Image
                   src="https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/loumag-vitet-apartment/images/2025/09/21/df081ba6-6a99-4e69-990a-f7700163a057.jpg"
-                  alt="Modern villa exterior"
+                  alt={
+                    locale === "fr"
+                      ? "Extérieur moderne de villa"
+                      : "Modern villa exterior"
+                  }
                   width={260}
                   height={180}
                   className="object-cover w-full h-full"
@@ -31,7 +110,11 @@ const FAQ: React.FC = () => {
               <div className="row-span-2 col-span-1 rounded-[12px] overflow-hidden shadow-lg">
                 <Image
                   src="https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/loumag-vitet-apartment/images/2025/09/21/ca274b32-1f57-4ca2-968e-97b22b598143.jpg"
-                  alt="Dining room with city view"
+                  alt={
+                    locale === "fr"
+                      ? "Salle à manger avec vue sur la ville"
+                      : "Dining room with city view"
+                  }
                   width={260}
                   height={480}
                   className="object-cover w-full h-full"
@@ -42,7 +125,9 @@ const FAQ: React.FC = () => {
               <div className="row-span-1 col-span-1 rounded-[12px] overflow-hidden shadow-lg">
                 <Image
                   src="https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/loumag-vitet-apartment/images/2025/09/21/289ea8e3-ca41-47e6-a08c-9831e9f6d77d.jpg"
-                  alt="Bright living room"
+                  alt={
+                    locale === "fr" ? "Salon lumineux" : "Bright living room"
+                  }
                   width={260}
                   height={180}
                   className="object-cover w-full h-full"
@@ -53,12 +138,12 @@ const FAQ: React.FC = () => {
             </div>
           </div>
           {/* FAQ Content */}
-          <div className="lg:px-12 flex flex-col justify-center">
+          <div className="lg:px-12 flex flex-col justify-center min-h-[600px]">
             <h2 className="lg:text-52 text-40 leading-[1.2] font-medium text-dark dark:text-white mb-4">
-              {t("everThing")}
+              {heading}
             </h2>
             <p className="text-dark/50 dark:text-white/50 pr-0 lg:pr-20 mb-6">
-            {t("Weknow")}
+              {intro}
             </p>
             <div className="my-8">
               <Accordion
@@ -67,30 +152,16 @@ const FAQ: React.FC = () => {
                 collapsible
                 className="w-full flex flex-col gap-4"
               >
-                <AccordionItem value="item-1">
-                  <AccordionTrigger>
-                  1. {t("canIPersonalize")}
-                  </AccordionTrigger>
-                  <AccordionContent>
-                  {t("DiscoverNeed")}
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-2">
-                  <AccordionTrigger>
-                  2. {t("whereCanIFind")}
-                  </AccordionTrigger>
-                  <AccordionContent>
-                  {t("DiscoverNeed")}
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-3">
-                  <AccordionTrigger>
-                    3. {t("whereCanIFind")}
-                  </AccordionTrigger>
-                  <AccordionContent>
-                  {t("DiscoverNeed")}
-                  </AccordionContent>
-                </AccordionItem>
+                {faqs.map((faq, idx) => (
+                  <AccordionItem key={idx} value={`item-${idx + 1}`}>
+                    <AccordionTrigger>
+                      {faq.question[locale] || faq.question.en}
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      {faq.answer[locale] || faq.answer.en}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
               </Accordion>
             </div>
           </div>

@@ -8,6 +8,7 @@ import React from "react";
 type Location = {
   country: string;
   city: string;
+  address?: string;
   latitude: number;
   longitude: number;
 };
@@ -66,8 +67,7 @@ const renderCard = (
         <p className="map-popup-location">
           <span className="map-popup-location-dot" />
           <span className="map-popup-location-text">
-            {property.location?.city || "Location"}
-            {property.location?.country ? `, ${property.location.country}` : ""}
+            {property.location?.address} , {property.location?.country}
           </span>
         </p>
       </div>

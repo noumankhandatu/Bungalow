@@ -84,7 +84,7 @@ const Header: React.FC = () => {
     { labelKey: t("home"), href: "/" },
     { labelKey: t("properties"), href: "/properties" },
     { labelKey: t("privacy"), href: "/privacy-policy" },
-    { labelKey: t("faqs"), href: "/faqs" },
+    // { labelKey: t("faqs"), href: "/faqs" },
     { labelKey: t("contact"), href: "/contactus" },
   ];
   return (

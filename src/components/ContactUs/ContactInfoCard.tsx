@@ -13,7 +13,7 @@ interface ContactInfoCardProps {
 
 const ContactInfoCard: React.FC<ContactInfoCardProps> = ({
   contactInfo,
-  imageSrc = "/images/contactUs/contactUs.jpg",
+  imageSrc = "https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/loumag-vitet-apartment/images/2025/09/21/ca274b32-1f57-4ca2-968e-97b22b598143.jpg",
   imageAlt = "wall",
 }) => {
   const t = useTranslations("ContactUS");
@@ -24,7 +24,7 @@ const ContactInfoCard: React.FC<ContactInfoCardProps> = ({
         alt={imageAlt}
         width={497}
         height={535}
-        className="rounded-2xl brightness-50 h-full"
+        className="rounded-2xl brightness-50  lg:h-[535px]"
         unoptimized={true}
       />
       <div className="absolute top-6 left-6 lg:top-12 lg:left-12 flex flex-col gap-2">

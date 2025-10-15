@@ -4,6 +4,7 @@ import { fetchProperties } from "../../../../utils/apis/properties";
 type Location = {
   country: string;
   city: string;
+  address?: string;
   latitude: number;
   longitude: number;
 };
@@ -75,7 +76,7 @@ export function usePropertyData() {
               longitude = coords.lng;
             }
           }
-
+          console.log(property.location?.country, "property");
           transformedProperties.push({
             id: property.id,
             slug: property.slug,
@@ -85,10 +86,11 @@ export function usePropertyData() {
             areaName: property.areaName,
             image: property.imageUrl || "",
             location: {
-              country: "Sint Maarten",
+              country: property.location?.country || "Unknown",
               city: property.city || "Unknown",
               latitude,
               longitude,
+              address: property.location?.address || "Unknown",
             },
           });
         }

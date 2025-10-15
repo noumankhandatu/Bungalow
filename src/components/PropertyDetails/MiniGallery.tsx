@@ -1,5 +1,5 @@
 "use client";
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import {
@@ -16,6 +16,14 @@ type Props = { images?: string[] };
 const MiniGallery: React.FC<Props> = ({ images = [] }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [startIndex, setStartIndex] = useState<number>(0);
+  const modalRef = useRef<HTMLDivElement>(null);
+
+  // Focus the modal when it opens for keyboard navigation
+  useEffect(() => {
+    if (isOpen && modalRef.current) {
+      modalRef.current.focus();
+    }
+  }, [isOpen]);
 
   const hasAtLeastOne = images && images.length > 0;
   const previewImages = useMemo(() => {
@@ -61,10 +69,14 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
       <GridAuto />
 
       {isOpen && (
-        <div className="fixed inset-0 z-[99999999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+          ref={modalRef}
+          tabIndex={-1}
+          className="fixed inset-0 z-[99999999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+        >
           <button
             aria-label="Close"
-            className="absolute top-4 right-4 text-white/90 hover:text-white"
+            className="absolute top-4 right-4 text-white/90 hover:text-white z-10"
             onClick={() => setIsOpen(false)}
           >
             <X size={28} />
@@ -90,8 +102,14 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
+              <CarouselPrevious
+                className="size-12 bg-white hover:bg-gray-100 text-black border-2 border-gray-200 shadow-lg"
+                size="icon"
+              />
+              <CarouselNext
+                className="size-12 bg-white hover:bg-gray-100 text-black border-2 border-gray-200 shadow-lg"
+                size="icon"
+              />
             </Carousel>
           </div>
         </div>

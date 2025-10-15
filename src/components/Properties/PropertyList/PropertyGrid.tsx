@@ -10,9 +10,12 @@ type PropertyGridProps = {
 
 const PropertyGrid: React.FC<PropertyGridProps> = ({ items, gridRef }) => {
   return (
-    <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-10">
+    <div
+      ref={gridRef}
+      className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-3 items-stretch"
+    >
       {items.map((item) => (
-        <div key={item.id} className="">
+        <div key={item.id} className="h-full">
           <DynamicPropertyCard item={item} />
         </div>
       ))}
@@ -21,5 +24,3 @@ const PropertyGrid: React.FC<PropertyGridProps> = ({ items, gridRef }) => {
 };
 
 export default PropertyGrid;
-
-

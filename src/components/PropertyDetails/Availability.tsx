@@ -82,7 +82,7 @@ const Availability: React.FC<Props> = ({ propertyId }) => {
           : "Les dates non disponibles sont indiquées barrées"}
       </p>
 
-      <div className="rounded-lg border border-dark/10 dark:border-white/15 p-2 ">
+      <div className="rounded-lg border border-dark/10 dark:border-white/15 p-2 flex justify-center items-center">
         <DateRange
           ranges={[range]}
           onChange={onChange}

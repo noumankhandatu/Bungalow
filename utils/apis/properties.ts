@@ -64,6 +64,7 @@ export type SimplifiedProperty = {
   city?: string;
   areaName?: string;
   description?: string;
+  description_fr?: string;
   amenities?: { name?: string; icon?: string }[];
   location?: {
     address?: string;
@@ -167,6 +168,7 @@ export async function fetchProperties(
       city: p.location?.city,
       areaName: p.area?.name,
       description: p.description || (p as any).description_fr,
+      description_fr: (p as any).description_fr,
       amenities: p.amenities,
       location,
     } as SimplifiedProperty & { location?: typeof location };
@@ -349,6 +351,7 @@ export async function fetchFeaturedProperty(): Promise<SimplifiedProperty | null
       city: p.location?.city,
       areaName: p.area?.name,
       description: p.description || (p as any).description_fr,
+      description_fr: (p as any).description_fr,
       amenities: p.amenities,
     } as SimplifiedProperty;
   } catch (error) {

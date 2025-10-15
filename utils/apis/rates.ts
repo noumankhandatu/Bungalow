@@ -49,5 +49,6 @@ export async function fetchPropertySeasonalRates(propertyId: string) {
   if (!propertyId) return [] as PropertySeasonalRatesResponse["responseObject"];
   const url = `/rates/season-rates/${propertyId}`;
   const res = await instance.get<PropertySeasonalRatesResponse>(url);
+  console.log(res.data?.responseObject, "res.data?.responseObject");
   return res.data?.responseObject || [];
 }
