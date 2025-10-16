@@ -72,7 +72,7 @@ const PropertiesListing: React.FC = () => {
         <div
           className={`grid grid-cols-1 ${
             showMap ? "lg:grid-cols-2" : ""
-          } gap-10`}
+          } gap-4`}
         >
           {/* Left column: Property list */}
           <div>
@@ -124,7 +124,7 @@ const PropertiesListing: React.FC = () => {
               </div>
               <div
                 className="bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg"
-                style={{ height: "500px" }}
+                style={{ height: gridHeight ? `${gridHeight}px` : "600px" }}
               >
                 <PropertyMap type="sale" />
               </div>

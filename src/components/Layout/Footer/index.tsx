@@ -10,7 +10,7 @@ const footerColumns = [
 ];
 
 const legalLinks = [
-  { href: "/faqs", label: "FAQs" },
+  // { href: "/faqs", label: "FAQs" },
   { href: "/privacy-policy", label: "Privacy policy" },
 ];
 

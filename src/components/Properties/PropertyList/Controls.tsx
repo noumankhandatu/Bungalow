@@ -35,7 +35,7 @@ const Controls: React.FC<Props> = ({
         </select>
       </div> */}
       <div className="flex items-center gap-2">
-        <button
+        {/* <button
           aria-label={showMap ? "Hide map" : "Show map"}
           className={`size-9 rounded-full border border-dark/10 dark:border-white/20 flex items-center justify-center ${
             showMap
@@ -50,7 +50,7 @@ const Controls: React.FC<Props> = ({
             width={18}
             height={18}
           />
-        </button>
+        </button> */}
         <button
           aria-label="Grid view"
           className={`size-9 rounded-full border border-dark/10 dark:border-white/20 flex items-center justify-center ${

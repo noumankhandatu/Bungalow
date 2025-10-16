@@ -60,11 +60,12 @@ const Rates: React.FC<Props> = ({ propertyId }) => {
             className={`grid gap-0`}
             style={{
               gridTemplateColumns: `repeat(${
-                1 + bedroomCounts.length
+                2 + bedroomCounts.length
               }, minmax(0, 1fr))`,
             }}
           >
             <div className="p-4 text-left font-medium">Season</div>
+            <div className="p-4 text-center font-medium">Min Nights</div>
             {bedroomCounts.map((b) => (
               <div key={b} className="p-4 text-center font-medium">
                 {b} {b === 1 ? "bedroom" : "bedrooms"}
@@ -84,7 +85,7 @@ const Rates: React.FC<Props> = ({ propertyId }) => {
                 className={`grid gap-0`}
                 style={{
                   gridTemplateColumns: `repeat(${
-                    1 + bedroomCounts.length
+                    2 + bedroomCounts.length
                   }, minmax(0, 1fr))`,
                 }}
               >
@@ -96,7 +97,16 @@ const Rates: React.FC<Props> = ({ propertyId }) => {
                   <div className="text-sm text-gray-600 dark:text-gray-400">
                     <div>From {season.startDate}</div>
                     <div>To {season.endDate}</div>
-                    <div>Min {season.minNights} night(s)</div>
+                  </div>
+                </div>
+
+                {/* Minimum Nights Column */}
+                <div className="p-4 border-r border-dark/10 dark:border-white/15 text-center">
+                  <div className="font-medium text-dark dark:text-white">
+                    {season.minNights}
+                  </div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                    night{season.minNights !== 1 ? "s" : ""}
                   </div>
                 </div>
 

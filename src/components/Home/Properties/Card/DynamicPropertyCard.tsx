@@ -39,8 +39,8 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
   const hasGuests = typeof maxGuests === "number" ? maxGuests > 0 : false;
 
   return (
-    <div>
-      <div className="relative rounded-2xl border border-dark/10 dark:border-white/10 group hover:shadow-3xl duration-300 dark:hover:shadow-white/20">
+    <div className="h-full">
+      <div className="relative rounded-2xl border border-dark/10 dark:border-white/10 group hover:shadow-3xl duration-300 dark:hover:shadow-white/20 h-full flex flex-col">
         <div className="overflow-hidden rounded-t-2xl">
           <Link href={`/properties/${slug}`}>
             {imageUrl && (
@@ -65,7 +65,7 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
             />
           </div>
         </div>
-        <div className="p-6">
+        <div className="p-6 flex flex-col flex-grow">
           <div className="flex flex-col mobile:flex-row gap-5 mobile:gap-0 justify-between mb-6">
             <div>
               <Link href={`/properties/${slug}`}>
@@ -98,7 +98,7 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
               )}
             </div>
           </div>
-          <div className="flex items-start gap-8">
+          <div className="flex items-start flex-wrap gap-8 min-h-[48px]">
             {hasBedrooms && (
               <div className="flex items-center gap-2">
                 <Icon icon={"solar:bed-linear"} width={20} height={20} />
@@ -124,7 +124,7 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
               </div>
             )}
           </div>
-          <div className="mt-6">
+          <div className="mt-auto pt-6">
             <Link href={`/properties/${slug}`}>
               <button className="w-full bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-primary/90 transition duration-300 flex items-center justify-center gap-2">
                 {locale === "en"

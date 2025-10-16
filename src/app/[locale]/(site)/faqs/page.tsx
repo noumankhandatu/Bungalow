@@ -8,39 +8,33 @@ import {
 } from "@/components/ui/accordion";
 import { HelpCircle } from "lucide-react";
 import ConciergeHero from "@/components/Concierge/Hero";
-import { useTranslations } from 'next-intl';
-
+import { useTranslations } from "next-intl";
 
 export default function FAQsPage() {
-  const t = useTranslations('FAQ');
+  const t = useTranslations("FAQ");
   const faqs = [
     {
       question: t("HowDoI"),
-      answer:
-        t("Answer1"),
+      answer: t("Answer1"),
     },
     {
       question: t("WhatPayment"),
-      answer:
-      t("Answer2"),
+      answer: t("Answer2"),
     },
     {
-      question:  t("WhatIs"),
-      answer:
-      t("Answer3"),
+      question: t("WhatIs"),
+      answer: t("Answer3"),
     },
     {
-      question:  t("DoYouOffer"),
-      answer:
-      t("Answer4"),
+      question: t("DoYouOffer"),
+      answer: t("Answer4"),
     },
     {
       question: t("IsMyPersonal"),
-      answer:
-      t("Answer5"),
+      answer: t("Answer5"),
     },
   ];
-  
+
   return (
     <main>
       <ConciergeHero
@@ -49,7 +43,7 @@ export default function FAQsPage() {
         backgroundImage="https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/villa-carmen/images/2025/09/21/63c08583-856e-4990-8fd7-ebed9100d71f.jpg"
         alt="Ocean cliffs in St. Barts"
       />
-      <section className="py-6 md:py-12">
+      {/* <section className="py-6 md:py-12">
         <div className="container mx-auto max-w-8xl px-5">
           <Accordion
             type="single"
@@ -75,7 +69,7 @@ export default function FAQsPage() {
             ))}
           </Accordion>
         </div>
-      </section>
+      </section> */}
       <FAQ />
 
       <GetInTouch />

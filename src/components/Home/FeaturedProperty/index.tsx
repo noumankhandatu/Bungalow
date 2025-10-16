@@ -25,6 +25,8 @@ const FeaturedProperty: React.FC = () => {
   );
   const [loading, setLoading] = React.useState<boolean>(true);
   const [error, setError] = React.useState<string | null>(null);
+  const [isDescriptionExpanded, setIsDescriptionExpanded] =
+    React.useState(false);
 
   // Fetch featured property data
   React.useEffect(() => {
@@ -221,12 +223,37 @@ const FeaturedProperty: React.FC = () => {
                   : "Impossible de charger la description de la propriété."}
               </p>
             ) : (
-              <p className="text-base text-dark/50 dark:text-white/50">
-                {property.description ||
-                  (locale === "en"
-                    ? "No description available for this property."
-                    : "Aucune description disponible pour cette propriété.")}
-              </p>
+              <div>
+                <p
+                  className={`text-base text-dark/50 dark:text-white/50 ${
+                    isDescriptionExpanded ? "" : "line-clamp-5"
+                  }`}
+                >
+                  {locale === "en"
+                    ? property.description ||
+                      "No description available for this property."
+                    : property.description_fr ||
+                      "Aucune description disponible pour cette propriété."}
+                </p>
+                {(locale === "en"
+                  ? property.description && property.description.length > 0
+                  : property.description_fr &&
+                    property.description_fr.length > 0) && (
+                  <button
+                    type="button"
+                    className="mt-2 text-primary underline"
+                    onClick={() => setIsDescriptionExpanded((prev) => !prev)}
+                  >
+                    {isDescriptionExpanded
+                      ? locale === "en"
+                        ? "Read less"
+                        : "Lire moins"
+                      : locale === "en"
+                      ? "Read more"
+                      : "Lire plus"}
+                  </button>
+                )}
+              </div>
             )}
             {loading ? (
               <div className="grid grid-cols-2 gap-10">
@@ -373,16 +400,42 @@ const FeaturedProperty: React.FC = () => {
               ) : (
                 <div>
                   <h4 className="text-3xl text-dark dark:text-white font-medium">
-                    {property.price
-                      ? `$${property.price}`
-                      : "Contact for pricing"}
+                    {(() => {
+                      // Check if price exists and is not zero/null/empty
+                      if (
+                        !property.price ||
+                        property.price === "0" ||
+                        property.price === "0.00" ||
+                        property.price === "" ||
+                        property.price === null ||
+                        property.price === undefined
+                      ) {
+                        return locale === "en"
+                          ? "Contact for pricing"
+                          : "Contactez pour le prix";
+                      }
+                      return `$${property.price}`;
+                    })()}
                   </h4>
                   <p className="text-base text-dark/50">
-                    {property.price
-                      ? locale === "en"
+                    {(() => {
+                      // Check if price exists and is not zero/null/empty
+                      if (
+                        !property.price ||
+                        property.price === "0" ||
+                        property.price === "0.00" ||
+                        property.price === "" ||
+                        property.price === null ||
+                        property.price === undefined
+                      ) {
+                        return locale === "en"
+                          ? "Contact us for details"
+                          : "Contactez-nous pour plus de détails";
+                      }
+                      return locale === "en"
                         ? "Starting Price"
-                        : "Prix de départ"
-                      : "Contact us for details"}
+                        : "Prix de départ";
+                    })()}
                   </p>
                 </div>
               )}

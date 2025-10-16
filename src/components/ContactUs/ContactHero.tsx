@@ -15,8 +15,8 @@ const ContactHero: React.FC<ContactHeroProps> = ({
   const t = useTranslations("ContactUS");
   return (
     <ConciergeHero
-      title={t("contactUs")}
-      subtitle={t("OurTeam")}
+      title={""}
+      subtitle={""}
       backgroundImage={backgroundImage}
       alt={alt}
     />

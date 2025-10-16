@@ -15,12 +15,21 @@ const Gallery: React.FC<{ images: string[]; title: string }> = ({
 }) => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [startIndex, setStartIndex] = React.useState(0);
-  if (!images || images.length === 0) return null;
+  const modalRef = React.useRef<HTMLDivElement>(null);
 
   const openAt = (index: number) => {
     setStartIndex(index);
     setIsOpen(true);
   };
+
+  React.useEffect(() => {
+    if (isOpen && modalRef.current) {
+      // Focus the modal container which contains the carousel
+      modalRef.current.focus();
+    }
+  }, [isOpen]);
+
+  if (!images || images.length === 0) return null;
 
   const primary = images[0];
   const secondaryA = images[1] ?? images[0];
@@ -93,7 +102,20 @@ const Gallery: React.FC<{ images: string[]; title: string }> = ({
       </div>
 
       {isOpen && (
-        <div className="fixed inset-0 z-[9999999]">
+        <div
+          ref={modalRef}
+          className="fixed inset-0 z-[9999999]"
+          tabIndex={-1}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              setIsOpen(false);
+            }
+            // Let the carousel handle arrow keys
+            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+              e.stopPropagation();
+            }
+          }}
+        >
           <div
             className="absolute inset-0 bg-black"
             onClick={() => setIsOpen(false)}
@@ -107,7 +129,7 @@ const Gallery: React.FC<{ images: string[]; title: string }> = ({
               >
                 ✕
               </button>
-              <Carousel opts={{ startIndex }}>
+              <Carousel opts={{ startIndex }} className="focus:outline-none">
                 <CarouselContent>
                   {images.map((img, i) => (
                     <CarouselItem key={i}>
