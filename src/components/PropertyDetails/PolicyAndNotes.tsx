@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import SectionTitle from "./SectionTitle";
+import { useLocale } from "next-intl";
 
 const IconWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <span className="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary/10 text-primary">
@@ -53,10 +54,44 @@ const ShieldIcon = () => (
   </svg>
 );
 
+const fr = {
+  sectionTitle: "Politique et Notes",
+  paymentTitle: "Paiement",
+  payment1: "50% du montant total est dû au moment de la réservation.",
+  payment2: "Le solde restant doit être payé 30 jour(s) avant l'arrivée.",
+  cancellationTitle: "Politique d'annulation",
+  cancellation1:
+    "100% des paiements prépayés sont remboursables si annulés 30 jours ou plus avant l'arrivée.",
+  cancellation2:
+    "50% des paiements prépayés sont remboursables si annulés 14 jours ou plus avant l'arrivée.",
+  cancellation3: "0% remboursable si annulé après.",
+  cautionTitle: "Caution",
+  caution:
+    "Une pré-autorisation de 1177$ est bloquée 1 jour(s) avant l'arrivée et libérée 5 jour(s) après le départ.",
+};
+
+const en = {
+  sectionTitle: "Policy and Notes",
+  paymentTitle: "Payment schedule",
+  payment1: "50% of the total amount is due at the time of booking.",
+  payment2: "The remaining amount must be paid 30 day(s) before arrival.",
+  cancellationTitle: "Cancellation Policy",
+  cancellation1:
+    "100% of prepaid payments are refundable if cancelled 30 days prior to arrival or earlier.",
+  cancellation2:
+    "50% of prepaid payments are refundable if cancelled 14 days prior to arrival or earlier.",
+  cancellation3: "0% refundable if cancelled after.",
+  cautionTitle: "Caution",
+  caution:
+    "A pre-authorization of $1177 is held 1 day(s) prior to arrival and canceled 5 day(s) after departure.",
+};
+
 const PolicyAndNotes: React.FC = () => {
+  const locale = useLocale();
+  const t = locale === "fr" ? fr : en;
   return (
     <div className="w-full mb-10">
-      <SectionTitle>Policy and Notes</SectionTitle>
+      <SectionTitle>{t.sectionTitle}</SectionTitle>
 
       <div className="space-y-6">
         <section className="bg-white dark:bg-gray-900 border border-dark/10 dark:border-white/15 rounded-lg p-5 md:p-6">
@@ -65,12 +100,12 @@ const PolicyAndNotes: React.FC = () => {
               <CreditCardIcon />
             </IconWrapper>
             <h3 className="text-lg md:text-xl font-semibold text-dark dark:text-white">
-              Payment schedule
+              {t.paymentTitle}
             </h3>
           </div>
           <div className="text-sm md:text-base text-dark/80 dark:text-white/80 space-y-3">
-            <p>50% of the total amount is due at the time of booking.</p>
-            <p>The remaining amount must be paid 30 day(s) before arrival.</p>
+            <p>{t.payment1}</p>
+            <p>{t.payment2}</p>
           </div>
         </section>
 
@@ -80,19 +115,13 @@ const PolicyAndNotes: React.FC = () => {
               <CalendarXIcon />
             </IconWrapper>
             <h3 className="text-lg md:text-xl font-semibold text-dark dark:text-white">
-              Cancellation Policy
+              {t.cancellationTitle}
             </h3>
           </div>
           <ul className="list-disc pl-5 text-sm md:text-base text-dark/80 dark:text-white/80 space-y-2">
-            <li>
-              100% of prepaid payments are refundable if cancelled 30 days prior
-              to arrival or earlier.
-            </li>
-            <li>
-              50% of prepaid payments are refundable if cancelled 14 days prior
-              to arrival or earlier.
-            </li>
-            <li>0% refundable if cancelled after.</li>
+            <li>{t.cancellation1}</li>
+            <li>{t.cancellation2}</li>
+            <li>{t.cancellation3}</li>
           </ul>
         </section>
 
@@ -102,12 +131,11 @@ const PolicyAndNotes: React.FC = () => {
               <ShieldIcon />
             </IconWrapper>
             <h3 className="text-lg md:text-xl font-semibold text-dark dark:text-white">
-              Caution
+              {t.cautionTitle}
             </h3>
           </div>
           <p className="text-sm md:text-base text-dark/80 dark:text-white/80">
-            A pre-authorization of $1177 is held 1 day(s) prior to arrival and
-            canceled 5 day(s) after departure
+            {t.caution}
           </p>
         </section>
       </div>

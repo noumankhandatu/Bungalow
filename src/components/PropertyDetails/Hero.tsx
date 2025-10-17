@@ -2,12 +2,14 @@
 import { Icon } from "@iconify/react";
 import React from "react";
 import { SimplifiedPropertyDetails } from "@/../utils/apis/properties";
+import { useLocale } from "next-intl";
 
 type Props = {
   data: SimplifiedPropertyDetails;
 };
 
 const Hero: React.FC<Props> = ({ data }) => {
+  const locale = useLocale();
   const hasBedrooms =
     typeof data.bedrooms === "number" ? data.bedrooms > 0 : false;
   const hasBathrooms =
@@ -25,6 +27,19 @@ const Hero: React.FC<Props> = ({ data }) => {
     if (Number.isNaN(n)) return undefined;
     return n.toLocaleString();
   })();
+
+  // Text translations
+  const translations = {
+    bedrooms: locale === "fr" ? "Chambres" : "Bedrooms",
+    bathrooms: locale === "fr" ? "Salles de bain" : "Bathrooms",
+    guests: locale === "fr" ? "Invités" : "Guests",
+    propertyDetails:
+      locale === "fr" ? "Détails de la propriété" : "Property details",
+    perNight: locale === "fr" ? "par nuit" : "per night",
+    contactForPricing:
+      locale === "fr" ? "Contactez pour le prix" : "Contact for pricing",
+  };
+
   return (
     <>
       <div className="grid grid-cols-12 items-end gap-6 ">
@@ -55,7 +70,7 @@ const Hero: React.FC<Props> = ({ data }) => {
             <div className="flex flex-col gap-2 border-e border-black/10 dark:border-white/20 pr-2 xs:pr-4 mobile:pr-8">
               <Icon icon={"solar:bed-linear"} width={20} height={20} />
               <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
-                {data.bedrooms} Bedrooms
+                {data.bedrooms} {translations.bedrooms}
               </p>
             </div>
           )}
@@ -63,7 +78,7 @@ const Hero: React.FC<Props> = ({ data }) => {
             <div className="flex flex-col gap-2 border-e border-black/10 dark:border-white/20 px-2 xs:px-4 mobile:px-8">
               <Icon icon={"solar:bath-linear"} width={20} height={20} />
               <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
-                {data.bathrooms} Bathrooms
+                {data.bathrooms} {translations.bathrooms}
               </p>
             </div>
           )}
@@ -71,7 +86,7 @@ const Hero: React.FC<Props> = ({ data }) => {
             <div className="flex flex-col gap-2 pl-2 xs:pl-4 mobile:pl-8">
               <Icon icon={"ph:users"} width={20} height={20} />
               <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
-                Guests {data.maxGuests}
+                {translations.guests} {data.maxGuests}
               </p>
             </div>
           )}
@@ -79,15 +94,15 @@ const Hero: React.FC<Props> = ({ data }) => {
       </div>
       <div className="flex justify-between items-center mt-6">
         <h4 className="text-2xl md:text-3xl font-serif text-dark dark:text-white">
-          Property details
+          {translations.propertyDetails}
         </h4>
         {formattedPrice ? (
           <span className="text-lg font-semibold text-primary">
-           per night  ${formattedPrice}
+            {translations.perNight} ${formattedPrice}
           </span>
         ) : (
           <span className="text-sm font-normal text-primary bg-primary/10 px-3 py-1.5 rounded-full">
-            Contact for pricing
+            {translations.contactForPricing}
           </span>
         )}
       </div>

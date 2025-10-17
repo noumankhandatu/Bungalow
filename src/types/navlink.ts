@@ -1,4 +1,5 @@
 export type NavLinks = {
-  labelKey: string
-  href: string
-}
+  labelKey: string;
+  href: string;
+  hasDropdown?: boolean;
+};

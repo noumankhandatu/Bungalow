@@ -19,13 +19,17 @@ import Rates from "@/components/PropertyDetails/Rates";
 import Availability from "@/components/PropertyDetails/Availability";
 import PolicyAndNotes from "@/components/PropertyDetails/PolicyAndNotes";
 import PropertyTabs from "@/components/PropertyDetails/PropertyTabs";
+import { useLocale } from "next-intl";
 
 export default function Details() {
+  const locale = useLocale();
+
   const { slug } = useParams();
-  const [data, setData] = useState<SimplifiedPropertyDetails | null>(null);
+  const [data, setData] = useState<
+    (SimplifiedPropertyDetails & { description_fr?: string }) | null
+  >(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
   useEffect(() => {
     if (!slug) return;
     setLoading(true);
@@ -58,7 +62,6 @@ export default function Details() {
       picks.push(imgs[Math.floor(Math.random() * imgs.length)]);
     return picks[Math.floor(Math.random() * picks.length)];
   })();
-
   return (
     <section className="pb-20 relative">
       <GoogleMapLink
@@ -75,7 +78,7 @@ export default function Details() {
             <PropertyTabs />
             <div id="description-section">
               <Description
-                text={data.description}
+                text={locale === "fr" ? data.description_fr : data.description}
                 imageSrc={descriptionImage}
                 imageAlt={data.title}
               />
@@ -112,7 +115,6 @@ export default function Details() {
         <div id="gallery-section">
           <MiniGallery images={data.imageUrls} />
         </div>
-
         <SimilarProperties propertyId={data.id} />
       </div>
     </section>
