@@ -4,9 +4,18 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 
 const PropertyCard: React.FC<{ item: PropertyHomes }> = ({ item }) => {
-  const { name, location, rate, beds, baths, area, slug, images } = item;
+  const { name, location, rate, beds, baths, area, slug, images, guests } = item;
 
   const mainImage = images[0]?.src;
+  
+  // Function to get short name (everything before the em dash)
+  const getShortName = (fullName: string) => {
+    const emDashIndex = fullName.indexOf('—');
+    if (emDashIndex !== -1) {
+      return fullName.substring(0, emDashIndex).trim();
+    }
+    return fullName; // Return full name if no em dash found
+  };
 
   return (
     <div>
@@ -37,17 +46,24 @@ const PropertyCard: React.FC<{ item: PropertyHomes }> = ({ item }) => {
           <div className="flex flex-col mobile:flex-row gap-5 mobile:gap-0 justify-between mb-6">
             <div>
               <Link href={`/properties/${slug}`}>
-                <h3 className="text-xl font-medium text-black dark:text-white duration-300 group-hover:text-primary">
-                  {name}
+                <h3 className="text-xl font-medium text-black dark:text-white duration-300 group-hover:text-primary" title={name}>
+                  {getShortName(name)}
                 </h3>
-              </Link>
-              <p className="text-base font-normal text-black/50 dark:text-white/50">
-                {location}
-              </p>
+              </Link>              <div className="flex gap-2.5 mt-1">
+                <Icon
+                  icon="ph:map-pin"
+                  width={16}
+                  height={16}
+                  className="text-black/50 dark:text-white/50"
+                />
+                <p className="text-base font-normal text-black/50 dark:text-white/50">
+                  {location}
+                </p>
+              </div>
             </div>
             <div>
-              <button className="text-base font-normal text-primary px-5 py-2 rounded-full bg-primary/10">
-                ${rate}
+              <button className="text-base font-normal text-primary px-5 py-2 rounded-full bg-primary/10 whitespace-nowrap">
+                ${rate} per night
               </button>
             </div>
           </div>
@@ -64,6 +80,14 @@ const PropertyCard: React.FC<{ item: PropertyHomes }> = ({ item }) => {
                 {baths} Bathrooms
               </p>
             </div>
+            {guests && (
+              <div className="flex flex-col gap-2 border-e border-black/10 dark:border-white/20 px-2 xs:px-4 mobile:px-8">
+                <Icon icon={"ph:users"} width={20} height={20} />
+                <p className="text-sm mobile:text-base font-normal text-black dark:text-white">
+                  {guests} Guests
+                </p>
+              </div>
+            )}
             <div className="flex flex-col gap-2 pl-2 xs:pl-4 mobile:pl-8">
               <Icon
                 icon={"lineicons:arrow-all-direction"}

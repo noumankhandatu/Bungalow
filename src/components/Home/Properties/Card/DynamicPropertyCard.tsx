@@ -8,6 +8,15 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
   item,
 }) => {
   const locale = useLocale();
+  
+  // Function to get short name (everything before the em dash)
+  const getShortName = (fullName: string) => {
+    const emDashIndex = fullName.indexOf('—');
+    if (emDashIndex !== -1) {
+      return fullName.substring(0, emDashIndex).trim();
+    }
+    return fullName; // Return full name if no em dash found
+  };
 
   const {
     title,
@@ -41,7 +50,7 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
   return (
     <div className="h-full">
       <div className="relative rounded-2xl border border-dark/10 dark:border-white/10 group hover:shadow-3xl duration-300 dark:hover:shadow-white/20 h-full flex flex-col">
-        <div className="overflow-hidden rounded-t-2xl">
+        <div className="overflow-hidden rounded-t-2xl relative">
           <Link href={`/properties/${slug}`}>
             {imageUrl && (
               <div className="relative w-full aspect-[16/10]">
@@ -64,38 +73,47 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
               className="text-black"
             />
           </div>
-        </div>
-        <div className="p-6 flex flex-col flex-grow">
-          <div className="flex flex-col mobile:flex-row gap-5 mobile:gap-0 justify-between mb-6">
-            <div>
-              <Link href={`/properties/${slug}`}>
-                <h6
-                  className="text-xl font-medium text-black dark:text-white duration-300 group-hover:text-primary"
-                  title={title}
-                >
-                  {title && title.length > 15
-                    ? `${title.slice(0, 15)}...`
-                    : title}
-                </h6>
-              </Link>
-              <p className="text-base font-normal text-black/50 dark:text-white/50">
-                {[city, areaName].filter(Boolean).join(", ")}
-              </p>
-            </div>
-            <div>
-              {formattedPrice && formattedPrice !== "0" ? (
-                <button className="text-base font-normal text-primary px-5 py-2 rounded-full bg-primary/10">
+          {/* Price positioned at bottom right of image */}
+          <div className="absolute bottom-4 right-4">
+            {formattedPrice && formattedPrice !== "0" ? (
+              <div className="bg-white/90 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+                <span className="text-base font-semibold text-primary whitespace-nowrap">
                   {locale === "en"
-                    ? `From ${formattedPrice} / night`
-                    : `De ${formattedPrice} / nuit`}
-                </button>
-              ) : (
-                <span className="text-sm font-normal text-primary px-4 py-1.5 rounded-full bg-primary/10">
+                    ? `$${formattedPrice} per night`
+                    : `$${formattedPrice} par nuit`}
+                </span>
+              </div>
+            ) : (
+              <div className="bg-white/90 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+                <span className="text-sm font-normal text-primary whitespace-nowrap">
                   {locale === "en"
                     ? "Contact for pricing"
                     : "Contactez pour le prix"}
                 </span>
-              )}
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="p-6 flex flex-col flex-grow">
+          <div className="mb-6">
+            <Link href={`/properties/${slug}`}>
+              <h6
+                className="text-xl font-medium text-black dark:text-white duration-300 group-hover:text-primary"
+                title={title}
+              >
+                {getShortName(title)}
+              </h6>
+            </Link>
+            <div className="flex gap-2.5 mt-1">
+              <Icon
+                icon="ph:map-pin"
+                width={16}
+                height={16}
+                className="text-black/50 dark:text-white/50"
+              />
+              <p className="text-base font-normal text-black/50 dark:text-white/50">
+                {[city, areaName].filter(Boolean).join(", ")}
+              </p>
             </div>
           </div>
           <div className="flex items-start flex-wrap gap-8 min-h-[48px]">

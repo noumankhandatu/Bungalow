@@ -83,7 +83,7 @@ const Hero: React.FC<Props> = ({ data }) => {
         </h4>
         {formattedPrice ? (
           <span className="text-lg font-semibold text-primary">
-            Start from ${formattedPrice}
+           per night  ${formattedPrice}
           </span>
         ) : (
           <span className="text-sm font-normal text-primary bg-primary/10 px-3 py-1.5 rounded-full">
