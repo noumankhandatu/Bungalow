@@ -230,12 +230,14 @@ export type SimplifiedPropertyDetails = {
 
 export async function fetchPropertyDetailsBySlug(
   slug: string
-): Promise<SimplifiedPropertyDetails> {
+): Promise<SimplifiedPropertyDetails & { description_fr?: string }> {
   const url = `/properties/villa/${slug}`;
   const response = await instance.get<PropertyDetailsResponse>(url);
   const payload = response.data;
   const v = payload.responseObject
-    ?.villa as PropertyDetailsResponse["responseObject"]["villa"];
+    ?.villa as PropertyDetailsResponse["responseObject"]["villa"] & {
+    description_fr?: string;
+  };
   const outer = payload.responseObject as {
     amenities?: { id: string; name?: string; icon?: string }[];
     categories?: { id: string; name?: string }[];
@@ -248,11 +250,16 @@ export async function fetchPropertyDetailsBySlug(
       mapUrl?: string;
     };
   };
-  const details: SimplifiedPropertyDetails = {
+
+  // Cast v to possibly have description_fr, fallback to undefined if not present
+  const description_fr = (v as any).description_fr;
+
+  const details: SimplifiedPropertyDetails & { description_fr?: string } = {
     id: v.id,
     title:
       v.title || (v as unknown as { title_fr?: string }).title_fr || "Untitled",
     description: v.description,
+    description_fr: description_fr,
     bedrooms: v.bedrooms,
     bathrooms: v.bathrooms,
     startingPrice:

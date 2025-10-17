@@ -7,6 +7,7 @@ import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { toast } from "sonner";
 import { validateEmail } from "@/components/utils/validateEmail";
+import { useLocale } from "next-intl";
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
@@ -26,6 +27,7 @@ const BookingRequestCard: React.FC<Props> = ({
   totalPrice,
   isSticky = true,
 }) => {
+  const locale = useLocale();
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
   const [rooms, setRooms] = useState<number>(1);
@@ -106,7 +108,7 @@ const BookingRequestCard: React.FC<Props> = ({
     <div className={`${isSticky ? "sticky top-36 mb-8 z-1" : "mb-8"}`}>
       <div className=" border border-dark/10 dark:border-white/15 p-6 bg-white dark:bg-dark rounded-lg">
         <h3 className="text-lg font-semibold text-dark dark:text-white text-center">
-          Request Booking
+          {locale === "fr" ? "Demande de réservation" : "Request Booking"}
         </h3>
 
         <div className="mt-5 flex flex-col gap-4">
@@ -183,7 +185,8 @@ const BookingRequestCard: React.FC<Props> = ({
                   (_, i) => i + 1
                 ).map((n) => (
                   <option key={n} value={n} className="text-dark">
-                    {n} Guest{n > 1 ? "s" : ""}
+                    {n} {locale === "fr" ? "Invité" : "Guest"}
+                    {n > 1 ? "s" : ""}
                   </option>
                 ))}
               </select>
@@ -197,9 +200,15 @@ const BookingRequestCard: React.FC<Props> = ({
             className="mt-2 w-full  bg-primary hover:bg-dark disabled:opacity-60 duration-300 text-white py-4 text-sm font-semibold flex items-center justify-center gap-2 rounded-full"
           >
             {loading
-              ? "Checking..."
+              ? locale === "fr"
+                ? "Vérification..."
+                : "Checking..."
               : canBook
-              ? "Check Again"
+              ? locale === "fr"
+                ? "Vérifier à nouveau"
+                : "Check Again"
+              : locale === "fr"
+              ? "Vérifier la disponibilité"
               : "Check Availability"}{" "}
             <ChevronRight size={18} />
           </button>
@@ -310,7 +319,7 @@ const BookingRequestCard: React.FC<Props> = ({
                 disabled={!guestName || !guestEmail || !guestPhone}
                 className="w-full  bg-primary hover:bg-dark disabled:opacity-60 duration-300 text-white py-4 text-sm font-semibold"
               >
-                Submit Booking
+                {locale === "fr" ? "Envoyer la demande" : "Submit Booking"}
               </button>
             </div>
           </>

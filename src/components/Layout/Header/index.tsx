@@ -2,7 +2,6 @@
 
 import { Icon } from "@iconify/react";
 import { useEffect, useRef, useState, useCallback } from "react";
-import NavLink from "./Navigation/NavLink";
 import { useTheme } from "next-themes";
 import { usePathname } from "@/i18n/navigation";
 import {
@@ -17,6 +16,7 @@ import { Link } from "@/i18n/navigation";
 const Header: React.FC = () => {
   const [sticky, setSticky] = useState(false);
   const [navbarOpen, setNavbarOpen] = useState(false);
+  const [propertiesDropdownOpen, setPropertiesDropdownOpen] = useState(false);
   const [contactInfo, setContactInfo] =
     useState<OrganizationContactInfo | null>(null);
   const { theme, setTheme } = useTheme();
@@ -76,12 +76,26 @@ const Header: React.FC = () => {
   const IsPropertyPage =
     pathname === `/properties` ||
     pathname === `/properties/villa-carmen` ||
-    pathname === `/properties/loumag-vitet-apartment`;
+    pathname === `/properties/loumag-vitet-apartment` ||
+    pathname === `/properties/villa-carmen-appartment-loumag`;
+
+  // Property dropdown links
+  const propertyDropdownLinks = [
+    {
+      labelKey: "Villa Carmen Appartment Loumag",
+      href: "/properties/villa-carmen-appartment-loumag",
+    },
+    { labelKey: "Villa Carmen", href: "/properties/villa-carmen" },
+    {
+      labelKey: "Loumag Vitet Apartment",
+      href: "/properties/loumag-vitet-apartment",
+    },
+  ];
 
   // Translated navigation links without locale prefix (next-intl Link handles this)
   const translatedNavLinks = [
     { labelKey: t("home"), href: "/" },
-    { labelKey: t("properties"), href: "/properties" },
+    { labelKey: t("properties"), href: "/properties", hasDropdown: true },
     { labelKey: t("privacy"), href: "/privacy-policy" },
     // { labelKey: t("faqs"), href: "/faqs" },
     { labelKey: t("contact"), href: "/contactus" },
@@ -116,19 +130,46 @@ const Header: React.FC = () => {
             key={currentLocale}
           >
             {translatedNavLinks.map((item, index) => (
-              <Link
+              <div
                 key={`${currentLocale}-${index}`}
-                href={item.href}
-                className={`text-sm font-medium transition-colors duration-200 ${
-                  isHomepage
-                    ? sticky
-                      ? "text-dark dark:text-white hover:text-primary"
-                      : "text-white hover:text-primary"
-                    : "text-dark dark:text-white hover:text-primary"
-                }`}
+                className="relative"
+                onMouseEnter={() =>
+                  item.hasDropdown && setPropertiesDropdownOpen(true)
+                }
+                onMouseLeave={() =>
+                  item.hasDropdown && setPropertiesDropdownOpen(false)
+                }
               >
-                {item.labelKey}
-              </Link>
+                <Link
+                  href={item.href}
+                  className={`text-sm font-medium transition-colors duration-200 ${
+                    isHomepage
+                      ? sticky
+                        ? "text-dark dark:text-white hover:text-primary"
+                        : "text-white hover:text-primary"
+                      : "text-dark dark:text-white hover:text-primary"
+                  }`}
+                >
+                  {item.labelKey}
+                </Link>
+
+                {/* Properties Dropdown */}
+                {item.hasDropdown && propertiesDropdownOpen && (
+                  <div className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-dark rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
+                    {propertyDropdownLinks.map(
+                      (dropdownItem, dropdownIndex) => (
+                        <Link
+                          key={`dropdown-${dropdownIndex}`}
+                          href={dropdownItem.href}
+                          className="block px-4 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-primary transition-colors duration-200"
+                        >
+                          {dropdownItem.labelKey}
+                        </Link>
+                      )
+                    )}
+                  </div>
+                )}
+              </div>
             ))}
           </nav>
 
@@ -245,13 +286,50 @@ const Header: React.FC = () => {
               key={`mobile-${currentLocale}`}
             >
               <ul className="w-full">
-                {translatedNavLinks.map((item, index) => (
-                  <NavLink
-                    key={`${currentLocale}-mobile-${index}`}
-                    item={item}
-                    onClick={() => setNavbarOpen(false)}
-                  />
-                ))}
+                {translatedNavLinks.map((item, index) =>
+                  item.hasDropdown ? (
+                    <li
+                      key={`${currentLocale}-mobile-${index}`}
+                      className="w-full"
+                    >
+                      <Link
+                        href={item.href}
+                        className="py-3 text-3xl sm:text-5xl font-medium text-white/40 rounded-full hover:text-primary"
+                        onClick={() => setNavbarOpen(false)}
+                      >
+                        {item.labelKey}
+                      </Link>
+                      <ul className="ml-8 mt-2 space-y-2">
+                        {propertyDropdownLinks.map(
+                          (dropdownItem, dropdownIndex) => (
+                            <li key={`mobile-dropdown-${dropdownIndex}`}>
+                              <Link
+                                href={dropdownItem.href}
+                                className="block py-2 text-xl text-white/60 hover:text-primary transition-colors duration-200"
+                                onClick={() => setNavbarOpen(false)}
+                              >
+                                {dropdownItem.labelKey}
+                              </Link>
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    </li>
+                  ) : (
+                    <li
+                      key={`${currentLocale}-mobile-${index}`}
+                      className="w-full"
+                    >
+                      <Link
+                        href={item.href}
+                        className="py-3 text-3xl sm:text-5xl font-medium text-white/40 rounded-full hover:text-primary"
+                        onClick={() => setNavbarOpen(false)}
+                      >
+                        {item.labelKey}
+                      </Link>
+                    </li>
+                  )
+                )}
               </ul>
             </nav>
           </div>

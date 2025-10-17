@@ -1,12 +1,16 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { fetchSimilarProperties, SimplifiedProperty } from "@/../utils/apis/properties";
+import {
+  fetchProperties,
+  SimplifiedProperty,
+} from "@/../utils/apis/properties";
 import DynamicPropertyCard from "@/components/Home/Properties/Card/DynamicPropertyCard";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { useLocale } from "next-intl";
 
 type Props = { propertyId: string };
 
 const SimilarProperties: React.FC<Props> = ({ propertyId }) => {
+  const locale = useLocale();
   const [items, setItems] = useState<SimplifiedProperty[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -14,12 +18,16 @@ const SimilarProperties: React.FC<Props> = ({ propertyId }) => {
   useEffect(() => {
     let mounted = true;
     setLoading(true);
-    fetchSimilarProperties(propertyId, 12)
-      .then((list) => {
+    fetchProperties(1, 50) // Fetch more properties to ensure we have enough after filtering
+      .then((result) => {
         if (!mounted) return;
-        setItems(list);
+        // Filter out the current property and limit to 12 items
+        const filteredProperties = result.items
+          .filter((property) => property.id !== propertyId)
+          .slice(0, 12);
+        setItems(filteredProperties);
       })
-      .catch((e) => setError(e?.message || "Failed to load similar properties"))
+      .catch((e) => setError(e?.message || "Failed to load properties"))
       .finally(() => setLoading(false));
     return () => {
       mounted = false;
@@ -28,10 +36,12 @@ const SimilarProperties: React.FC<Props> = ({ propertyId }) => {
 
   if (loading) {
     return (
-      <section className='mt-16'>
-        <div className='container mx-auto max-w-8xl px-5 2xl:px-0'>
-          <h3 className='text-2xl font-semibold text-dark dark:text-white mb-6'>Similar Properties</h3>
-          <div className='h-40 bg-black/5 dark:bg-white/5 rounded-2xl animate-pulse' />
+      <section className="mt-16">
+        <div className="container mx-auto max-w-8xl px-5 2xl:px-0">
+          <h3 className="text-2xl font-semibold text-dark dark:text-white mb-6">
+            {locale === "fr" ? "Propriétés similaires" : "Similar Properties"}
+          </h3>
+          <div className="h-40 bg-black/5 dark:bg-white/5 rounded-2xl animate-pulse" />
         </div>
       </section>
     );
@@ -43,23 +53,19 @@ const SimilarProperties: React.FC<Props> = ({ propertyId }) => {
 
   if (!items || items.length === 0) return null;
   return (
-    <section className='mt-16 py-8 my-8'>
-      <div className='container mx-auto max-w-8xl px-5 2xl:px-0'>
-        <div className='mb-6 flex items-center justify-between'>
-          <h3 className='text-2xl font-semibold text-dark dark:text-white'>You May Also Like</h3>
+    <section className="mt-16 py-8 my-8">
+      <div className="container mx-auto max-w-8xl px-5 2xl:px-0">
+        <div className="mb-6 flex justify-center">
+          <h3 className="text-2xl font-semibold text-dark dark:text-white text-center">
+            {locale === "fr" ? "Vous aimerez aussi" : "You May Also Like"}
+          </h3>
         </div>
-        <div className='relative'>
-          <Carousel className='w-full' opts={{ align: "start", loop: true }}>
-            <CarouselContent className='-ml-4'>
-              {items.map((item) => (
-                <CarouselItem key={item.id} className='pl-4 basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/3'>
-                  <DynamicPropertyCard item={item} />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className='-left-4 sm:-left-8' />
-            <CarouselNext className='-right-4 sm:-right-8' />
-          </Carousel>
+        <div className="flex justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+            {items.map((item) => (
+              <DynamicPropertyCard key={item.id} item={item} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -67,5 +73,3 @@ const SimilarProperties: React.FC<Props> = ({ propertyId }) => {
 };
 
 export default SimilarProperties;
-
-

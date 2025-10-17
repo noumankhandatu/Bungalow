@@ -1,16 +1,3 @@
-button
- <Link
-                href="/contactus"
-                className="px-8 py-4  bg-primary text-white duration-300 hover:bg-dark text-white text-base font-semibold rounded-full hover:cursor-pointer"
-              >
-                Get in touch
-              </Link>
+14
 
-              
-
-// my notes
-
-Avenir Book
-
-villas page he wants
-https://www.edenrockvillarental.com/en/st-barths/villa-search/
+12

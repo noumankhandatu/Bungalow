@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { fetchOrganizationContactInfo } from "@/../utils/apis/organization";
+import { useLocale } from "next-intl";
 
 type ContactInfo = {
   address?: string;
@@ -13,6 +14,7 @@ type ContactInfo = {
 type Props = { isSticky?: boolean };
 
 const ContactInfoCard: React.FC<Props> = ({ isSticky = true }) => {
+  const locale = useLocale();
   const [data, setData] = useState<ContactInfo | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -36,11 +38,11 @@ const ContactInfoCard: React.FC<Props> = ({ isSticky = true }) => {
     <div className={`${isSticky ? "sticky top-36 mb-8 z-1" : "mb-8"}`}>
       <div className=" border border-dark/10 dark:border-white/15 p-6 bg-white dark:bg-dark flex flex-col items-center text-center rounded-lg">
         <h3 className="text-lg font-semibold text-dark dark:text-white">
-          Contact Us
+          {locale === "fr" ? "Contactez-nous" : "Contact Us"}
         </h3>
         {loading && (
           <p className="mt-3 text-sm text-dark/60 dark:text-white/60">
-            Loading...
+            {locale === "fr" ? "Chargement..." : "Loading..."}
           </p>
         )}
         {error && !loading && (
