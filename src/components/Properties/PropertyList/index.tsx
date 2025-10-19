@@ -65,7 +65,7 @@ const PropertiesListing: React.FC = () => {
   }, [loading, items]);
 
   return (
-    <section className="py-24">
+    <section className="py-2">
       {/* colmn 1 */}
       <div className="mx-auto px-5">
         <FilterBar />

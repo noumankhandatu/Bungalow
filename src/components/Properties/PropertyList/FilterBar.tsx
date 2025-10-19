@@ -5,11 +5,12 @@ import { DateRange, RangeKeyDict } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { format } from "date-fns";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 const FilterBar: React.FC = () => {
-  const router = useRouter();
   const params = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
 
   const initialStart =
     params.get("checkInDate") || params.get("checkIn")
@@ -60,11 +61,16 @@ const FilterBar: React.FC = () => {
   }, [showCalendar]);
 
   const handleSubmit = () => {
+    // Ensure endDate is not before startDate
+    const normalizedEnd = endDate < startDate ? startDate : endDate;
+
     const q = new URLSearchParams();
     q.set("checkInDate", format(startDate, "yyyy-MM-dd"));
-    q.set("checkOutDate", format(endDate, "yyyy-MM-dd"));
+    q.set("checkOutDate", format(normalizedEnd, "yyyy-MM-dd"));
     q.set("maxGuests", String(guests));
-    router.push(`/properties?${q.toString()}`);
+
+    router.push(`${pathname}?${q.toString()}`);
+    setShowCalendar(false);
   };
 
   return (

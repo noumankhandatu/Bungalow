@@ -82,7 +82,7 @@ const FeaturedProperty: React.FC = () => {
               <CarouselContent>
                 {loading ? (
                   <CarouselItem>
-                    <div className="rounded-2xl w-full h-540 bg-gray-200 dark:bg-gray-700 animate-pulse flex items-center justify-center">
+                    <div className="rounded-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[540px] bg-gray-200 dark:bg-gray-700 animate-pulse flex items-center justify-center">
                       <Icon
                         icon="ph:image"
                         className="text-4xl text-gray-400"
@@ -91,7 +91,7 @@ const FeaturedProperty: React.FC = () => {
                   </CarouselItem>
                 ) : error || !property ? (
                   <CarouselItem>
-                    <div className="rounded-2xl w-full h-540 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                    <div className="rounded-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[540px] bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
                       <div className="text-center">
                         <Icon
                           icon="ph:warning-circle"
@@ -111,7 +111,7 @@ const FeaturedProperty: React.FC = () => {
                         alt={`${property.title} - Image ${index + 1}`}
                         width={680}
                         height={530}
-                        className="rounded-2xl w-full h-540 object-cover"
+                        className="rounded-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[540px] object-cover"
                         unoptimized={true}
                       />
                     </CarouselItem>
@@ -123,13 +123,13 @@ const FeaturedProperty: React.FC = () => {
                       alt={property.title}
                       width={680}
                       height={530}
-                      className="rounded-2xl w-full h-540 object-cover"
+                      className="rounded-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[540px] object-cover"
                       unoptimized={true}
                     />
                   </CarouselItem>
                 ) : (
                   <CarouselItem>
-                    <div className="rounded-2xl w-full h-540 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                    <div className="rounded-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[540px] bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
                       <div className="text-center">
                         <Icon
                           icon="ph:image"
@@ -146,7 +146,7 @@ const FeaturedProperty: React.FC = () => {
                 )}
               </CarouselContent>
             </Carousel>
-            <div className="absolute left-2/5 bg-dark/50 rounded-full py-2.5 bottom-10 flex justify-center mt-4 gap-2.5 px-2.5">
+            <div className="absolute left-1/2 -translate-x-1/2 bg-dark/50 rounded-full py-2 bottom-4 sm:bottom-6 md:bottom-8 flex justify-center mt-4 gap-2 px-2.5">
               {Array.from({ length: count }).map((_, index) => (
                 <button
                   key={index}
@@ -256,7 +256,7 @@ const FeaturedProperty: React.FC = () => {
               </div>
             )}
             {loading ? (
-              <div className="grid grid-cols-2 gap-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10">
                 {Array.from({ length: 4 }).map((_, index) => (
                   <div key={index} className="flex items-center gap-4">
                     <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px] w-9 h-9 animate-pulse"></div>
@@ -265,7 +265,7 @@ const FeaturedProperty: React.FC = () => {
                 ))}
               </div>
             ) : error || !property ? (
-              <div className="grid grid-cols-2 gap-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10">
                 <div className="flex items-center gap-4">
                   <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
                     <Icon
@@ -281,7 +281,7 @@ const FeaturedProperty: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10">
                 {property.bedrooms && (
                   <div className="flex items-center gap-4">
                     <div className="bg-dark/5 dark:bg-white/5 p-2.5 rounded-[6px]">
@@ -371,10 +371,10 @@ const FeaturedProperty: React.FC = () => {
                 )}
               </div>
             )}
-            <div className="flex gap-10">
+            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 md:gap-10">
               <Link
                 href="/properties"
-                className="py-4 px-8 bg-primary hover:bg-dark duration-300 rounded-full text-white"
+                className="py-4 px-8 bg-primary hover:bg-dark duration-300 rounded-full text-white w-full sm:w-auto text-center"
               >
                 {locale === "en" ? "Learn More" : "En savoir plus"}
               </Link>
