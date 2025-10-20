@@ -164,7 +164,7 @@ export default async function PrivacyPolicyPage() {
       />
 
       <section className="py-6 md:py-16">
-        <div className="container mx-auto  px-5">
+        <div className="container mx-auto ">
           <div className="relative rounded-2xl border border-dark/10 dark:border-white/10 bg-white/70 dark:bg-white/5 backdrop-blur p-6 md:p-10 shadow-sm">
             <div className="prose dark:prose-invert max-w-none prose-headings:text-dark dark:prose-headings:text-white prose-p:text-dark/70 dark:prose-p:text-white/70 prose-li:marker:text-dark/40 dark:prose-li:marker:text-white/40">
               <Heading icon={Icons.info}>1. {t("Overview")}</Heading>

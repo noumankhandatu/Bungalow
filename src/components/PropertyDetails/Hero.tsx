@@ -45,7 +45,7 @@ const Hero: React.FC<Props> = ({ data }) => {
       <div className="grid grid-cols-12 items-end gap-6 ">
         <div className="lg:col-span-12 col-span-12 flex justify-between">
           <div>
-            <h3 className="lg:text-52 text-40 font-semibold text-dark dark:text-white">
+            <h3 className="lg:text-52 text-2xl font-semibold text-dark dark:text-white">
               {data.title}
             </h3>
             <div className="flex gap-2.5 mt-1">

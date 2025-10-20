@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   title: "Property List | Carmen",
 };
 
-const page = async() => {
-  const t = await getTranslations('AllProperties');
+const page = async () => {
+  const t = await getTranslations("AllProperties");
   return (
     <>
       <HeroSub

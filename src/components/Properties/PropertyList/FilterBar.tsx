@@ -75,13 +75,13 @@ const FilterBar: React.FC = () => {
 
   return (
     <div className="w-full max-w-6xl mx-auto -mt-6 mb-8 relative z-50">
-      <div className="w-full bg-white/90 dark:bg-dark/90 backdrop-blur border border-dark/10 dark:border-white/15 shadow-3xl rounded-full relative">
-        <div className="flex flex-col sm:flex-row items-stretch gap-3 p-3">
+      <div className="w-full bg-white/90 dark:bg-dark/90 backdrop-blur border border-dark/10 dark:border-white/15 shadow-3xl lg:rounded-full relative">
+        <div className="flex flex-col  sm:flex-row items-stretch gap-3 p-3">
           <button
             ref={toggleBtnRef}
             type="button"
             onClick={() => setShowCalendar((s) => !s)}
-            className="flex-1 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 relative flex items-center justify-start gap-2"
+            className="w-full sm:w-auto sm:min-w-[180px] lg:flex-1 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 relative flex items-center justify-start gap-2"
           >
             <span className="text-primary">
               <svg
@@ -99,7 +99,7 @@ const FilterBar: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowCalendar((s) => !s)}
-            className="flex-1 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 relative flex items-center justify-start gap-2"
+            className="w-full sm:w-auto sm:min-w-[180px] lg:flex-1 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 relative flex items-center justify-start gap-2"
           >
             <span className="text-primary">
               <svg
@@ -114,7 +114,7 @@ const FilterBar: React.FC = () => {
             <span>{format(endDate, "dd/MM/yyyy")}</span>
           </button>
 
-          <div className="flex items-center justify-between gap-3 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 sm:min-w-[180px]">
+          <div className="w-full sm:w-auto lg:flex-1 flex items-center justify-between gap-3 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 sm:min-w-[180px]">
             <span className="flex items-center gap-2">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
