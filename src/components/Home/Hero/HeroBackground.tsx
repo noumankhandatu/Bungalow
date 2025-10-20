@@ -1,7 +1,8 @@
 import React from "react";
 import Image from "next/image";
 
-const HERO_BG_IMAGE = "/img/homebg.svg";
+const HERO_BG_IMAGE =
+  "https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/villa-carmen/images/2025/09/21/8809caaf-ad56-44f1-b573-1e36a799f04c.jpg";
 
 interface HeroBackgroundProps {
   alt?: string;
@@ -20,8 +21,8 @@ const HeroBackground: React.FC<HeroBackgroundProps> = ({
         className="object-cover object-center w-full h-full"
         sizes="100vw"
       />
-      {/* Single dark overlay for both light and dark mode */}
-      <div className="absolute" />
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-black/40 pointer-events-none" />
     </div>
   );
 };

@@ -1,39 +1,11 @@
 import FAQ from "@/components/Home/FAQs";
 import GetInTouch from "@/components/Home/GetInTouch";
-import {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-} from "@/components/ui/accordion";
-import { HelpCircle } from "lucide-react";
+
 import ConciergeHero from "@/components/Concierge/Hero";
 import { useTranslations } from "next-intl";
 
 export default function FAQsPage() {
   const t = useTranslations("FAQ");
-  const faqs = [
-    {
-      question: t("HowDoI"),
-      answer: t("Answer1"),
-    },
-    {
-      question: t("WhatPayment"),
-      answer: t("Answer2"),
-    },
-    {
-      question: t("WhatIs"),
-      answer: t("Answer3"),
-    },
-    {
-      question: t("DoYouOffer"),
-      answer: t("Answer4"),
-    },
-    {
-      question: t("IsMyPersonal"),
-      answer: t("Answer5"),
-    },
-  ];
 
   return (
     <main>

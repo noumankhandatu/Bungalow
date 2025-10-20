@@ -8,7 +8,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { useTranslations } from 'next-intl';
+import { useTranslations } from "next-intl";
 
 type Card = {
   src: string;
@@ -42,7 +42,7 @@ const cards: Card[] = [
 ];
 
 export default function TailoredExperiences() {
-  const t = useTranslations('PrivacyPolicy');
+  const t = useTranslations("PrivacyPolicy");
   return (
     <section className="container max-w-8xl mx-auto px-5 2xl:px-0 py-20">
       <div className="text-center max-w-3xl mx-auto mb-12">
@@ -50,13 +50,12 @@ export default function TailoredExperiences() {
           {t("Warm")}
         </h2>
         <p className="mt-3 text-dark/70 dark:text-white/70">
-        {t("FromyourFirst")}{" "}
-          <br />
+          {t("FromyourFirst")} <br />
           {t("ToFeel")}
         </p>
       </div>
 
-      <div className="relative">
+      <div className="relative overflow-hidden">
         <Carousel opts={{ align: "start", loop: false }} className="w-full">
           <CarouselContent className="gap-6">
             {cards.map((card, idx) => (

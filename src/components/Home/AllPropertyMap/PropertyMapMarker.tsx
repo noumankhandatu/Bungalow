@@ -52,7 +52,25 @@ const renderCard = (
   >
     <div
       className="map-popup-card"
-      onClick={() => onCardClick(property.slug, isSale)}
+      onClick={(e) => {
+        e.stopPropagation();
+        onCardClick(property.slug, isSale);
+      }}
+      onMouseDown={(e) => e.stopPropagation()}
+      onTouchStart={(e) => e.stopPropagation()}
+      onTouchEnd={(e) => {
+        e.stopPropagation();
+        onCardClick(property.slug, isSale);
+      }}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onCardClick(property.slug, isSale);
+        }
+      }}
+      style={{ pointerEvents: "auto" }}
     >
       <div className="map-popup-image-wrap">
         <img
@@ -91,23 +109,9 @@ export default function PropertyMapMarker({
 
   const coords = { lat: latitude, lng: longitude };
 
-  // Smaller marker icon on mobile
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-  const mobileIcon =
-    isMobile && (window as any).google
-      ? {
-          url: "http://maps.google.com/mapfiles/ms/icons/red-dot.png",
-          scaledSize: new (window as any).google.maps.Size(24, 24),
-        }
-      : undefined;
-
   return (
     <React.Fragment key={property.id.toString()}>
-      <Marker
-        position={coords}
-        onClick={() => onMarkerClick(property)}
-        icon={mobileIcon}
-      />
+      <Marker position={coords} onClick={() => onMarkerClick(property)} />
       {isSelected && renderCard(property, coords, onCardClick, isSale)}
     </React.Fragment>
   );

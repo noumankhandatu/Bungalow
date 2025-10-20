@@ -5,11 +5,12 @@ import { DateRange, RangeKeyDict } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { format } from "date-fns";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 const FilterBar: React.FC = () => {
-  const router = useRouter();
   const params = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
 
   const initialStart =
     params.get("checkInDate") || params.get("checkIn")
@@ -34,6 +35,21 @@ const FilterBar: React.FC = () => {
 
   const calendarRef = useRef<HTMLDivElement | null>(null);
   const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  // Responsive calendar: show 1 month on small screens and 2 on larger screens
+  const [months, setMonths] = useState<number>(2);
+  const [isSmallScreen, setIsSmallScreen] = useState<boolean>(false);
+
+  React.useEffect(() => {
+    const checkScreen = () => {
+      const small = window.innerWidth < 640; // Tailwind sm breakpoint
+      setIsSmallScreen(small);
+      setMonths(small ? 1 : 2);
+    };
+    checkScreen();
+    window.addEventListener("resize", checkScreen);
+    return () => window.removeEventListener("resize", checkScreen);
+  }, []);
 
   React.useEffect(() => {
     if (!showCalendar) return;
@@ -60,22 +76,27 @@ const FilterBar: React.FC = () => {
   }, [showCalendar]);
 
   const handleSubmit = () => {
+    // Ensure endDate is not before startDate
+    const normalizedEnd = endDate < startDate ? startDate : endDate;
+
     const q = new URLSearchParams();
     q.set("checkInDate", format(startDate, "yyyy-MM-dd"));
-    q.set("checkOutDate", format(endDate, "yyyy-MM-dd"));
+    q.set("checkOutDate", format(normalizedEnd, "yyyy-MM-dd"));
     q.set("maxGuests", String(guests));
-    router.push(`/properties?${q.toString()}`);
+
+    router.push(`${pathname}?${q.toString()}`);
+    setShowCalendar(false);
   };
 
   return (
     <div className="w-full max-w-6xl mx-auto -mt-6 mb-8 relative z-50">
-      <div className="w-full bg-white/90 dark:bg-dark/90 backdrop-blur border border-dark/10 dark:border-white/15 shadow-3xl rounded-full relative">
-        <div className="flex flex-col sm:flex-row items-stretch gap-3 p-3">
+      <div className="w-full bg-white/90 dark:bg-dark/90 backdrop-blur border border-dark/10 dark:border-white/15 shadow-3xl lg:rounded-full relative">
+        <div className="flex flex-col  sm:flex-row items-stretch gap-3 p-3">
           <button
             ref={toggleBtnRef}
             type="button"
             onClick={() => setShowCalendar((s) => !s)}
-            className="flex-1 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 relative flex items-center justify-start gap-2"
+            className="w-full sm:w-auto sm:min-w-[180px] lg:flex-1 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 relative flex items-center justify-start gap-2"
           >
             <span className="text-primary">
               <svg
@@ -93,7 +114,7 @@ const FilterBar: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowCalendar((s) => !s)}
-            className="flex-1 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 relative flex items-center justify-start gap-2"
+            className="w-full sm:w-auto sm:min-w-[180px] lg:flex-1 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 relative flex items-center justify-start gap-2"
           >
             <span className="text-primary">
               <svg
@@ -108,7 +129,7 @@ const FilterBar: React.FC = () => {
             <span>{format(endDate, "dd/MM/yyyy")}</span>
           </button>
 
-          <div className="flex items-center justify-between gap-3 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 sm:min-w-[180px]">
+          <div className="w-full sm:w-auto lg:flex-1 flex items-center justify-between gap-3 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 sm:min-w-[180px]">
             <span className="flex items-center gap-2">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -149,20 +170,34 @@ const FilterBar: React.FC = () => {
         {showCalendar && (
           <div
             ref={calendarRef}
-            className="absolute left-1/2 -translate-x-1/2 mt-2 z-[9999] border border-primary dark:border-primary overflow-hidden bg-white dark:bg-dark shadow-3xl"
-            style={{ top: "100%" }}
+            className={
+              isSmallScreen
+                ? "fixed top-2 left-1/2 -translate-x-1/2 z-[1000] border border-primary dark:border-primary overflow-hidden bg-white dark:bg-dark w-[95vw] max-w-sm rounded-2xl shadow-3xl"
+                : "absolute left-1/2 -translate-x-1/2 mt-2 z-[9999] border border-primary dark:border-primary overflow-hidden bg-white dark:bg-dark shadow-3xl"
+            }
+            style={isSmallScreen ? undefined : { top: "100%" }}
           >
             <DateRange
               ranges={[{ startDate, endDate, key: "selection" }]}
               onChange={(r: RangeKeyDict) => {
                 const sel = r.selection;
                 if (sel?.startDate) setStartDate(sel.startDate);
-                if (sel?.endDate)
-                  setEndDate(sel.endDate || sel.startDate || new Date());
+                if (sel?.endDate) {
+                  const nextEnd = sel.endDate || sel.startDate || new Date();
+                  setEndDate(nextEnd);
+                  const isRange =
+                    sel.startDate &&
+                    nextEnd &&
+                    sel.startDate.getTime() !== nextEnd.getTime();
+                  if (isRange && isSmallScreen) {
+                    // Auto close on mobile after selecting a valid range
+                    setShowCalendar(false);
+                  }
+                }
               }}
               moveRangeOnFirstSelection={false}
               rangeColors={["#ff3b59"]}
-              months={2}
+              months={months}
               direction="horizontal"
               showDateDisplay={false}
               minDate={new Date()}

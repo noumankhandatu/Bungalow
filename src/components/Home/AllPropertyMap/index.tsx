@@ -4,6 +4,7 @@
 import { GoogleMap } from "@react-google-maps/api";
 import { useGoogleMaps } from "../../shared/GoogleMapsProvider";
 import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 import React, { useMemo, useState } from "react";
 import "./PropertyMap.css";
 import { snazzyMapStyle } from "../../../../utils/raw";
@@ -40,6 +41,7 @@ type PropertyMapProps = {
 
 export default function PropertyMap({ type }: PropertyMapProps) {
   const navigate = useRouter();
+  const locale = useLocale();
   const [selectedProperty, setSelectedProperty] = useState<
     string | number | null
   >(null);
@@ -79,8 +81,8 @@ export default function PropertyMap({ type }: PropertyMapProps) {
   };
 
   const handleCardClick = (slug: string, isSale: boolean) => {
-    const route = isSale ? "property-details-sale" : "property-details-rent";
-    navigate.push(`/${route}/${slug}`);
+    void isSale; // acknowledge param to satisfy linter; route is unified now
+    navigate.push(`/${locale}/properties/${slug}`);
   };
 
   const isSale = type === "sale";
@@ -103,9 +105,7 @@ export default function PropertyMap({ type }: PropertyMapProps) {
         <GoogleMap
           mapContainerStyle={{ width: "100%", height: "100%" }}
           center={center}
-          zoom={
-            typeof window !== "undefined" && window.innerWidth < 768 ? 12 : 14
-          }
+          zoom={14}
           options={{
             zoomControl: false,
             disableDefaultUI: true,

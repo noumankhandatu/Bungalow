@@ -72,7 +72,7 @@ export default function Details() {
       <div className="container mx-auto max-w-8xl px-5 2xl:px-0">
         <Gallery images={data.imageUrls} title={data.title} />
 
-        <div className="grid grid-cols-12 gap-8 mt-10">
+        <div className="grid grid-cols-12 gap-8 lg:mt-10">
           <div className="lg:col-span-8 col-span-12">
             <Hero data={data} />
             <PropertyTabs />

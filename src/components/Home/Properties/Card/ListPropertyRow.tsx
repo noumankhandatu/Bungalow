@@ -55,46 +55,69 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
   // Remove useEffect for dots
 
   return (
-    <div className="rounded-2xl overflow-hidden">
-      <div className="flex flex-col md:flex-row md:items-stretch">
-        <div className="md:w-[46%] w-full relative md:min-h-[360px]">
+    <div className="rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+      <div className="flex flex-col lg:flex-row lg:items-stretch">
+        <div className="lg:w-[46%] w-full relative h-[300px] sm:h-[350px] lg:h-auto lg:min-h-full">
           {imageUrls && imageUrls.length > 0 ? (
-            <Carousel className="w-full h-full" setApi={setApi}>
-              <CarouselContent>
-                {imageUrls.map((src, idx) => (
-                  <CarouselItem key={idx}>
-                    <Link
-                      href={`/properties/${slug}`}
-                      className="relative block w-full h-full"
-                    >
-                      <Image
-                        src={src}
-                        alt={`${title}-${idx}`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover"
-                        unoptimized={true}
-                      />
-                    </Link>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="!left-3 !size-10 !rounded-full !bg-[#6C1B1B] !text-white hover:!bg-[#551212] !border-none shadow-lg" />
-              <CarouselNext className="!right-3 !size-10 !rounded-full !bg-[#6C1B1B] !text-white hover:!bg-[#551212] !border-none shadow-lg" />
-              {/* Removed dots/pagination */}
-              <button className="absolute top-3 right-3 p-2 rounded-full bg-white/90 hover:bg-white shadow-md">
+            <div className="relative w-full h-full">
+              {/* Mobile: Show first image only */}
+              <div className="lg:hidden relative w-full h-full">
+                <Link
+                  href={`/properties/${slug}`}
+                  className="relative block w-full h-full"
+                >
+                  <Image
+                    src={imageUrls[0]}
+                    alt={title}
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
+                    unoptimized={true}
+                    priority={true}
+                  />
+                </Link>
+              </div>
+
+              {/* Desktop: Show carousel */}
+              <div className="hidden lg:block relative w-full h-full">
+                <Carousel className="w-full h-full" setApi={setApi}>
+                  <CarouselContent className="h-full">
+                    {imageUrls.map((src, idx) => (
+                      <CarouselItem key={idx} className="h-full">
+                        <Link
+                          href={`/properties/${slug}`}
+                          className="relative block w-full h-full"
+                        >
+                          <Image
+                            src={src}
+                            alt={`${title}-${idx}`}
+                            fill
+                            sizes="50vw"
+                            className="object-cover"
+                            unoptimized={true}
+                          />
+                        </Link>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                  <CarouselPrevious className="!left-3 !size-10 !rounded-full !bg-[#6C1B1B] !text-white hover:!bg-[#551212] !border-none shadow-lg" />
+                  <CarouselNext className="!right-3 !size-10 !rounded-full !bg-[#6C1B1B] !text-white hover:!bg-[#551212] !border-none shadow-lg" />
+                </Carousel>
+              </div>
+
+              <button className="absolute top-2 sm:top-3 right-2 sm:right-3 p-1.5 sm:p-2 rounded-full bg-white/90 hover:bg-white shadow-md z-10">
                 <Icon
                   icon={"mdi:bookmark-outline"}
-                  width={18}
-                  height={18}
-                  className="text-black"
+                  width={16}
+                  height={16}
+                  className="text-black sm:w-[18px] sm:h-[18px]"
                 />
               </button>
-            </Carousel>
+            </div>
           ) : (
             <Link
               href={`/properties/${slug}`}
-              className="relative block h-full"
+              className="relative block w-full h-full"
             >
               {imageUrl && (
                 <div className="relative w-full h-full">
@@ -105,26 +128,32 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover hover:brightness-95 transition"
                     unoptimized={true}
+                    priority={true}
                   />
                 </div>
               )}
             </Link>
           )}
         </div>
-        <div className="p-6 md:w-[54%] w-full flex flex-col gap-4">
-          <div className="flex items-start justify-between gap-4">
-            <div>
+        <div className="p-4 sm:p-6 lg:w-[54%] w-full flex flex-col gap-3 sm:gap-4">
+          <div className="flex items-start justify-between gap-3 sm:gap-4">
+            <div className="flex-1 min-w-0">
               <Link href={`/properties/${slug}`}>
                 <h3
-                  className="text-2xl font-medium text-black dark:text-white"
+                  className="text-lg sm:text-xl lg:text-2xl font-medium text-black dark:text-white leading-tight"
                   title={title}
                 >
                   {title}
                 </h3>
               </Link>
               <div className="flex items-center gap-2 text-black/60 dark:text-white/60 mt-1">
-                <Icon icon={"solar:map-point-linear"} width={16} height={16} />
-                <p className="text-sm">
+                <Icon
+                  icon={"solar:map-point-linear"}
+                  width={14}
+                  height={14}
+                  className="flex-shrink-0 sm:w-4 sm:h-4"
+                />
+                <p className="text-xs sm:text-sm truncate">
                   {[city, areaName].filter(Boolean).join(", ")}
                 </p>
               </div>
@@ -143,68 +172,88 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
           </div>
 
           {description && (
-            <p className="text-sm text-black/70 dark:text-white/70 line-clamp-3">
+            <p className="text-xs sm:text-sm text-black/70 dark:text-white/70 line-clamp-3 leading-relaxed">
               {description}{" "}
-              <span className="underline">
+              <span className="underline text-black/80 dark:text-white/80">
                 {locale === "en" ? "Read More" : "En savoir plus"}
               </span>
             </p>
           )}
 
-          <h4 className="text-lg font-medium text-black dark:text-white mt-2">
+          <h4 className="text-base sm:text-lg font-medium text-black dark:text-white mt-1 sm:mt-2">
             {locale === "en" ? "Features" : "Caractéristiques"}
           </h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-6 lg:gap-x-10 gap-y-3 sm:gap-y-4 pt-1 sm:pt-2">
             {hasBedrooms && (
               <div className="flex items-center gap-2">
-                <Icon icon={"solar:bed-linear"} width={20} height={20} />
-                <span className="text-sm text-black dark:text-white">
+                <Icon
+                  icon={"solar:bed-linear"}
+                  width={18}
+                  height={18}
+                  className="flex-shrink-0 sm:w-5 sm:h-5"
+                />
+                <span className="text-xs sm:text-sm text-black dark:text-white">
                   {bedrooms} {locale === "en" ? "Beds" : "Lits"}
                 </span>
               </div>
             )}
             {hasBathrooms && (
               <div className="flex items-center gap-2">
-                <Icon icon={"solar:bath-linear"} width={20} height={20} />
-                <span className="text-sm text-black dark:text-white">
+                <Icon
+                  icon={"solar:bath-linear"}
+                  width={18}
+                  height={18}
+                  className="flex-shrink-0 sm:w-5 sm:h-5"
+                />
+                <span className="text-xs sm:text-sm text-black dark:text-white">
                   {bathrooms} {locale === "en" ? "Baths" : "Thermes"}
                 </span>
               </div>
             )}
             {hasGuests && (
               <div className="flex items-center gap-2">
-                <Icon icon={"ph:users"} width={20} height={20} />
-                <span className="text-sm text-black dark:text-white">
+                <Icon
+                  icon={"ph:users"}
+                  width={18}
+                  height={18}
+                  className="flex-shrink-0 sm:w-5 sm:h-5"
+                />
+                <span className="text-xs sm:text-sm text-black dark:text-white">
                   {maxGuests} {locale === "en" ? "Guests" : "Invitées"}
                 </span>
               </div>
             )}
             {Array.isArray(amenities) && amenities.length > 0 && (
               <>
-                <div className="col-span-full mt-2">
-                  <h5 className="text-base font-medium text-black dark:text-white mb-2">
+                <div className="col-span-full mt-1 sm:mt-2">
+                  <h5 className="text-sm sm:text-base font-medium text-black dark:text-white mb-1 sm:mb-2">
                     {locale === "en" ? "Amenities" : "Équipements"}
                   </h5>
                 </div>
-                {amenities.slice(0, 9).map((a, idx) => {
+                {amenities.slice(0, 6).map((a, idx) => {
                   const iconName = a?.icon?.trim();
                   const showFallback = !isValidIconName(iconName);
                   return (
-                    <div key={idx} className="flex items-center gap-3 py-1">
+                    <div
+                      key={idx}
+                      className="flex items-center gap-2 sm:gap-3 py-0.5 sm:py-1"
+                    >
                       {showFallback ? (
                         <Icon
                           icon={"solar:check-circle-linear"}
-                          width={20}
-                          height={20}
+                          width={16}
+                          height={16}
+                          className="flex-shrink-0 sm:w-5 sm:h-5"
                         />
                       ) : (
                         <Icon
                           icon={iconName as string}
-                          width={20}
-                          height={20}
+                          width={16}
+                          height={16}
+                          className="flex-shrink-0 sm:w-5 sm:h-5"
                         />
                       )}
-                      <span className="text-sm text-black dark:text-white">
+                      <span className="text-xs sm:text-sm text-black dark:text-white truncate">
                         {locale === "en"
                           ? a?.name
                           : // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -217,13 +266,18 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
             )}
           </div>
 
-          <div className="pt-4">
+          <div className="pt-2 sm:pt-4 mt-auto">
             <Link
               href={`/properties/${slug}`}
-              className="inline-flex items-center gap-2 px-5 py-2  border border-dark/10 dark:border-white/20 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition bg-primary text-white"
+              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-sm sm:text-base font-medium border border-dark/10 dark:border-white/20 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors bg-primary text-white rounded-lg"
             >
               {locale === "en" ? "View Property" : "Voir la propriété"}
-              <Icon icon={"solar:arrow-right-linear"} width={18} height={18} />
+              <Icon
+                icon={"solar:arrow-right-linear"}
+                width={16}
+                height={16}
+                className="flex-shrink-0 sm:w-[18px] sm:h-[18px]"
+              />
             </Link>
           </div>
         </div>

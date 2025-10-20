@@ -10,10 +10,11 @@ import {
 } from "@/../utils/apis/organization";
 import Logo from "./BrandLogo/Logo";
 import LanguageSelector from "@/components/Home/LanguageTranslation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
 const Header: React.FC = () => {
+  const locale = useLocale();
   const [sticky, setSticky] = useState(false);
   const [navbarOpen, setNavbarOpen] = useState(false);
   const [propertiesDropdownOpen, setPropertiesDropdownOpen] = useState(false);
@@ -82,12 +83,24 @@ const Header: React.FC = () => {
   // Property dropdown links
   const propertyDropdownLinks = [
     {
-      labelKey: "Villa Carmen Appartment Loumag",
+      labelKey:
+        locale === "en"
+          ? "Villa Carmen Appartment Loumag (5 beds | 10 maxGuests)"
+          : "Villa Carmen Appartement Loumag (5 lits | 10 personnes max)",
       href: "/properties/villa-carmen-appartment-loumag",
     },
-    { labelKey: "Villa Carmen", href: "/properties/villa-carmen" },
     {
-      labelKey: "Loumag Vitet Apartment",
+      labelKey:
+        locale === "en"
+          ? "Villa Carmen (3 beds | 6 maxGuests)"
+          : "Villa Carmen (3 lits | 6 personnes max)",
+      href: "/properties/villa-carmen",
+    },
+    {
+      labelKey:
+        locale === "en"
+          ? "Loumag Vitet Apartment (2 beds | 4 maxGuests)"
+          : "Loumag Vitet Apartment (2 lits | 4 personnes max)",
       href: "/properties/loumag-vitet-apartment",
     },
   ];
@@ -96,7 +109,7 @@ const Header: React.FC = () => {
   const translatedNavLinks = [
     { labelKey: t("home"), href: "/" },
     { labelKey: t("properties"), href: "/properties", hasDropdown: true },
-    { labelKey: t("privacy"), href: "/privacy-policy" },
+    // { labelKey: t("privacy"), href: "/privacy-policy" },
     // { labelKey: t("faqs"), href: "/faqs" },
     { labelKey: t("contact"), href: "/contactus" },
   ];

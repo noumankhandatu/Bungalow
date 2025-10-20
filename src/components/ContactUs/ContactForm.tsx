@@ -9,7 +9,7 @@ interface ContactFormProps {
 
 const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const t = useTranslations('ContactUS');
+  const t = useTranslations("ContactUS");
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -33,10 +33,10 @@ const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
   };
 
   return (
-    <div className="flex-1/2">
+    <div className="flex-1 lg:flex-1/2">
       <form onSubmit={handleSubmit}>
-        <div className="flex flex-col gap-8">
-          <div className="flex flex-col lg:flex-row gap-6">
+        <div className="flex flex-col gap-6 sm:gap-8">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
             <input
               type="text"
               name="username"
@@ -44,7 +44,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
               autoComplete="username"
               placeholder={t("Name")}
               required
-              className="px-6 py-3.5 border border-black/10 dark:border-white/10 rounded-full outline-primary focus:outline w-full"
+              className="px-4 sm:px-6 py-3 sm:py-3.5 border border-black/10 dark:border-white/10 rounded-full outline-primary focus:outline w-full text-sm sm:text-base"
             />
             <input
               type="number"
@@ -53,7 +53,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
               autoComplete="mobile"
               placeholder={t("Phone")}
               required
-              className="px-6 py-3.5 border border-black/10 dark:border-white/10 rounded-full outline-primary focus:outline w-full"
+              className="px-4 sm:px-6 py-3 sm:py-3.5 border border-black/10 dark:border-white/10 rounded-full outline-primary focus:outline w-full text-sm sm:text-base"
             />
           </div>
           <input
@@ -63,21 +63,21 @@ const ContactForm: React.FC<ContactFormProps> = ({ onSubmit }) => {
             autoComplete="email"
             placeholder={t("Email")}
             required
-            className="px-6 py-3.5 border border-black/10 dark:border-white/10 rounded-full outline-primary focus:outline"
+            className="px-4 sm:px-6 py-3 sm:py-3.5 border border-black/10 dark:border-white/10 rounded-full outline-primary focus:outline w-full text-sm sm:text-base"
           />
           <textarea
-            rows={8}
+            rows={6}
             cols={50}
             name="message"
             id="message"
             placeholder={t("Message")}
             required
-            className="px-6 py-3.5 border border-black/10 dark:border-white/10 rounded-2xl outline-primary focus:outline"
+            className="px-4 sm:px-6 py-3 sm:py-3.5 border border-black/10 dark:border-white/10 rounded-2xl outline-primary focus:outline w-full text-sm sm:text-base resize-none"
           />
           <button
             type="submit"
             disabled={isSubmitting}
-            className="px-8 py-4 rounded-full bg-primary text-white text-base font-semibold w-full mobile:w-fit hover:cursor-pointer hover:bg-dark duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 sm:px-8 py-3 sm:py-4 rounded-full bg-primary text-white text-sm sm:text-base font-semibold w-full sm:w-auto hover:cursor-pointer hover:bg-dark duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? "Sending..." : t("SendMessage")}
           </button>

@@ -36,9 +36,9 @@ const HeroFilter: React.FC<HeroFilterProps> = ({}) => {
   const toggleCalendar = () => setShowCalendar((s) => !s);
 
   return (
-    <div className="relative bottom-40 flex justify-center w-full">
-      <div className="w-full max-w-5xl bg-white/90 dark:bg-dark/90 backdrop-blur border border-dark/10 dark:border-white/15 shadow-3xl lg:rounded-full">
-        <div className="flex flex-col sm:flex-row items-stretch gap-3 p-3">
+    <div className="relative bottom-60 flex justify-center w-full">
+      <div className=" w-full m-4 max-w-5xl bg-white/90 dark:bg-dark/90 backdrop-blur border border-dark/10 dark:border-white/15 shadow-3xl lg:rounded-full">
+        <div className="flex flex-col sm:flex-row items-stretch gap-3 p-6">
           {/* Arrival */}
           <DatePickerButton
             date={startDate}

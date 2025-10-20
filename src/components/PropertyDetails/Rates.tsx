@@ -2,6 +2,12 @@
 import React, { useEffect, useMemo, useState } from "react";
 import SectionTitle from "./SectionTitle";
 import { fetchPropertySeasonalRates } from "@/../utils/apis/rates";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 type SeasonRate = {
   seasonName: string;
@@ -53,7 +59,8 @@ const Rates: React.FC<Props> = ({ propertyId }) => {
     <div className="w-full mb-10">
       <SectionTitle>Rates</SectionTitle>
 
-      <div className="overflow-hidden border border-dark/10 dark:border-white/15 rounded-lg">
+      {/* Desktop Table View */}
+      <div className="hidden md:block overflow-hidden border border-dark/10 dark:border-white/15 rounded-lg">
         {/* Header */}
         <div className="bg-primary text-white">
           <div
@@ -140,6 +147,74 @@ const Rates: React.FC<Props> = ({ propertyId }) => {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Mobile Accordion View */}
+      <div className="md:hidden">
+        <Accordion type="multiple" className="w-full">
+          {items.map((season) => (
+            <AccordionItem
+              key={season.seasonName}
+              value={season.seasonName}
+              className="border border-dark/10 dark:border-white/15 rounded-lg mb-3 bg-white dark:bg-gray-900 overflow-hidden"
+            >
+              <AccordionTrigger className="bg-primary text-white hover:bg-primary/90 px-4 py-4">
+                <div className="text-left">
+                  <div className="font-medium text-lg">{season.seasonName}</div>
+                  <div className="text-sm opacity-90 mt-1">
+                    From {season.startDate} to {season.endDate}
+                  </div>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="px-4 py-4">
+                <div className="space-y-4">
+                  {/* Minimum Nights */}
+                  <div className="flex justify-between items-center py-2 border-b border-dark/10 dark:border-white/15">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">
+                      Minimum Stay
+                    </span>
+                    <span className="font-medium text-dark dark:text-white">
+                      {season.minNights} night
+                      {season.minNights !== 1 ? "s" : ""}
+                    </span>
+                  </div>
+
+                  {/* Bedroom Rates */}
+                  <div className="space-y-3">
+                    <div className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">
+                      Rates per night
+                    </div>
+                    {bedroomCounts.map((b) => {
+                      const rate = season.rates.find((r) => r.bedrooms === b);
+                      return (
+                        <div
+                          key={`${season.seasonName}-${b}`}
+                          className="flex justify-between items-center py-2"
+                        >
+                          <span className="text-sm text-gray-600 dark:text-gray-400">
+                            {b} {b === 1 ? "bedroom" : "bedrooms"}
+                          </span>
+                          {rate ? (
+                            <div className="text-right">
+                              <div className="font-medium text-dark dark:text-white">
+                                {formatMoney(rate.dailyRate)}
+                              </div>
+                              <div className="text-xs text-gray-500 dark:text-gray-400">
+                                /night
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="text-gray-400">—</div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </div>
     </div>
   );

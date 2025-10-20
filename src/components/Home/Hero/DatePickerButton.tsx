@@ -19,7 +19,7 @@ const DatePickerButton: React.FC<DatePickerButtonProps> = ({
       ref={buttonRef}
       type="button"
       onClick={onClick}
-      className="flex-1 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 relative flex items-center justify-start gap-2"
+      className="w-full sm:flex-1 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 relative flex items-center justify-start gap-2"
     >
       <span className="text-primary">
         <svg

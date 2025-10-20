@@ -30,7 +30,9 @@ const Description: React.FC<Props> = ({
   return (
     <div className={`flex flex-col gap-5 ${className}`}>
       <SectionTitle>{title}</SectionTitle>
-      <p className="text-dark dark:text-white text-xm ">{displayText}</p>
+      <p className="text-dark dark:text-white text-xm whitespace-pre-line">
+        {displayText}
+      </p>
       {isLong ? (
         <div>
           <Button
