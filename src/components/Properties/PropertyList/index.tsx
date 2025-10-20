@@ -23,6 +23,7 @@ const PropertiesListing: React.FC = () => {
   const gridRef = useRef<HTMLDivElement | null>(null);
   const [gridHeight, setGridHeight] = useState<number>(0);
   const [showMap, setShowMap] = useState<boolean>(true);
+  const [isSmallScreen, setIsSmallScreen] = useState<boolean>(false);
   const searchParams = useSearchParams();
 
   const checkInDate = searchParams.get("checkInDate") || undefined;
@@ -63,6 +64,14 @@ const PropertiesListing: React.FC = () => {
       setGridHeight(gridRef.current.offsetHeight);
     }
   }, [loading, items]);
+
+  // Track screen size to adjust map height on mobile
+  useEffect(() => {
+    const checkScreen = () => setIsSmallScreen(window.innerWidth < 1024);
+    checkScreen();
+    window.addEventListener("resize", checkScreen);
+    return () => window.removeEventListener("resize", checkScreen);
+  }, []);
 
   return (
     <section className="py-2">
@@ -124,7 +133,13 @@ const PropertiesListing: React.FC = () => {
               </div>
               <div
                 className="bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg"
-                style={{ height: gridHeight ? `${gridHeight}px` : "600px" }}
+                style={{
+                  height: isSmallScreen
+                    ? `${Math.min(gridHeight || 600, 380)}px`
+                    : gridHeight
+                    ? `${gridHeight}px`
+                    : "600px",
+                }}
               >
                 <PropertyMap type="sale" />
               </div>

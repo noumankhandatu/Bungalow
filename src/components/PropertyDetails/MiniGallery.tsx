@@ -9,6 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { type CarouselApi } from "@/components/ui/carousel";
 import SectionTitle from "./SectionTitle";
 
 type Props = { images?: string[] };
@@ -17,6 +18,7 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [startIndex, setStartIndex] = useState<number>(0);
   const modalRef = useRef<HTMLDivElement>(null);
+  const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);
 
   // Focus the modal when it opens for keyboard navigation
   useEffect(() => {
@@ -73,6 +75,22 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
           ref={modalRef}
           tabIndex={-1}
           className="fixed inset-0 z-[99999999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              setIsOpen(false);
+              return;
+            }
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              carouselApi?.scrollPrev();
+              return;
+            }
+            if (e.key === "ArrowRight") {
+              e.preventDefault();
+              carouselApi?.scrollNext();
+              return;
+            }
+          }}
         >
           <button
             aria-label="Close"
@@ -85,6 +103,7 @@ const MiniGallery: React.FC<Props> = ({ images = [] }) => {
             <Carousel
               className="w-full"
               opts={{ align: "start", loop: true, startIndex }}
+              setApi={setCarouselApi}
             >
               <CarouselContent>
                 {images.map((src, idx) => (

@@ -98,7 +98,8 @@ const Hero: React.FC<Props> = ({ data }) => {
         </h4>
         {formattedPrice ? (
           <span className="text-lg font-semibold text-primary">
-            {translations.perNight} ${formattedPrice}
+            {locale === "en" ? "Starts from" : "Commence à partir de "} $
+            {formattedPrice} {translations.perNight}
           </span>
         ) : (
           <span className="text-sm font-normal text-primary bg-primary/10 px-3 py-1.5 rounded-full">

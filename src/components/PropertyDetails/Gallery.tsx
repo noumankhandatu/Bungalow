@@ -8,6 +8,7 @@ import {
   CarouselPrevious,
   CarouselNext,
 } from "@/components/ui/carousel";
+import { type CarouselApi } from "@/components/ui/carousel";
 
 const Gallery: React.FC<{ images: string[]; title: string }> = ({
   images,
@@ -16,6 +17,9 @@ const Gallery: React.FC<{ images: string[]; title: string }> = ({
   const [isOpen, setIsOpen] = React.useState(false);
   const [startIndex, setStartIndex] = React.useState(0);
   const modalRef = React.useRef<HTMLDivElement>(null);
+  const [carouselApi, setCarouselApi] = React.useState<CarouselApi | null>(
+    null
+  );
 
   const openAt = (index: number) => {
     setStartIndex(index);
@@ -109,10 +113,17 @@ const Gallery: React.FC<{ images: string[]; title: string }> = ({
           onKeyDown={(e) => {
             if (e.key === "Escape") {
               setIsOpen(false);
+              return;
             }
-            // Let the carousel handle arrow keys
-            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-              e.stopPropagation();
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              carouselApi?.scrollPrev();
+              return;
+            }
+            if (e.key === "ArrowRight") {
+              e.preventDefault();
+              carouselApi?.scrollNext();
+              return;
             }
           }}
         >
@@ -129,7 +140,11 @@ const Gallery: React.FC<{ images: string[]; title: string }> = ({
               >
                 ✕
               </button>
-              <Carousel opts={{ startIndex }} className="focus:outline-none">
+              <Carousel
+                opts={{ startIndex }}
+                setApi={setCarouselApi}
+                className="focus:outline-none"
+              >
                 <CarouselContent>
                   {images.map((img, i) => (
                     <CarouselItem key={i}>

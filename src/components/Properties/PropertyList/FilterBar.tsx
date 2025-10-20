@@ -36,6 +36,21 @@ const FilterBar: React.FC = () => {
   const calendarRef = useRef<HTMLDivElement | null>(null);
   const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
 
+  // Responsive calendar: show 1 month on small screens and 2 on larger screens
+  const [months, setMonths] = useState<number>(2);
+  const [isSmallScreen, setIsSmallScreen] = useState<boolean>(false);
+
+  React.useEffect(() => {
+    const checkScreen = () => {
+      const small = window.innerWidth < 640; // Tailwind sm breakpoint
+      setIsSmallScreen(small);
+      setMonths(small ? 1 : 2);
+    };
+    checkScreen();
+    window.addEventListener("resize", checkScreen);
+    return () => window.removeEventListener("resize", checkScreen);
+  }, []);
+
   React.useEffect(() => {
     if (!showCalendar) return;
     const onDocClick = (e: MouseEvent) => {
@@ -155,20 +170,34 @@ const FilterBar: React.FC = () => {
         {showCalendar && (
           <div
             ref={calendarRef}
-            className="absolute left-1/2 -translate-x-1/2 mt-2 z-[9999] border border-primary dark:border-primary overflow-hidden bg-white dark:bg-dark shadow-3xl"
-            style={{ top: "100%" }}
+            className={
+              isSmallScreen
+                ? "fixed top-2 left-1/2 -translate-x-1/2 z-[1000] border border-primary dark:border-primary overflow-hidden bg-white dark:bg-dark w-[95vw] max-w-sm rounded-2xl shadow-3xl"
+                : "absolute left-1/2 -translate-x-1/2 mt-2 z-[9999] border border-primary dark:border-primary overflow-hidden bg-white dark:bg-dark shadow-3xl"
+            }
+            style={isSmallScreen ? undefined : { top: "100%" }}
           >
             <DateRange
               ranges={[{ startDate, endDate, key: "selection" }]}
               onChange={(r: RangeKeyDict) => {
                 const sel = r.selection;
                 if (sel?.startDate) setStartDate(sel.startDate);
-                if (sel?.endDate)
-                  setEndDate(sel.endDate || sel.startDate || new Date());
+                if (sel?.endDate) {
+                  const nextEnd = sel.endDate || sel.startDate || new Date();
+                  setEndDate(nextEnd);
+                  const isRange =
+                    sel.startDate &&
+                    nextEnd &&
+                    sel.startDate.getTime() !== nextEnd.getTime();
+                  if (isRange && isSmallScreen) {
+                    // Auto close on mobile after selecting a valid range
+                    setShowCalendar(false);
+                  }
+                }
               }}
               moveRangeOnFirstSelection={false}
               rangeColors={["#ff3b59"]}
-              months={2}
+              months={months}
               direction="horizontal"
               showDateDisplay={false}
               minDate={new Date()}
