@@ -11,10 +11,10 @@ import {
 import { useRef } from "react";
 import ListPropertyRow from "./Card/ListPropertyRow";
 import { List } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 const Properties: React.FC = () => {
-  const t = useTranslations("Accommodation");
+  const locale = useLocale();
   const [items, setItems] = useState<SimplifiedProperty[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -51,10 +51,32 @@ const Properties: React.FC = () => {
       <div className="container max-w-8xl mx-auto px-5 2xl:px-0 pb-24">
         <div className="mb-16 flex flex-col gap-3 ">
           <h2 className="text-40 lg:text-52 font-medium text-black dark:text-white text-center tracking-tight leading-11 mb-2">
-            {t("Accommodation")}
+            {locale === "en" ? (
+              <>Your Stay in St Barts</>
+            ) : (
+              <>Votre séjour à Saint-Barth</>
+            )}
           </h2>
-          <p className="text-xm font-normal text-black/50 dark:text-white/50 text-center">
-            {t("Discover")}{" "}
+          <p className="text-sm font-normal text-black/50 dark:text-white/50 text-center">
+            {locale === "en" ? (
+              <>
+                Discover a curated selection of villas and apartments across
+                Saint Barthélemy — from secluded hillside homes to chic
+                beachfront escapes.
+                <br />
+                Each property is chosen for its character, location, and the
+                unique way it lets you live the island.
+              </>
+            ) : (
+              <>
+                Découvrez une sélection soignée de villas et d’appartements à
+                travers Saint-Barthélemy — des maisons discrètes sur les
+                hauteurs aux retraites chics en bord de mer.
+                <br />
+                Chaque propriété est choisie pour son caractère, son emplacement
+                et la manière unique dont elle vous fait vivre l’île.
+              </>
+            )}
           </p>
           <div className="flex items-center justify-end gap-2 mt-2">
             <button

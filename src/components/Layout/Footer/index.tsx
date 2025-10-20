@@ -65,9 +65,14 @@ const Footer = () => {
                 className="text-white leading-[1.2] text-40 font-medium mb-6 lg:max-w-3/4 w"
               >
                 {locale === "en"
-                  ? "Begin your path to success contact us today."
-                  : "Commencez votre chemin vers le succès, contactez-nous dès aujourd'hui."}
+                  ? "Plan Your Stay at Villa Carmen"
+                  : "Planifiez votre séjour à la Villa Carmen"}
               </h2>
+              <p className="text-white dark:text-white/50 whitespace-pre-line mb-4">
+                {locale === "en"
+                  ? "Ready to experience St Barts in style? Contact us today to check availability or ask any questions — we’ll help you make your next island escape effortless."
+                  : "Prêt à découvrir Saint-Barth avec style ? Contactez-nous dès aujourd'hui pour vérifier les disponibilités ou poser vos questions — nous vous aiderons à rendre votre prochaine escapade sur l'île sans effort."}
+              </p>
               <Link
                 href="/contactus"
                 className="bg-primary text-base font-semibold py-4 px-8 rounded-full text-white hover:bg-white hover:text-dark duration-300 hover:cursor-pointer inline-block mx-auto md:mx-0"

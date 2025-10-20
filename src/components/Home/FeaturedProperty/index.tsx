@@ -71,8 +71,8 @@ const FeaturedProperty: React.FC = () => {
   return (
     <section className="py-20">
       <div className="container max-w-8xl mx-auto px-5 2xl:px-0">
-        <div className="grid lg:grid-cols-2 gap-10">
-          <div className="relative">
+        <div className="grid lg:grid-cols-2 gap-10 items-stretch">
+          <div className="relative h-full">
             <Carousel
               setApi={setApi}
               opts={{
@@ -82,7 +82,7 @@ const FeaturedProperty: React.FC = () => {
               <CarouselContent>
                 {loading ? (
                   <CarouselItem>
-                    <div className="rounded-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[540px] bg-gray-200 dark:bg-gray-700 animate-pulse flex items-center justify-center">
+                    <div className="rounded-2xl w-full h-full min-h-64 sm:min-h-80 md:min-h-96 lg:min-h-[540px] bg-gray-200 dark:bg-gray-700 animate-pulse flex items-center justify-center">
                       <Icon
                         icon="ph:image"
                         className="text-4xl text-gray-400"
@@ -91,7 +91,7 @@ const FeaturedProperty: React.FC = () => {
                   </CarouselItem>
                 ) : error || !property ? (
                   <CarouselItem>
-                    <div className="rounded-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[540px] bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                    <div className="rounded-2xl w-full h-full min-h-64 sm:min-h-80 md:min-h-96 lg:min-h-[540px] bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
                       <div className="text-center">
                         <Icon
                           icon="ph:warning-circle"
@@ -111,7 +111,7 @@ const FeaturedProperty: React.FC = () => {
                         alt={`${property.title} - Image ${index + 1}`}
                         width={680}
                         height={530}
-                        className="rounded-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[540px] object-cover"
+                        className="rounded-2xl w-full h-full min-h-64 sm:min-h-80 md:min-h-96 lg:min-h-[540px] object-cover"
                         unoptimized={true}
                       />
                     </CarouselItem>
@@ -123,13 +123,13 @@ const FeaturedProperty: React.FC = () => {
                       alt={property.title}
                       width={680}
                       height={530}
-                      className="rounded-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[540px] object-cover"
+                      className="rounded-2xl w-full h-full min-h-64 sm:min-h-80 md:min-h-96 lg:min-h-[540px] object-cover"
                       unoptimized={true}
                     />
                   </CarouselItem>
                 ) : (
                   <CarouselItem>
-                    <div className="rounded-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[540px] bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                    <div className="rounded-2xl w-full h-full min-h-64 sm:min-h-80 md:min-h-96 lg:min-h-[540px] bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
                       <div className="text-center">
                         <Icon
                           icon="ph:image"
@@ -399,7 +399,7 @@ const FeaturedProperty: React.FC = () => {
                 </div>
               ) : (
                 <div>
-                  <h4 className="text-3xl text-dark dark:text-white font-medium">
+                  <h4 className="text-3xl text-dark dark:text-white font-medium text-center">
                     {(() => {
                       // Check if price exists and is not zero/null/empty
                       if (
@@ -417,7 +417,7 @@ const FeaturedProperty: React.FC = () => {
                       return `$${property.price}`;
                     })()}
                   </h4>
-                  <p className="text-base text-dark/50">
+                  <p className="text-base text-dark/50 text-center lg:text-left">
                     {(() => {
                       // Check if price exists and is not zero/null/empty
                       if (

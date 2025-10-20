@@ -13,7 +13,7 @@ const GuestsSelector: React.FC<GuestsSelectorProps> = ({
   const t = useTranslations("HeroSection");
 
   return (
-    <div className="flex items-center justify-between gap-3 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 sm:min-w-[180px]">
+    <div className="w-full sm:w-auto flex items-center justify-between gap-3 h-12 rounded-full border border-primary/40 text-sm text-dark dark:text-white bg-transparent px-4 sm:min-w-[180px]">
       <span className="flex items-center gap-2">
         <svg
           xmlns="http://www.w3.org/2000/svg"
