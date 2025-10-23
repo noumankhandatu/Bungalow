@@ -22,11 +22,17 @@ const CategoriesCarousel: React.FC = () => {
 
   useEffect(() => {
     let mounted = true;
-    fetchCategories()
-      .then((list) => {
-        if (mounted) setItems(list);
-      })
-      .finally(() => setLoading(false));
+    // Commented out API call - using static data instead
+    // fetchCategories()
+    //   .then((list) => {
+    //     if (mounted) setItems(list);
+    //   })
+    //   .finally(() => setLoading(false));
+    
+    // Set empty array to hide categories section
+    setItems([]);
+    setLoading(false);
+    
     return () => {
       mounted = false;
     };

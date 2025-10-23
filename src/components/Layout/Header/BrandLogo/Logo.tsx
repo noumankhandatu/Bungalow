@@ -10,7 +10,7 @@ const Logo: React.FC<{
       {IsPropertyPage ? (
         <Image
           src="/svg/logo.svg"
-          alt="Villa Carmen"
+          alt="Le Bungalow"
           width={150}
           height={68}
           unoptimized={true}
@@ -19,7 +19,7 @@ const Logo: React.FC<{
       ) : (
         <Image
           src={isHomepage && sticky ? "/svg/logo.svg" : "/svg/logo-white.svg"}
-          alt="Villa Carmen"
+          alt="Le Bungalow"
           width={150}
           height={68}
           unoptimized={true}
@@ -29,7 +29,7 @@ const Logo: React.FC<{
       {IsPropertyPage ? (
         <Image
           src={"/svg/logo-white.svg"}
-          alt="Villa Carmen"
+          alt="Le Bungalow"
           width={150}
           height={68}
           unoptimized={true}
@@ -40,7 +40,7 @@ const Logo: React.FC<{
           src={
             isHomepage && sticky ? "/svg/logo-white.svg" : "/svg/logo-white.svg"
           }
-          alt="Villa Carmen"
+          alt="Le Bungalow"
           width={150}
           height={68}
           unoptimized={true}

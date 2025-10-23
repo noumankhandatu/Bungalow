@@ -8,6 +8,7 @@ import {
   fetchProperties,
   SimplifiedProperty,
 } from "@/../utils/apis/properties";
+import { leBungalowData } from "@/data/le-bungalow-data";
 import { useRef } from "react";
 import ListPropertyRow from "./Card/ListPropertyRow";
 import { List } from "lucide-react";
@@ -27,14 +28,21 @@ const Properties: React.FC = () => {
   useEffect(() => {
     let mounted = true;
     setLoading(true);
-    fetchProperties(page, 6)
-      .then((res) => {
-        if (!mounted) return;
-        setItems(res.items);
-        setTotalPages(res.pagination?.totalPages || 1);
-      })
-      .catch((e) => setError(e?.message || "Failed to load properties"))
-      .finally(() => setLoading(false));
+    // Commented out API call - using static data instead
+    // fetchProperties(page, 6)
+    //   .then((res) => {
+    //     if (!mounted) return;
+    //     setItems(res.items);
+    //     setTotalPages(res.pagination?.totalPages || 1);
+    //   })
+    //   .catch((e) => setError(e?.message || "Failed to load properties"))
+    //   .finally(() => setLoading(false));
+    
+    // Set static data instead
+    setItems([leBungalowData]);
+    setTotalPages(1);
+    setLoading(false);
+    
     return () => {
       mounted = false;
     };

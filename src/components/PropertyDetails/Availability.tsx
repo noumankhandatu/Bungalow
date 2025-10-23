@@ -24,22 +24,27 @@ const Availability: React.FC<Props> = ({ propertyId }) => {
 
   useEffect(() => {
     let mounted = true;
-    fetchBlockedDates(propertyId)
-      .then((dates) => {
-        if (!mounted) return;
-        const parsed = dates
-          .map((d) => {
-            try {
-              // Support yyyy-MM-dd or ISO
-              return d.length === 10 ? parseISO(d) : new Date(d);
-            } catch {
-              return null as unknown as Date;
-            }
-          })
-          .filter((d) => d && !Number.isNaN(d.getTime()));
-        setBlocked(parsed as Date[]);
-      })
-      .catch(() => setBlocked([]));
+    // Commented out API call - using static data instead
+    // fetchBlockedDates(propertyId)
+    //   .then((dates) => {
+    //     if (!mounted) return;
+    //     const parsed = dates
+    //       .map((d) => {
+    //         try {
+    //           // Support yyyy-MM-dd or ISO
+    //           return d.length === 10 ? parseISO(d) : new Date(d);
+    //         } catch {
+    //           return null as unknown as Date;
+    //         }
+    //       })
+    //       .filter((d) => d && !Number.isNaN(d.getTime()));
+    //     setBlocked(parsed as Date[]);
+    //   })
+    //   .catch(() => setBlocked([]));
+    
+    // Set empty array for no blocked dates
+    setBlocked([]);
+    
     return () => {
       mounted = false;
     };

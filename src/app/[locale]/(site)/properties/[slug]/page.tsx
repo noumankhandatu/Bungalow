@@ -5,6 +5,7 @@ import {
   fetchPropertyDetailsBySlug,
   SimplifiedPropertyDetails,
 } from "@/../utils/apis/properties";
+import { leBungalowDetails, dummyProperties } from "@/data/le-bungalow-data";
 import Hero from "@/components/PropertyDetails/Hero";
 import Gallery from "@/components/PropertyDetails/Gallery";
 import Amenities from "@/components/PropertyDetails/Amenities";
@@ -33,10 +34,47 @@ export default function Details() {
   useEffect(() => {
     if (!slug) return;
     setLoading(true);
-    fetchPropertyDetailsBySlug(String(slug))
-      .then(setData)
-      .catch((e) => setError(e?.message || "Failed to load property"))
-      .finally(() => setLoading(false));
+    // Commented out API call - using static data instead
+    // fetchPropertyDetailsBySlug(String(slug))
+    //   .then(setData)
+    //   .catch((e) => setError(e?.message || "Failed to load property"))
+    //   .finally(() => setLoading(false));
+    
+    // Check if it's a known property
+    const currentSlug = String(slug);
+    if (currentSlug === "le-bungalow-st-barth") {
+      setData(leBungalowDetails as any);
+      setError(null);
+    } else {
+      // Check dummy properties
+      const dummyProperty = dummyProperties.find(prop => prop.slug === currentSlug);
+      if (dummyProperty) {
+        // Convert dummy property to full details format
+        const fullDetails = {
+          ...dummyProperty,
+          startingPrice: dummyProperty.price,
+          categories: "Luxury Villa",
+          propertyType: "Villa",
+          featuresAmenities: dummyProperty.amenities?.map(a => a.name) || [],
+          location: {
+            address: `${dummyProperty.city}, St Barth`,
+            state: "Saint-Barthélemy", 
+            country: "France",
+            city: dummyProperty.city,
+            lat: 17.8969,
+            lng: -62.8497,
+            mapUrl: `https://maps.google.com/?q=${dummyProperty.city},+St+Barth`
+          },
+          description_fr: dummyProperty.description // Use same description for both languages for now
+        };
+        setData(fullDetails as any);
+        setError(null);
+      } else {
+        setData(null);
+        setError("Property not found");
+      }
+    }
+    setLoading(false);
   }, [slug]);
 
   if (loading)

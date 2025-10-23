@@ -14,12 +14,12 @@ const HeroContent: React.FC = () => {
           >
             {locale === "en" ? (
               <>
-                Villa Carmen – Luxury 3-Bedroom Villa in <br /> St Barts (Vitet)
+                Le Bungalow – Luxury 2-Bedroom Villa in <br /> St Barts (Grand Cul de Sac)
               </>
             ) : (
               <>
-                Villa Carmen – Villa de luxe 3 chambres à <br /> Saint-Barth
-                (Vitet)
+                Le Bungalow – Villa de luxe 2 chambres à <br /> Saint-Barth
+                (Grand Cul de Sac)
               </>
             )}
           </h1>

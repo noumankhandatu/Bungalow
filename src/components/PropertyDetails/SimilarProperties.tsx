@@ -18,17 +18,23 @@ const SimilarProperties: React.FC<Props> = ({ propertyId }) => {
   useEffect(() => {
     let mounted = true;
     setLoading(true);
-    fetchProperties(1, 50) // Fetch more properties to ensure we have enough after filtering
-      .then((result) => {
-        if (!mounted) return;
-        // Filter out the current property and limit to 12 items
-        const filteredProperties = result.items
-          .filter((property) => property.id !== propertyId)
-          .slice(0, 12);
-        setItems(filteredProperties);
-      })
-      .catch((e) => setError(e?.message || "Failed to load properties"))
-      .finally(() => setLoading(false));
+    // Commented out API call - using static data instead
+    // fetchProperties(1, 50) // Fetch more properties to ensure we have enough after filtering
+    //   .then((result) => {
+    //     if (!mounted) return;
+    //     // Filter out the current property and limit to 12 items
+    //     const filteredProperties = result.items
+    //       .filter((property) => property.id !== propertyId)
+    //       .slice(0, 12);
+    //     setItems(filteredProperties);
+    //   })
+    //   .catch((e) => setError(e?.message || "Failed to load properties"))
+    //   .finally(() => setLoading(false));
+    
+    // Set empty array to hide similar properties section
+    setItems([]);
+    setLoading(false);
+    
     return () => {
       mounted = false;
     };

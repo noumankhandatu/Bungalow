@@ -42,15 +42,24 @@ export default async function PrivacyPolicyPage() {
 
   const childrenPoints = [t("children1"), t("children2")];
 
-  const contact = await fetchOrganizationContactInfo();
+  // Commented out API call - using static data instead
+  // const contact = await fetchOrganizationContactInfo();
+  // const contactList = [
+  //   contact.address ? `Address: ${contact.address}` : undefined,
+  //   contact.phone ? `Phone: ${contact.phone}` : undefined,
+  //   contact.supportEmail ? `Email: ${contact.supportEmail}` : undefined,
+  //   contact.whatsappContact
+  //     ? `WhatsApp: ${contact.whatsappContact}`
+  //     : undefined,
+  // ].filter(Boolean) as string[];
+  
+  // Set static contact data
   const contactList = [
-    contact.address ? `Address: ${contact.address}` : undefined,
-    contact.phone ? `Phone: ${contact.phone}` : undefined,
-    contact.supportEmail ? `Email: ${contact.supportEmail}` : undefined,
-    contact.whatsappContact
-      ? `WhatsApp: ${contact.whatsappContact}`
-      : undefined,
-  ].filter(Boolean) as string[];
+    "Address: Grand Cul de Sac, St Barth",
+    "Phone: +590 690 62 90 16",
+    "Email: contact@lebungalow.com",
+    "WhatsApp: +590 690 62 90 16"
+  ];
 
   // Using native list bullets for items under each section
 

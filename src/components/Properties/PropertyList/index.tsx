@@ -6,9 +6,9 @@ import PropertyGrid from "./PropertyGrid";
 import PropertyListView from "./PropertyListView";
 import { ErrorMessage, EmptyMessage } from "./StateMessages";
 import {
-  fetchProperties,
   SimplifiedProperty,
 } from "@/../utils/apis/properties";
+import { leBungalowData, dummyProperties } from "@/data/le-bungalow-data";
 import PropertyMap from "@/components/Home/AllPropertyMap";
 import FilterBar from "./FilterBar";
 import { useSearchParams } from "next/navigation";
@@ -33,26 +33,11 @@ const PropertiesListing: React.FC = () => {
     : undefined;
 
   useEffect(() => {
-    let mounted = true;
-    setLoading(true);
-    fetchProperties(page, pageSize, {
-      checkInDate,
-      checkOutDate,
-      maxGuests: Number.isFinite(maxGuests as number)
-        ? (maxGuests as number)
-        : undefined,
-    })
-      .then((res) => {
-        if (!mounted) return;
-        setItems(res.items);
-        // total pages available from API if pagination is needed later
-      })
-      .catch((e) => setError(e?.message || "Failed to load properties"))
-      .finally(() => setLoading(false));
-    return () => {
-      mounted = false;
-    };
-  }, [page, pageSize, checkInDate, checkOutDate, maxGuests]);
+    // Set static data immediately - using Le Bungalow data and dummy properties
+    setItems([leBungalowData, ...dummyProperties]);
+    setLoading(false);
+    setError(null);
+  }, []);
 
   // Reset to first page when page size changes
   useEffect(() => {

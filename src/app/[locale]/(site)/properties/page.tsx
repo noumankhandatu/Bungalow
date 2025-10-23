@@ -1,14 +1,12 @@
+"use client";
+
 import HeroSub from "@/components/shared/HeroSub";
 import PropertiesListing from "@/components/Properties/PropertyList";
-import { getTranslations } from "next-intl/server";
-import React, { Suspense } from "react";
-import { Metadata } from "next";
-export const metadata: Metadata = {
-  title: "Property List | Carmen",
-};
+import { useTranslations } from "next-intl";
+import React from "react";
 
-const page = async () => {
-  const t = await getTranslations("AllProperties");
+const Page = () => {
+  const t = useTranslations("AllProperties");
   return (
     <>
       <HeroSub
@@ -16,11 +14,9 @@ const page = async () => {
         description={t("StepInto")}
         badge={t("PropertyLocations")}
       />
-      <Suspense fallback={null}>
-        <PropertiesListing />
-      </Suspense>
+      <PropertiesListing />
     </>
   );
 };
 
-export default page;
+export default Page;

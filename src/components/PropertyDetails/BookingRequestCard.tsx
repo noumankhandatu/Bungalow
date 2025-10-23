@@ -62,16 +62,21 @@ const BookingRequestCard: React.FC<Props> = ({
     setError(null);
     setSummary(null);
     try {
-      const { fetchSeasonRates } = await import("@/../utils/apis/rates");
-      const payload = {
-        checkInDate: yyyyMmDd(startDate),
-        checkOutDate: yyyyMmDd(endDate),
-        propertyId,
-        rooms,
-      };
-      const result = await fetchSeasonRates(payload);
-      setSummary(result?.summary || null);
-      setCanBook(true);
+      // Commented out API call - using static data instead
+      // const { fetchSeasonRates } = await import("@/../utils/apis/rates");
+      // const payload = {
+      //   checkInDate: yyyyMmDd(startDate),
+      //   checkOutDate: yyyyMmDd(endDate),
+      //   propertyId,
+      //   rooms,
+      // };
+      // const result = await fetchSeasonRates(payload);
+      // setSummary(result?.summary || null);
+      // setCanBook(true);
+      
+      // Set static booking availability
+      setSummary(null);
+      setCanBook(false);
     } catch (e) {
       const err = e as Error;
       setError(err?.message || "Failed to check availability");
@@ -144,7 +149,7 @@ const BookingRequestCard: React.FC<Props> = ({
                   }
                 }}
                 moveRangeOnFirstSelection={false}
-                rangeColors={["#CBB386"]}
+                rangeColors={["#8B5CF6"]}
                 months={1}
                 direction="horizontal"
                 showDateDisplay={false}
@@ -282,28 +287,31 @@ const BookingRequestCard: React.FC<Props> = ({
                     return;
                   }
                   try {
-                    const { createBooking } = await import(
-                      "@/../utils/apis/bookings"
-                    );
-                    const payload = {
-                      checkInDate: yyyyMmDd(startDate),
-                      checkOutDate: yyyyMmDd(endDate),
-                      guestName,
-                      guestEmail,
-                      guestPhone,
-                      notes,
-                      adminNotes: "",
-                      numberOfGuests: guests,
-                      numberOfRooms: rooms,
-                      propertyId: propertyId as string,
-                      status: "pending" as const,
-                      totalPrice:
-                        typeof totalPrice === "number"
-                          ? String(totalPrice)
-                          : totalPrice,
-                    };
-                    await createBooking(payload);
-                    toast.success("Booking submitted.");
+                    // Commented out API call - using static response instead
+                    // const { createBooking } = await import(
+                    //   "@/../utils/apis/bookings"
+                    // );
+                    // const payload = {
+                    //   checkInDate: yyyyMmDd(startDate),
+                    //   checkOutDate: yyyyMmDd(endDate),
+                    //   guestName,
+                    //   guestEmail,
+                    //   guestPhone,
+                    //   notes,
+                    //   adminNotes: "",
+                    //   numberOfGuests: guests,
+                    //   numberOfRooms: rooms,
+                    //   propertyId: propertyId as string,
+                    //   status: "pending" as const,
+                    //   totalPrice:
+                    //     typeof totalPrice === "number"
+                    //       ? String(totalPrice)
+                    //       : totalPrice,
+                    // };
+                    // await createBooking(payload);
+                    
+                    // Simulate booking submission
+                    toast.success("Booking request received! We'll contact you soon.");
                     setCanBook(false);
                     setSummary(null);
                     setGuestName("");

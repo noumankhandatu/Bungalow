@@ -28,12 +28,17 @@ const Rates: React.FC<Props> = ({ propertyId }) => {
 
   useEffect(() => {
     let mounted = true;
-    fetchPropertySeasonalRates(propertyId)
-      .then((res) => {
-        if (!mounted) return;
-        setItems(res as SeasonRate[]);
-      })
-      .catch(() => setItems([]));
+    // Commented out API call - using static data instead
+    // fetchPropertySeasonalRates(propertyId)
+    //   .then((res) => {
+    //     if (!mounted) return;
+    //     setItems(res as SeasonRate[]);
+    //   })
+    //   .catch(() => setItems([]));
+    
+    // Set empty array to hide rates section
+    setItems([]);
+    
     return () => {
       mounted = false;
     };

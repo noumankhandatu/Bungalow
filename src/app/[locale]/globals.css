@@ -5,7 +5,7 @@
 
 @theme {
   /* Gradient colors */
-  --color-primary: #ff3b59;
+  --color-primary: #8B5CF6;
   --color-skyblue: #79adff;
   --color-lightskyblue: #9cc2dd;
   --color-dark: #172023;
@@ -77,7 +77,7 @@ html {
 
 /* Ensure blocked dates remain red with strikethrough */
 .rdrDay .blocked-day {
-  color: #ef4444 !important;
+  color: #8B5CF6 !important;
   text-decoration: line-through !important;
 }
 

@@ -11,9 +11,9 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import {
-  fetchFeaturedProperty,
   SimplifiedProperty,
 } from "@/../utils/apis/properties";
+import { leBungalowData } from "@/data/le-bungalow-data";
 
 const FeaturedProperty: React.FC = () => {
   const locale = useLocale();
@@ -28,14 +28,16 @@ const FeaturedProperty: React.FC = () => {
   const [isDescriptionExpanded, setIsDescriptionExpanded] =
     React.useState(false);
 
-  // Fetch featured property data
+  // Fetch featured property data - commented out API call
   React.useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
       setError(null);
       try {
-        const data = await fetchFeaturedProperty();
-        setProperty(data);
+        // Commented out API call - using static data instead
+        // const data = await fetchFeaturedProperty();
+        // setProperty(data);
+        setProperty(leBungalowData); // Using static data for Le Bungalow
       } catch (err) {
         setError(
           err instanceof Error

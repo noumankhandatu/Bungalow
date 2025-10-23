@@ -4,10 +4,6 @@ import { Icon } from "@iconify/react";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useTheme } from "next-themes";
 import { usePathname } from "@/i18n/navigation";
-import {
-  fetchOrganizationContactInfo,
-  OrganizationContactInfo,
-} from "@/../utils/apis/organization";
 import Logo from "./BrandLogo/Logo";
 import LanguageSelector from "@/components/Home/LanguageTranslation";
 import { useLocale, useTranslations } from "next-intl";
@@ -18,8 +14,12 @@ const Header: React.FC = () => {
   const [sticky, setSticky] = useState(false);
   const [navbarOpen, setNavbarOpen] = useState(false);
   const [propertiesDropdownOpen, setPropertiesDropdownOpen] = useState(false);
-  const [contactInfo, setContactInfo] =
-    useState<OrganizationContactInfo | null>(null);
+  // Set static contact info instead of using API
+  const contactInfo = {
+    phone: "+590 690 62 90 16",
+    supportEmail: "contact@lebungalow.com",
+    address: "Grand Cul de Sac, St Barth"
+  };
   const { theme, setTheme } = useTheme();
   const pathname = usePathname();
   const t = useTranslations("navigation");
@@ -53,20 +53,6 @@ const Header: React.FC = () => {
     };
   }, [handleScroll]);
 
-  useEffect(() => {
-    let mounted = true;
-    fetchOrganizationContactInfo()
-      .then((data) => {
-        if (!mounted) return;
-        setContactInfo(data);
-      })
-      .catch(() => {
-        // Silently fail - keep static fallback
-      });
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const isHomepage =
     pathname === `/` ||
@@ -76,32 +62,16 @@ const Header: React.FC = () => {
 
   const IsPropertyPage =
     pathname === `/properties` ||
-    pathname === `/properties/villa-carmen` ||
-    pathname === `/properties/loumag-vitet-apartment` ||
-    pathname === `/properties/villa-carmen-appartment-loumag`;
+    pathname === `/properties/le-bungalow-st-barth`;
 
   // Property dropdown links
   const propertyDropdownLinks = [
     {
       labelKey:
         locale === "en"
-          ? "Villa Carmen Appartment Loumag (5 beds | 10 maxGuests)"
-          : "Villa Carmen Appartement Loumag (5 lits | 10 personnes max)",
-      href: "/properties/villa-carmen-appartment-loumag",
-    },
-    {
-      labelKey:
-        locale === "en"
-          ? "Villa Carmen (3 beds | 6 maxGuests)"
-          : "Villa Carmen (3 lits | 6 personnes max)",
-      href: "/properties/villa-carmen",
-    },
-    {
-      labelKey:
-        locale === "en"
-          ? "Loumag Vitet Apartment (2 beds | 4 maxGuests)"
-          : "Loumag Vitet Apartment (2 lits | 4 personnes max)",
-      href: "/properties/loumag-vitet-apartment",
+          ? "Le Bungalow St Barth (2 beds | 4 maxGuests)"
+          : "Le Bungalow St Barth (2 lits | 4 personnes max)",
+      href: "/properties/le-bungalow-st-barth",
     },
   ];
 
@@ -219,7 +189,7 @@ const Header: React.FC = () => {
             />
             <div className={`hidden md:block`}>
               <Link
-                href={`tel:${contactInfo?.phone || "+1-212-456-789"}`}
+                href={`tel:${contactInfo.phone}`}
                 className={`text-base text-inherit flex items-center gap-2  pr-6 w ${
                   isHomepage
                     ? sticky
@@ -234,7 +204,7 @@ const Header: React.FC = () => {
                   width={24}
                   height={24}
                 />
-                {contactInfo?.phone || "+1-212-456-789"}
+                {contactInfo.phone}
               </Link>
             </div>
             <div className="md:hidden">
@@ -366,16 +336,16 @@ const Header: React.FC = () => {
               {tHeader("contact")}
             </p>
             <Link
-              href={`mailto:${contactInfo?.supportEmail || "hello@carmen.com"}`}
+              href={`mailto:${contactInfo.supportEmail}`}
               className="text-base sm:text-xm font-medium text-inherit hover:text-primary"
             >
-              {contactInfo?.supportEmail || "hello@carmen.com"}
+              {contactInfo.supportEmail}
             </Link>
             <Link
-              href={`tel:${contactInfo?.phone || "+1-212-456-7890"}`}
+              href={`tel:${contactInfo.phone}`}
               className="text-base sm:text-xm font-medium text-inherit hover:text-primary"
             >
-              {contactInfo?.phone || "+1-212-456-7890"}
+              {contactInfo.phone}
             </Link>
           </div>
         </div>

@@ -75,8 +75,8 @@ const Categories = () => {
             <div className="relative rounded-2xl overflow-hidden group">
               <Link href="/properties">
                 <Image
-                  src="https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/villa-carmen/images/2025/09/21/1e8a42c1-3541-4e67-97d6-b73f6246135f.jpg"
-                  alt="villas"
+                  src="/images/properties/le-bungalow/hero.jpg"
+                  alt="Le Bungalow St Barth"
                   width={680}
                   height={386}
                   className="w-full"

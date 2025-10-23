@@ -17,20 +17,21 @@ export default function ContactUs() {
   const [contactInfo, setContactInfo] =
     useState<OrganizationContactInfo | null>(null);
   const t = useTranslations("ContactUS");
-  useEffect(() => {
-    let mounted = true;
-    fetchOrganizationContactInfo()
-      .then((data) => {
-        if (!mounted) return;
-        setContactInfo(data);
-      })
-      .catch(() => {
-        // Silently fail - keep static fallback
-      });
-    return () => {
-      mounted = false;
-    };
-  }, []);
+  // Commented out API call - using static data instead
+  // useEffect(() => {
+  //   let mounted = true;
+  //   fetchOrganizationContactInfo()
+  //     .then((data) => {
+  //       if (!mounted) return;
+  //       setContactInfo(data);
+  //     })
+  //     .catch(() => {
+  //       // Silently fail - keep static fallback
+  //     });
+  //   return () => {
+  //     mounted = false;
+  //   };
+  // }, []);
 
   const handleFormSubmit = async (formData: FormData) => {
     // Add your form submission logic here

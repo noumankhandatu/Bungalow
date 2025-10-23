@@ -196,7 +196,7 @@ const FilterBar: React.FC = () => {
                 }
               }}
               moveRangeOnFirstSelection={false}
-              rangeColors={["#ff3b59"]}
+              rangeColors={["#8B5CF6"]}
               months={months}
               direction="horizontal"
               showDateDisplay={false}

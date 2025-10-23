@@ -17,11 +17,17 @@ export default function PopularAreas() {
 
   useEffect(() => {
     let mounted = true;
-    fetchAreas({ limit: 12, sortBy: "order", sortOrder: "desc" })
-      .then(({ items }) => {
-        if (mounted) setAreas(items);
-      })
-      .finally(() => setLoading(false));
+    // Commented out API call - using static data instead
+    // fetchAreas({ limit: 12, sortBy: "order", sortOrder: "desc" })
+    //   .then(({ items }) => {
+    //     if (mounted) setAreas(items);
+    //   })
+    //   .finally(() => setLoading(false));
+    
+    // Set empty areas array to hide the section
+    setAreas([]);
+    setLoading(false);
+    
     return () => {
       mounted = false;
     };

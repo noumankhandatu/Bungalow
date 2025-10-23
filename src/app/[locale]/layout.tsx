@@ -15,8 +15,8 @@ import "./globals.css";
 const font = Bricolage_Grotesque({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Villa Carmen - Luxury Villas & Properties",
-  description: "Villa Carmen - Luxury Villas & Properties",
+  title: "Le Bungalow - Luxury Villas & Properties",
+  description: "Le Bungalow - Luxury Villas & Properties",
 };
 
 export default async function RootLayout({

@@ -22,13 +22,24 @@ const ContactInfoCard: React.FC<Props> = ({ isSticky = true }) => {
   useEffect(() => {
     let mounted = true;
     setLoading(true);
-    fetchOrganizationContactInfo()
-      .then((payload) => {
-        if (!mounted) return;
-        setData(payload);
-      })
-      .catch((e) => setError(e?.message || "Failed to load contact info"))
-      .finally(() => setLoading(false));
+    // Commented out API call - using static data instead
+    // fetchOrganizationContactInfo()
+    //   .then((payload) => {
+    //     if (!mounted) return;
+    //     setData(payload);
+    //   })
+    //   .catch((e) => setError(e?.message || "Failed to load contact info"))
+    //   .finally(() => setLoading(false));
+    
+    // Set static contact data
+    setData({
+      address: "Grand Cul de Sac, St Barth",
+      phone: "+590 690 62 90 16",
+      supportEmail: "contact@lebungalow.com",
+      whatsappContact: "+590 690 62 90 16"
+    });
+    setLoading(false);
+    
     return () => {
       mounted = false;
     };

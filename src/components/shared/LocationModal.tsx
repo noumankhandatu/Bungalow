@@ -26,10 +26,16 @@ export default function LocationModal(props: LocationModalProps): JSX.Element | 
     async function load() {
       setLoading(true); setError(null);
       try {
-        const { items } = await fetchAreas({ sortBy: "order", sortOrder: "desc", limit: 24, hasParent: true });
+        // Commented out API call - using static data instead
+        // const { items } = await fetchAreas({ sortBy: "order", sortOrder: "desc", limit: 24, hasParent: true });
+        // if (active) {
+        //   // Debug: show raw and mapped coordinates
+        //   setAreas(items);
+        // }
+        
+        // Set empty areas array
         if (active) {
-          // Debug: show raw and mapped coordinates
-          setAreas(items);
+          setAreas([]);
         }
       } catch (e) {
         if (active) setError((e as Error)?.message || "Failed to load areas");
