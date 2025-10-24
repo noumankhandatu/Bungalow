@@ -1,17 +1,17 @@
-import { Icon } from "@iconify/react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { SimplifiedProperty } from "@/../utils/apis/properties";
 import { useLocale } from "next-intl";
+import { Icon } from "@iconify/react/dist/iconify.js";
 
 const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
   item,
 }) => {
   const locale = useLocale();
-  
+
   // Function to get short name (everything before the em dash)
   const getShortName = (fullName: string) => {
-    const emDashIndex = fullName.indexOf('—');
+    const emDashIndex = fullName.indexOf("—");
     if (emDashIndex !== -1) {
       return fullName.substring(0, emDashIndex).trim();
     }
@@ -51,7 +51,7 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
     <div className="h-full">
       <div className="relative rounded-2xl border border-dark/10 dark:border-white/10 group hover:shadow-3xl duration-300 dark:hover:shadow-white/20 h-full flex flex-col">
         <div className="overflow-hidden rounded-t-2xl relative">
-          <Link href={`/properties/${slug}`}>
+          <Link href={`/properties/${item.id}`}>
             {imageUrl && (
               <div className="relative w-full aspect-[16/10]">
                 <Image
@@ -96,7 +96,7 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
         </div>
         <div className="p-6 flex flex-col flex-grow">
           <div className="mb-6">
-            <Link href={`/properties/${slug}`}>
+            <Link href={`/properties/${item.id}`}>
               <h6
                 className="text-xl font-medium text-black dark:text-white duration-300 group-hover:text-primary"
                 title={title}
@@ -143,7 +143,7 @@ const DynamicPropertyCard: React.FC<{ item: SimplifiedProperty }> = ({
             )}
           </div>
           <div className="mt-auto pt-6">
-            <Link href={`/properties/${slug}`}>
+            <Link href={`/properties/${item.id}`}>
               <button className="w-full bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-primary/90 transition duration-300 flex items-center justify-center gap-2">
                 {locale === "en"
                   ? "View Villa Details"

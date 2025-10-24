@@ -1,6 +1,4 @@
-import TailoredExperiences from "@/components/Concierge/TailoredExperiences";
 import ConciergeHero from "@/components/Concierge/Hero";
-import { fetchOrganizationContactInfo } from "@/../utils/apis/organization";
 import { getTranslations } from "next-intl/server";
 import {
   Info,
@@ -24,23 +22,69 @@ export default async function PrivacyPolicyPage() {
     t("infoWeCollect1"),
     t("infoWeCollect2"),
     t("infoWeCollect3"),
+    t("infoWeCollect4"),
+    t("infoWeCollect5"),
   ];
-  const uses = [t("howWeUse1"), t("howWeUse2"), t("howWeUse3")];
-  const rights = [t("yourRights1"), t("yourRights2"), t("yourRights3")];
+  const uses = [
+    t("howWeUse1"),
+    t("howWeUse2"),
+    t("howWeUse3"),
+    t("howWeUse4"),
+    t("howWeUse5"),
+  ];
+  const rights = [
+    t("yourRights1"),
+    t("yourRights2"),
+    t("yourRights3"),
+    t("yourRights4"),
+    t("yourRights5"),
+    t("yourRights6"),
+  ];
 
-  const legalBases = [t("legalBases1"), t("legalBases2"), t("legalBases3")];
+  const legalBases = [
+    t("legalBases1"),
+    t("legalBases2"),
+    t("legalBases3"),
+    t("legalBases4"),
+  ];
 
-  const dataSharing = [t("dataSharing1"), t("dataSharing2"), t("dataSharing3")];
+  const dataSharing = [
+    t("dataSharing1"),
+    t("dataSharing2"),
+    t("dataSharing3"),
+    t("dataSharing4"),
+    t("dataSharing5"),
+  ];
 
-  const retention = [t("dataRetention1")];
+  const retention = [
+    t("dataRetention1"),
+    t("dataRetention2"),
+    t("dataRetention3"),
+    t("dataRetention4"),
+  ];
 
-  const security = [t("security1"), t("security2"), t("security3")];
+  const security = [
+    t("security1"),
+    t("security2"),
+    t("security3"),
+    t("security4"),
+    t("security5"),
+  ];
 
-  const internationalTransfers = [t("internationalTransfers1")];
+  const internationalTransfers = [
+    t("internationalTransfers1"),
+    t("internationalTransfers2"),
+    t("internationalTransfers3"),
+  ];
 
-  const cookiesPoints = [t("cookies1"), t("cookies2")];
+  const cookiesPoints = [
+    t("cookies1"),
+    t("cookies2"),
+    t("cookies3"),
+    t("cookies4"),
+  ];
 
-  const childrenPoints = [t("children1"), t("children2")];
+  const childrenPoints = [t("children1"), t("children2"), t("children3")];
 
   // Commented out API call - using static data instead
   // const contact = await fetchOrganizationContactInfo();
@@ -52,13 +96,13 @@ export default async function PrivacyPolicyPage() {
   //     ? `WhatsApp: ${contact.whatsappContact}`
   //     : undefined,
   // ].filter(Boolean) as string[];
-  
-  // Set static contact data
+
+  // Set contact data from translations
   const contactList = [
-    "Address: Grand Cul de Sac, St Barth",
-    "Phone: +590 690 62 90 16",
-    "Email: contact@lebungalow.com",
-    "WhatsApp: +590 690 62 90 16"
+    t("contactUs1"),
+    t("contactUs2"),
+    t("contactUs3"),
+    t("contactUs4"),
   ];
 
   // Using native list bullets for items under each section
@@ -231,8 +275,6 @@ export default async function PrivacyPolicyPage() {
           </div>
         </div>
       </section>
-
-      <TailoredExperiences />
     </main>
   );
 }

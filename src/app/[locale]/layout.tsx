@@ -29,7 +29,7 @@ export default async function RootLayout({
   const { locale } = await params;
   const messages = await getMessages();
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <body className={`${font.className} bg-white dark:bg-black antialiased`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <NextTopLoader color="#07be8a" />

@@ -14,7 +14,8 @@ const HeroContent: React.FC = () => {
           >
             {locale === "en" ? (
               <>
-                Le Bungalow – Luxury 2-Bedroom Villa in <br /> St Barts (Grand Cul de Sac)
+                Le Bungalow – Luxury 2-Bedroom Villa in <br /> Saint barth
+                (Grand Cul de Sac)
               </>
             ) : (
               <>

@@ -5,20 +5,55 @@ import { SkeletonCard, SkeletonRow } from "./Skeletons";
 import PropertyGrid from "./PropertyGrid";
 import PropertyListView from "./PropertyListView";
 import { ErrorMessage, EmptyMessage } from "./StateMessages";
+import { SimplifiedProperty } from "@/../utils/apis/properties";
 import {
-  SimplifiedProperty,
-} from "@/../utils/apis/properties";
-import { leBungalowData, dummyProperties } from "@/data/le-bungalow-data";
+  fetchVillas,
+  VillaApiItem,
+  VillasApiResponse,
+} from "@/../utils/newapis";
 import PropertyMap from "@/components/Home/AllPropertyMap";
 import FilterBar from "./FilterBar";
 import { useSearchParams } from "next/navigation";
+
+// Function to convert VillaApiItem to SimplifiedProperty
+const convertVillaToProperty = (villa: VillaApiItem): SimplifiedProperty => {
+  return {
+    id: villa.villa_id,
+    title: villa.villa_name,
+    slug: villa.villa_code.toLowerCase().replace(/\s+/g, "-"),
+    imageUrl:
+      villa.featured_image ||
+      villa.images[0] ||
+      "/images/properties/le-bungalow/hero.jpg",
+    imageUrls:
+      villa.images.length > 0
+        ? villa.images
+        : [villa.featured_image || "/images/properties/le-bungalow/hero.jpg"],
+    price: villa.base_price_per_night
+      ? `$${villa.base_price_per_night}/night`
+      : "Contact for pricing",
+    bedrooms: villa.bedrooms,
+    bathrooms: villa.bathrooms,
+    maxGuests: villa.max_capacity,
+    city: villa.address || "St Barth",
+    areaName: villa.address || "St Barth",
+    description: villa.description,
+    amenities: Array.isArray(villa.amenities)
+      ? villa.amenities.map((amenity: any, index: number) => ({
+          id: index.toString(),
+          name: amenity.name || amenity,
+          icon: amenity.icon || "ph:house",
+        }))
+      : [],
+  };
+};
 
 const PropertiesListing: React.FC = () => {
   const [items, setItems] = useState<SimplifiedProperty[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(9);
+  const [pageSize, setPageSize] = useState<number>(1); // Changed to 1 for single villa
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const gridRef = useRef<HTMLDivElement | null>(null);
   const [gridHeight, setGridHeight] = useState<number>(0);
@@ -33,10 +68,32 @@ const PropertiesListing: React.FC = () => {
     : undefined;
 
   useEffect(() => {
-    // Set static data immediately - using Le Bungalow data and dummy properties
-    setItems([leBungalowData, ...dummyProperties]);
-    setLoading(false);
-    setError(null);
+    const fetchVillasData = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        const response: VillasApiResponse = await fetchVillas();
+
+        if (response.success && response.responseObject.length > 0) {
+          // Convert villa data to SimplifiedProperty format
+          const convertedProperties = response.responseObject.map(
+            convertVillaToProperty
+          );
+          setItems(convertedProperties);
+        } else {
+          setError("No villas found");
+          setItems([]);
+        }
+      } catch (err) {
+        console.error("Error fetching villas:", err);
+        setError("Failed to load villas");
+        setItems([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchVillasData();
   }, []);
 
   // Reset to first page when page size changes
@@ -81,7 +138,7 @@ const PropertiesListing: React.FC = () => {
             {loading && (
               <div style={{ minHeight: gridHeight || undefined }}>
                 {viewMode === "grid" ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10">
+                  <div className="grid grid-cols-1 gap-10 max-w-4xl mx-auto">
                     {Array.from({ length: pageSize }).map((_, idx) => (
                       <SkeletonCard key={idx} />
                     ))}

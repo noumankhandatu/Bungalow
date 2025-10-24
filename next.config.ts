@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "villa-carmen.nyc3.cdn.digitaloceanspaces.com",
       },
+      {
+        protocol: "https",
+        hostname: "le-bungalow.nyc3.cdn.digitaloceanspaces.com",
+      },
     ],
   },
 

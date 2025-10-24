@@ -12,7 +12,7 @@ const Categories = () => {
       label: "Property Categories",
       heading: "Find the Right Home for Your Lifestyle",
       description:
-        "Explore our handpicked collection of villas and apartments in St Barts — thoughtfully matched to how you live and where you want to be. Whether you seek sea views, calm mornings, or proximity to beaches and restaurants, we’ll help you find your perfect St Barths stay.",
+        "Explore our handpicked collection of villas and apartments in Saint barth — thoughtfully matched to how you live and where you want to be. Whether you seek sea views, calm mornings, or proximity to beaches and restaurants, we’ll help you find your perfect St Barths stay.",
       button: "Browse Properties",
     },
     fr: {
@@ -51,6 +51,34 @@ const Categories = () => {
       <div className="container max-w-8xl mx-auto px-5 2xl:px-0 relative z-10">
         <div className="grid grid-cols-12 items-center gap-6 lg:gap-10">
           <div className="lg:col-span-6 col-span-12">
+            <div className="relative rounded-2xl overflow-hidden group">
+              <Link href="/properties">
+                <Image
+                  src="https://le-bungalow.nyc3.cdn.digitaloceanspaces.com/bungalow/images/2025/10/22/80de306d-8a7c-4f30-a034-68abbe28470d.jpg"
+                  alt="Le Bungalow St Barth"
+                  width={680}
+                  height={386}
+                  className="w-full w-[680px] h-[386px] object-cover"
+                  unoptimized={true}
+                />
+              </Link>
+              <Link
+                href="/properties"
+                className="absolute w-full h-full bg-gradient-to-b from-black/0 to-black/80 top-0 md:top-full flex flex-col justify-between pl-6 pb-6 md:pl-10 md:pb-10 md:group-hover:top-0 duration-500"
+              >
+                <div className="flex justify-end mt-4 mr-4 md:mt-6 md:mr-6">
+                  <div className="bg-white text-dark rounded-full w-fit p-4">
+                    <Icon icon="ph:arrow-right" width={24} height={24} />
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2.5">
+                  {/* <h3 className="text-white text-2xl">{t("LuxuryVillas")}</h3> */}
+                  {/* <p className="text-white/80 text-base leading-6"></p> */}
+                </div>
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-6 col-span-12">
             <p className="text-dark/75 dark:text-white/75 text-base font-semibold flex gap-2.5">
               <Icon
                 icon="ph:house-simple-fill"
@@ -70,34 +98,6 @@ const Categories = () => {
             >
               {t.button}
             </Link>
-          </div>
-          <div className="lg:col-span-6 col-span-12">
-            <div className="relative rounded-2xl overflow-hidden group">
-              <Link href="/properties">
-                <Image
-                  src="/images/properties/le-bungalow/hero.jpg"
-                  alt="Le Bungalow St Barth"
-                  width={680}
-                  height={386}
-                  className="w-full"
-                  unoptimized={true}
-                />
-              </Link>
-              <Link
-                href="/properties"
-                className="absolute w-full h-full bg-gradient-to-b from-black/0 to-black/80 top-0 md:top-full flex flex-col justify-between pl-6 pb-6 md:pl-10 md:pb-10 md:group-hover:top-0 duration-500"
-              >
-                <div className="flex justify-end mt-4 mr-4 md:mt-6 md:mr-6">
-                  <div className="bg-white text-dark rounded-full w-fit p-4">
-                    <Icon icon="ph:arrow-right" width={24} height={24} />
-                  </div>
-                </div>
-                <div className="flex flex-col gap-2.5">
-                  {/* <h3 className="text-white text-2xl">{t("LuxuryVillas")}</h3> */}
-                  {/* <p className="text-white/80 text-base leading-6"></p> */}
-                </div>
-              </Link>
-            </div>
           </div>
         </div>
       </div>

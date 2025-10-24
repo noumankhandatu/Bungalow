@@ -1,8 +1,8 @@
-import { Icon } from "@iconify/react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { OrganizationContactInfo } from "@/../utils/apis/organization";
 import { useTranslations } from "next-intl";
+import { Icon } from "@iconify/react/dist/iconify.js";
 interface ContactInfoCardProps {
   contactInfo: OrganizationContactInfo | null;
   imageSrc?: string;
@@ -13,7 +13,7 @@ interface ContactInfoCardProps {
 
 const ContactInfoCard: React.FC<ContactInfoCardProps> = ({
   contactInfo,
-  imageSrc = "https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/loumag-vitet-apartment/images/2025/09/21/ca274b32-1f57-4ca2-968e-97b22b598143.jpg",
+  imageSrc = "https://le-bungalow.nyc3.cdn.digitaloceanspaces.com/bungalow/images/2025/10/22/bfd2b51d-45ce-4fb2-9c88-b49a3af65a7e.jpg",
   imageAlt = "wall",
 }) => {
   const t = useTranslations("ContactUS");
@@ -24,7 +24,7 @@ const ContactInfoCard: React.FC<ContactInfoCardProps> = ({
         alt={imageAlt}
         width={497}
         height={535}
-        className="rounded-2xl brightness-50 w-full h-[400px] sm:h-[450px] md:h-[500px] lg:h-[535px] object-cover"
+        className="rounded-2xl brightness-50 w-full lg:w-[497px] h-[400px] sm:h-[450px] md:h-[500px] lg:h-[535px] object-cover"
         unoptimized={true}
       />
       <div className="absolute top-4 left-4 sm:top-6 sm:left-6 lg:top-12 lg:left-12 flex flex-col gap-2">

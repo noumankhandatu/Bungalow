@@ -2,7 +2,6 @@
 import * as React from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { Icon } from "@iconify/react";
 import { useLocale } from "next-intl";
 import {
   Carousel,
@@ -10,10 +9,64 @@ import {
   CarouselItem,
   type CarouselApi,
 } from "@/components/ui/carousel";
-import {
-  SimplifiedProperty,
-} from "@/../utils/apis/properties";
+import { SimplifiedProperty } from "@/../utils/apis/properties";
 import { leBungalowData } from "@/data/le-bungalow-data";
+import { fetchVillas, VillaApiItem } from "@/../utils/newapis";
+import { Icon } from "@iconify/react/dist/iconify";
+import markdownToHtml from "@/components/utils/markdownToHtml";
+
+// Transform VillaApiItem to SimplifiedProperty
+const transformVillaToProperty = (
+  villa: VillaApiItem,
+  locale: string = "en"
+): SimplifiedProperty => {
+  // Get translation for current locale or fallback to English
+  const translation =
+    villa.translations.find((t) => t.language_code === locale) ||
+    villa.translations.find((t) => t.language_code === "en") ||
+    villa.translations[0];
+
+  // Handle images - use images array if available, otherwise try villa_images
+  let imageUrls: string[] = [];
+  if (villa.images && villa.images.length > 0) {
+    imageUrls = villa.images;
+  } else if (villa.villa_images && villa.villa_images.length > 0) {
+    // Convert unknown[] to string[] if needed
+    imageUrls = villa.villa_images.filter(
+      (img): img is string => typeof img === "string"
+    );
+  }
+
+  console.log("Villa images debug:", {
+    villa_id: villa.villa_id,
+    images: villa.images,
+    villa_images: villa.villa_images,
+    imageUrls: imageUrls,
+    featured_image: villa.featured_image,
+  });
+
+  return {
+    id: villa.villa_id,
+    title: translation?.villa_name || villa.villa_name,
+    slug: villa.villa_code.toLowerCase(),
+    imageUrl: villa.featured_image,
+    imageUrls: imageUrls,
+    price: villa.base_price_per_night,
+    bedrooms: villa.bedrooms,
+    bathrooms: villa.bathrooms,
+    maxGuests: villa.max_capacity,
+    city: villa.address || "Saint Barthélemy",
+    description: translation?.description || villa.description,
+    description_fr: villa.translations.find((t) => t.language_code === "fr")
+      ?.description,
+    amenities: [], // VillaApiItem has amenities as unknown[], so we'll leave it empty for now
+    location: {
+      address: villa.address,
+      city: "Saint Barthélemy",
+      country: "French West Indies",
+    },
+  };
+};
 
 const FeaturedProperty: React.FC = () => {
   const locale = useLocale();
@@ -25,32 +78,87 @@ const FeaturedProperty: React.FC = () => {
   );
   const [loading, setLoading] = React.useState<boolean>(true);
   const [error, setError] = React.useState<string | null>(null);
-  const [isDescriptionExpanded, setIsDescriptionExpanded] =
-    React.useState(false);
+  const [formattedDescription, setFormattedDescription] =
+    React.useState<string>("");
 
-  // Fetch featured property data - commented out API call
+  // Fetch featured property data from villas API
   React.useEffect(() => {
+    let mounted = true;
     const fetchData = async () => {
       setLoading(true);
       setError(null);
       try {
-        // Commented out API call - using static data instead
-        // const data = await fetchFeaturedProperty();
-        // setProperty(data);
-        setProperty(leBungalowData); // Using static data for Le Bungalow
+        // Fetch villas from the new API
+        const response = await fetchVillas();
+
+        if (!mounted) return;
+
+        if (
+          response.success &&
+          response.responseObject &&
+          response.responseObject.length > 0
+        ) {
+          // Transform the first villa to property format and use it as featured property
+          const firstVilla = response.responseObject[0];
+          const transformedProperty = transformVillaToProperty(
+            firstVilla,
+            locale
+          );
+          setProperty(transformedProperty);
+        } else {
+          // Fallback to static data if no villas are available
+          setProperty(leBungalowData);
+        }
       } catch (err) {
+        if (!mounted) return;
+        console.error("Error fetching featured property:", err);
         setError(
           err instanceof Error
             ? err.message
             : "Failed to load featured property"
         );
+        // Fallback to static data on error
+        setProperty(leBungalowData);
       } finally {
-        setLoading(false);
+        if (mounted) {
+          setLoading(false);
+        }
       }
     };
 
     fetchData();
-  }, []);
+
+    return () => {
+      mounted = false;
+    };
+  }, [locale]);
+
+  // Format description when property changes
+  React.useEffect(() => {
+    const formatDescription = async () => {
+      if (!property) {
+        setFormattedDescription("");
+        return;
+      }
+
+      const descriptionText =
+        locale === "en"
+          ? property.description ||
+            "No description available for this property."
+          : property.description_fr ||
+            "Aucune description disponible pour cette propriété.";
+
+      try {
+        const formatted = await markdownToHtml(descriptionText);
+        setFormattedDescription(formatted);
+      } catch (error) {
+        console.error("Error formatting description:", error);
+        setFormattedDescription(descriptionText);
+      }
+    };
+
+    formatDescription();
+  }, [property, locale]);
 
   React.useEffect(() => {
     if (!api) {
@@ -113,7 +221,7 @@ const FeaturedProperty: React.FC = () => {
                         alt={`${property.title} - Image ${index + 1}`}
                         width={680}
                         height={530}
-                        className="rounded-2xl w-full h-full min-h-64 sm:min-h-80 md:min-h-96 lg:min-h-[540px] object-cover"
+                        className="rounded-2xl w-full min-h-64 sm:min-h-80 md:min-h-96  object-cover w-[680px] h-[530px]"
                         unoptimized={true}
                       />
                     </CarouselItem>
@@ -125,7 +233,7 @@ const FeaturedProperty: React.FC = () => {
                       alt={property.title}
                       width={680}
                       height={530}
-                      className="rounded-2xl w-full h-full min-h-64 sm:min-h-80 md:min-h-96 lg:min-h-[540px] object-cover"
+                      className="rounded-2xl w-full  min-h-64 sm:min-h-80 md:min-h-96  object-cover w-[680px] h-[530px]"
                       unoptimized={true}
                     />
                   </CarouselItem>
@@ -226,34 +334,43 @@ const FeaturedProperty: React.FC = () => {
               </p>
             ) : (
               <div>
-                <p
-                  className={`text-base text-dark/50 dark:text-white/50 ${
-                    isDescriptionExpanded ? "" : "line-clamp-5"
-                  }`}
-                >
-                  {locale === "en"
-                    ? property.description ||
-                      "No description available for this property."
-                    : property.description_fr ||
-                      "Aucune description disponible pour cette propriété."}
-                </p>
+                <div
+                  className="text-base text-dark/50 dark:text-white/50 line-clamp-5"
+                  style={{
+                    lineHeight: "1.6",
+                  }}
+                  dangerouslySetInnerHTML={{
+                    __html: formattedDescription
+                      .replace(/<p>/g, '<p style="margin-bottom: 1rem;">')
+                      .replace(/<h[1-6]>/g, (match) =>
+                        match.replace(
+                          ">",
+                          ' style="font-weight: bold; margin-bottom: 0.5rem; margin-top: 1rem;">'
+                        )
+                      )
+                      .replace(
+                        /<ul>/g,
+                        '<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1rem;">'
+                      )
+                      .replace(
+                        /<ol>/g,
+                        '<ol style="list-style-type: decimal; margin-left: 1.5rem; margin-bottom: 1rem;">'
+                      )
+                      .replace(/<li>/g, '<li style="margin-bottom: 0.25rem;">'),
+                  }}
+                />
                 {(locale === "en"
                   ? property.description && property.description.length > 0
                   : property.description_fr &&
                     property.description_fr.length > 0) && (
-                  <button
-                    type="button"
-                    className="mt-2 text-primary underline"
-                    onClick={() => setIsDescriptionExpanded((prev) => !prev)}
-                  >
-                    {isDescriptionExpanded
-                      ? locale === "en"
-                        ? "Read less"
-                        : "Lire moins"
-                      : locale === "en"
-                      ? "Read more"
-                      : "Lire plus"}
-                  </button>
+                  <div className="mt-4">
+                    <Link
+                      href="/properties"
+                      className="text-primary underline hover:text-primary/80 transition-colors"
+                    >
+                      {locale === "en" ? "Read more" : "Lire plus"}
+                    </Link>
+                  </div>
                 )}
               </div>
             )}

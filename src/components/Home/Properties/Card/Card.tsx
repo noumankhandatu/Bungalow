@@ -4,13 +4,14 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 
 const PropertyCard: React.FC<{ item: PropertyHomes }> = ({ item }) => {
-  const { name, location, rate, beds, baths, area, slug, images, guests } = item;
+  const { name, location, rate, beds, baths, area, slug, images, guests } =
+    item;
 
   const mainImage = images[0]?.src;
-  
+
   // Function to get short name (everything before the em dash)
   const getShortName = (fullName: string) => {
-    const emDashIndex = fullName.indexOf('—');
+    const emDashIndex = fullName.indexOf("—");
     if (emDashIndex !== -1) {
       return fullName.substring(0, emDashIndex).trim();
     }
@@ -21,7 +22,7 @@ const PropertyCard: React.FC<{ item: PropertyHomes }> = ({ item }) => {
     <div>
       <div className="relative rounded-2xl border border-dark/10 dark:border-white/10 group hover:shadow-3xl duration-300 dark:hover:shadow-white/20">
         <div className="overflow-hidden rounded-t-2xl">
-          <Link href={`/properties/${slug}`}>
+          <Link href={`/properties/${item.id}`}>
             {mainImage && (
               <Image
                 src={mainImage}
@@ -45,11 +46,15 @@ const PropertyCard: React.FC<{ item: PropertyHomes }> = ({ item }) => {
         <div className="p-6">
           <div className="flex flex-col mobile:flex-row gap-5 mobile:gap-0 justify-between mb-6">
             <div>
-              <Link href={`/properties/${slug}`}>
-                <h3 className="text-xl font-medium text-black dark:text-white duration-300 group-hover:text-primary" title={name}>
+              <Link href={`/properties/${item.id}`}>
+                <h3
+                  className="text-xl font-medium text-black dark:text-white duration-300 group-hover:text-primary"
+                  title={name}
+                >
                   {getShortName(name)}
                 </h3>
-              </Link>              <div className="flex gap-2.5 mt-1">
+              </Link>{" "}
+              <div className="flex gap-2.5 mt-1">
                 <Icon
                   icon="ph:map-pin"
                   width={16}

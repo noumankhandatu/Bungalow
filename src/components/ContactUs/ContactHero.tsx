@@ -1,4 +1,6 @@
+"use client";
 import ConciergeHero from "@/components/Concierge/Hero";
+import { useLocale } from "next-intl";
 
 interface ContactHeroProps {
   title?: string;
@@ -8,13 +10,19 @@ interface ContactHeroProps {
 }
 
 const ContactHero: React.FC<ContactHeroProps> = ({
-  backgroundImage = "https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/loumag-vitet-apartment/images/2025/09/21/40176bd0-43ac-41ba-b8c3-b04fbda713bb.jpghttps://villa-carmen.nyc3.cdn.digitaloceanspaces.com/loumag-vitet-apartment/images/2025/09/21/631a65e0-4638-431d-b00c-3b96fcad1fa1.jpg",
+  backgroundImage = "https://le-bungalow.nyc3.cdn.digitaloceanspaces.com/bungalow/images/2025/10/22/3f7df53c-48bd-4444-af02-d07772c89485.jpg",
   alt = "Ocean cliffs in St. Barts",
 }) => {
+  const locale = useLocale();
+
   return (
     <ConciergeHero
-      title={""}
-      subtitle={""}
+      title={locale === "en" ? "Get In Touch" : "Contactez-nous"}
+      subtitle={
+        locale === "en"
+          ? "We're here to help you"
+          : "Nous sommes ici pour vous aider"
+      }
       backgroundImage={backgroundImage}
       alt={alt}
     />

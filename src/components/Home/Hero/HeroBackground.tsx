@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 
 const HERO_BG_IMAGE =
-  "https://villa-carmen.nyc3.cdn.digitaloceanspaces.com/villa-carmen/images/2025/09/21/8809caaf-ad56-44f1-b573-1e36a799f04c.jpg";
+  "https://le-bungalow.nyc3.cdn.digitaloceanspaces.com/bungalow/images/2025/10/22/6372cbec-0e74-4949-934d-80b7abf96361.jpg";
 
 interface HeroBackgroundProps {
   alt?: string;

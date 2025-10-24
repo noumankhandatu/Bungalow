@@ -7,7 +7,7 @@ const Logo: React.FC<{
 }> = ({ isHomepage, sticky, IsPropertyPage }) => {
   return (
     <>
-      {IsPropertyPage ? (
+      {/* {IsPropertyPage ? (
         <Image
           src="/svg/logo.svg"
           alt="Le Bungalow"
@@ -46,6 +46,11 @@ const Logo: React.FC<{
           unoptimized={true}
           className={`dark:block hidden`}
         />
+      )} */}
+      {!sticky ? (
+        <p className="text-white text-4xl font-bold">Bungalow</p>
+      ) : (
+        <p className="text-dark text-4xl font-bold">Bungalow</p>
       )}
     </>
   );

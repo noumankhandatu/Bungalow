@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
-import { Icon } from "@iconify/react";
 // import PropertyCard from './Card/Card'
 import DynamicPropertyCard from "./Card/DynamicPropertyCard";
 import { useEffect, useState } from "react";
@@ -8,11 +7,47 @@ import {
   fetchProperties,
   SimplifiedProperty,
 } from "@/../utils/apis/properties";
+import { fetchVillas, VillaApiItem } from "@/../utils/newapis";
 import { leBungalowData } from "@/data/le-bungalow-data";
 import { useRef } from "react";
 import ListPropertyRow from "./Card/ListPropertyRow";
 import { List } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { Icon } from "@iconify/react/dist/iconify.js";
+
+// Transform VillaApiItem to SimplifiedProperty
+const transformVillaToProperty = (
+  villa: VillaApiItem,
+  locale: string = "en"
+): SimplifiedProperty => {
+  // Get translation for current locale or fallback to English
+  const translation =
+    villa.translations.find((t) => t.language_code === locale) ||
+    villa.translations.find((t) => t.language_code === "en") ||
+    villa.translations[0];
+
+  return {
+    id: villa.villa_id,
+    title: translation?.villa_name || villa.villa_name,
+    slug: villa.villa_code.toLowerCase(),
+    imageUrl: villa.featured_image,
+    imageUrls: villa.images,
+    price: villa.base_price_per_night,
+    bedrooms: villa.bedrooms,
+    bathrooms: villa.bathrooms,
+    maxGuests: villa.max_capacity,
+    city: villa.address || "Saint Barthélemy",
+    description: translation?.description || villa.description,
+    description_fr: villa.translations.find((t) => t.language_code === "fr")
+      ?.description,
+    amenities: [], // VillaApiItem has amenities as unknown[], so we'll leave it empty for now
+    location: {
+      address: villa.address,
+      city: "Saint Barthélemy",
+      country: "French West Indies",
+    },
+  };
+};
 
 const Properties: React.FC = () => {
   const locale = useLocale();
@@ -23,30 +58,47 @@ const Properties: React.FC = () => {
   const [totalPages, setTotalPages] = useState<number>(1);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const [gridHeight, setGridHeight] = useState<number>(0);
-  const [view, setView] = useState<"grid" | "list">("grid");
+  const [view, setView] = useState<"grid" | "list">("list");
 
   useEffect(() => {
     let mounted = true;
     setLoading(true);
-    // Commented out API call - using static data instead
-    // fetchProperties(page, 6)
-    //   .then((res) => {
-    //     if (!mounted) return;
-    //     setItems(res.items);
-    //     setTotalPages(res.pagination?.totalPages || 1);
-    //   })
-    //   .catch((e) => setError(e?.message || "Failed to load properties"))
-    //   .finally(() => setLoading(false));
-    
-    // Set static data instead
-    setItems([leBungalowData]);
-    setTotalPages(1);
-    setLoading(false);
-    
+    setError(null);
+
+    // Fetch villas from the new API
+    fetchVillas()
+      .then((response) => {
+        if (!mounted) return;
+
+        if (response.success && response.responseObject) {
+          // Transform villa data to property format
+          const transformedItems = response.responseObject.map((villa) =>
+            transformVillaToProperty(villa, locale)
+          );
+          setItems(transformedItems);
+          setTotalPages(response.pagination?.totalPages || 1);
+        } else {
+          setError("Failed to load villas data");
+        }
+      })
+      .catch((e) => {
+        if (!mounted) return;
+        console.error("Error fetching villas:", e);
+        setError(e?.message || "Failed to load properties");
+        // Fallback to static data on error
+        setItems([leBungalowData]);
+        setTotalPages(1);
+      })
+      .finally(() => {
+        if (mounted) {
+          setLoading(false);
+        }
+      });
+
     return () => {
       mounted = false;
     };
-  }, [page]);
+  }, [page, locale]);
 
   useEffect(() => {
     if (!loading && gridRef.current) {
@@ -60,7 +112,7 @@ const Properties: React.FC = () => {
         <div className="mb-16 flex flex-col gap-3 ">
           <h2 className="text-40 lg:text-52 font-medium text-black dark:text-white text-center tracking-tight leading-11 mb-2">
             {locale === "en" ? (
-              <>Your Stay in St Barts</>
+              <>Your Stay in Saint barth</>
             ) : (
               <>Votre séjour à Saint-Barth</>
             )}
@@ -140,7 +192,9 @@ const Properties: React.FC = () => {
             <div
               ref={gridRef}
               className={`grid gap-10 ${
-                items.length === 2
+                items.length === 1
+                  ? "grid-cols-1 justify-center max-w-md mx-auto"
+                  : items.length === 2
                   ? "grid-cols-1 md:grid-cols-2 justify-center max-w-4xl mx-auto"
                   : "grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
               }`}

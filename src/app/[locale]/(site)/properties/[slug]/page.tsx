@@ -1,11 +1,12 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import {
-  fetchPropertyDetailsBySlug,
-  SimplifiedPropertyDetails,
-} from "@/../utils/apis/properties";
+import { SimplifiedPropertyDetails } from "@/../utils/apis/properties";
 import { leBungalowDetails, dummyProperties } from "@/data/le-bungalow-data";
+import {
+  fetchVillaById,
+  mapVillaToPropertyDetails,
+} from "@/../utils/newapis/villas";
 import Hero from "@/components/PropertyDetails/Hero";
 import Gallery from "@/components/PropertyDetails/Gallery";
 import Amenities from "@/components/PropertyDetails/Amenities";
@@ -13,7 +14,7 @@ import StateMessage from "@/components/PropertyDetails/StateMessage";
 import GoogleMapLink from "@/components/PropertyDetails/GoogleMapLink";
 import ContactInfoCard from "@/components/PropertyDetails/ContactInfoCard";
 import BookingRequestCard from "@/components/PropertyDetails/BookingRequestCard";
-import SimilarProperties from "@/components/PropertyDetails/SimilarProperties";
+// import SimilarProperties from "@/components/PropertyDetails/SimilarProperties";
 import MiniGallery from "@/components/PropertyDetails/MiniGallery";
 import Description from "@/components/PropertyDetails/Description";
 import Rates from "@/components/PropertyDetails/Rates";
@@ -26,55 +27,81 @@ export default function Details() {
   const locale = useLocale();
 
   const { slug } = useParams();
-  const [data, setData] = useState<
-    (SimplifiedPropertyDetails & { description_fr?: string }) | null
-  >(null);
+  type PropertyData = SimplifiedPropertyDetails & { description_fr?: string };
+  const [data, setData] = useState<PropertyData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     if (!slug) return;
     setLoading(true);
-    // Commented out API call - using static data instead
-    // fetchPropertyDetailsBySlug(String(slug))
-    //   .then(setData)
-    //   .catch((e) => setError(e?.message || "Failed to load property"))
-    //   .finally(() => setLoading(false));
-    
-    // Check if it's a known property
+    setError(null);
+
     const currentSlug = String(slug);
-    if (currentSlug === "le-bungalow-st-barth") {
-      setData(leBungalowDetails as any);
-      setError(null);
+
+    // Check if slug is a UUID (villa ID pattern)
+    const isVillaId =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        currentSlug
+      );
+
+    if (isVillaId) {
+      // Use the new villa API for UUID slugs
+      fetchVillaById(currentSlug)
+        .then((response) => {
+          if (response.success && response.responseObject) {
+            const mappedData = mapVillaToPropertyDetails(
+              response.responseObject
+            );
+            setData(mappedData as PropertyData);
+          } else {
+            setError("Villa not found");
+          }
+        })
+        .catch((e) => {
+          console.error("Error fetching villa:", e);
+          setError(e?.message || "Failed to load villa");
+        })
+        .finally(() => setLoading(false));
     } else {
-      // Check dummy properties
-      const dummyProperty = dummyProperties.find(prop => prop.slug === currentSlug);
-      if (dummyProperty) {
-        // Convert dummy property to full details format
-        const fullDetails = {
-          ...dummyProperty,
-          startingPrice: dummyProperty.price,
-          categories: "Luxury Villa",
-          propertyType: "Villa",
-          featuresAmenities: dummyProperty.amenities?.map(a => a.name) || [],
-          location: {
-            address: `${dummyProperty.city}, St Barth`,
-            state: "Saint-Barthélemy", 
-            country: "France",
-            city: dummyProperty.city,
-            lat: 17.8969,
-            lng: -62.8497,
-            mapUrl: `https://maps.google.com/?q=${dummyProperty.city},+St+Barth`
-          },
-          description_fr: dummyProperty.description // Use same description for both languages for now
-        };
-        setData(fullDetails as any);
+      // Check if it's a known property
+      if (currentSlug === "le-bungalow-st-barth") {
+        setData(leBungalowDetails as unknown as PropertyData);
         setError(null);
+        setLoading(false);
       } else {
-        setData(null);
-        setError("Property not found");
+        // Check dummy properties
+        const dummyProperty = dummyProperties.find(
+          (prop) => prop.slug === currentSlug
+        );
+        if (dummyProperty) {
+          // Convert dummy property to full details format
+          const fullDetails = {
+            ...dummyProperty,
+            startingPrice: dummyProperty.price,
+            categories: "Luxury Villa",
+            propertyType: "Villa",
+            featuresAmenities:
+              dummyProperty.amenities?.map((a) => a.name) || [],
+            location: {
+              address: `${dummyProperty.city}, St Barth`,
+              state: "Saint-Barthélemy",
+              country: "France",
+              city: dummyProperty.city,
+              lat: 17.8969,
+              lng: -62.8497,
+              mapUrl: `https://maps.google.com/?q=${dummyProperty.city},+St+Barth`,
+            },
+            description_fr: dummyProperty.description, // Use same description for both languages for now
+          };
+          setData(fullDetails as PropertyData);
+          setError(null);
+        } else {
+          setData(null);
+          setError("Property not found");
+        }
+        setLoading(false);
       }
     }
-    setLoading(false);
   }, [slug]);
 
   if (loading)
@@ -153,7 +180,7 @@ export default function Details() {
         <div id="gallery-section">
           <MiniGallery images={data.imageUrls} />
         </div>
-        <SimilarProperties propertyId={data.id} />
+        {/* <SimilarProperties propertyId={data.id} /> */}
       </div>
     </section>
   );

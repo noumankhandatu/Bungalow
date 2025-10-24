@@ -63,7 +63,7 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
               {/* Mobile: Show first image only */}
               <div className="lg:hidden relative w-full h-full">
                 <Link
-                  href={`/properties/${slug}`}
+                  href={`/properties/${item.id}`}
                   className="relative block w-full h-full"
                 >
                   <Image
@@ -85,7 +85,7 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
                     {imageUrls.map((src, idx) => (
                       <CarouselItem key={idx} className="h-full">
                         <Link
-                          href={`/properties/${slug}`}
+                          href={`/properties/${item.id}`}
                           className="relative block w-full h-full"
                         >
                           <Image
@@ -116,7 +116,7 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
             </div>
           ) : (
             <Link
-              href={`/properties/${slug}`}
+              href={`/properties/${item.id}`}
               className="relative block w-full h-full"
             >
               {imageUrl && (
@@ -138,7 +138,7 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
         <div className="p-4 sm:p-6 lg:w-[54%] w-full flex flex-col gap-3 sm:gap-4">
           <div className="flex items-start justify-between gap-3 sm:gap-4">
             <div className="flex-1 min-w-0">
-              <Link href={`/properties/${slug}`}>
+              <Link href={`/properties/${item.id}`}>
                 <h3
                   className="text-lg sm:text-xl lg:text-2xl font-medium text-black dark:text-white leading-tight"
                   title={title}
@@ -268,7 +268,7 @@ const ListPropertyRow: React.FC<Props> = ({ item }) => {
 
           <div className="pt-2 sm:pt-4 mt-auto">
             <Link
-              href={`/properties/${slug}`}
+              href={`/properties/${item.id}`}
               className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-sm sm:text-base font-medium border border-dark/10 dark:border-white/20 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors bg-primary text-white rounded-lg"
             >
               {locale === "en" ? "View Property" : "Voir la propriété"}

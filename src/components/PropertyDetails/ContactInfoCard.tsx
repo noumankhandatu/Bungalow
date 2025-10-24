@@ -30,16 +30,16 @@ const ContactInfoCard: React.FC<Props> = ({ isSticky = true }) => {
     //   })
     //   .catch((e) => setError(e?.message || "Failed to load contact info"))
     //   .finally(() => setLoading(false));
-    
+
     // Set static contact data
     setData({
-      address: "Grand Cul de Sac, St Barth",
-      phone: "+590 690 62 90 16",
-      supportEmail: "contact@lebungalow.com",
-      whatsappContact: "+590 690 62 90 16"
+      address: "Grand Cul de Sac, 97133 Saint Barthelemy",
+      phone: "+59 06 90 777 665",
+      supportEmail: "nandastbarth@mac.com",
+      whatsappContact: "+59 06 90 777 665",
     });
     setLoading(false);
-    
+
     return () => {
       mounted = false;
     };

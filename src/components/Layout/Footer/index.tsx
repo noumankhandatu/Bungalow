@@ -1,12 +1,14 @@
 import { Link } from "@/i18n/navigation";
 import { navLinks } from "@/app/[locale]/api/navlink";
 import { useLocale } from "next-intl";
+import { Icon } from "@iconify/react";
 
 // social links removed because the section is commented out
 
 const footerColumns = [
   { start: 0, end: 3, className: "md:col-span-3 sm:col-span-6 col-span-12" },
   { start: 3, end: 6, className: "md:col-span-2 sm:col-span-6 col-span-12" },
+  { start: 6, end: 9, className: "md:col-span-2 sm:col-span-6 col-span-12" },
 ];
 
 const legalLinks = [
@@ -16,6 +18,14 @@ const legalLinks = [
 
 const Footer = () => {
   const locale = useLocale();
+
+  // Contact information
+  const contactInfo = {
+    phone: "+59 06 90 777 665",
+    supportEmail: "nandastbarth@mac.com",
+    address: "Grand Cul de Sac, 97133 Saint Barthelemy",
+  };
+
   return (
     <footer className="relative z-10 bg-dark">
       <div className="container mx-auto max-w-8xl pt-14 px-4 sm:px-6 lg:px-0">
@@ -65,12 +75,12 @@ const Footer = () => {
                 className="text-white leading-[1.2] text-40 font-medium mb-6 lg:max-w-3/4 w"
               >
                 {locale === "en"
-                  ? "Plan Your Stay at Villa Carmen"
-                  : "Planifiez votre séjour à la Villa Carmen"}
+                  ? "Plan Your Stay at Villa Bungalow"
+                  : "Planifiez votre séjour à la Villa Bungalow"}
               </h2>
               <p className="text-white dark:text-white/50 whitespace-pre-line mb-4">
                 {locale === "en"
-                  ? "Ready to experience St Barts in style? Contact us today to check availability or ask any questions — we’ll help you make your next island escape effortless."
+                  ? "Ready to experience Saint barth in style? Contact us today to check availability or ask any questions — we'll help you make your next island escape effortless."
                   : "Prêt à découvrir Saint-Barth avec style ? Contactez-nous dès aujourd'hui pour vérifier les disponibilités ou poser vos questions — nous vous aiderons à rendre votre prochaine escapade sur l'île sans effort."}
               </p>
               <Link
@@ -80,30 +90,72 @@ const Footer = () => {
                 {locale === "en" ? "Get In Touch" : "Entrer en contact"}
               </Link>
             </div>
-            {footerColumns.map((col, index) => (
-              <div className={col.className} key={index}>
-                <div className="flex flex-col gap-4 w-fit items-center md:items-start mx-auto md:mx-0">
-                  {navLinks.slice(col.start, col.end).map((item, itemIndex) => (
-                    <div key={itemIndex}>
-                      <Link
-                        href={item.href}
-                        className="text-white/40 text-xm hover:text-white capitalize"
-                      >
-                        {item.labelKey}
-                      </Link>
-                    </div>
-                  ))}
-                </div>
+
+            {/* Navigation Links Column */}
+            <div className="md:col-span-2 sm:col-span-6 col-span-12">
+              <div className="flex flex-col gap-4 w-fit items-center md:items-start mx-auto md:mx-0">
+                <h3 className="text-white text-lg font-medium mb-2">
+                  {locale === "en" ? "Navigation" : "Navigation"}
+                </h3>
+                {navLinks.map((item, itemIndex) => (
+                  <div key={itemIndex}>
+                    <Link
+                      href={item.href}
+                      className="text-white/40 text-xm hover:text-white capitalize"
+                    >
+                      {item.labelKey}
+                    </Link>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* Connect Column */}
+            <div className="md:col-span-3 sm:col-span-6 col-span-12">
+              <div className="flex flex-col gap-3 w-fit items-center md:items-start mx-auto md:mx-0">
+                <h3 className="text-white text-lg font-medium mb-2">
+                  {locale === "en" ? "Connect" : "Connecter"}
+                </h3>
+
+                {/* Phone */}
+                <Link
+                  href={`tel:${contactInfo.phone}`}
+                  className="flex items-center gap-2 text-white/40 hover:text-primary transition-colors duration-200"
+                >
+                  <Icon icon="ph:phone-bold" width={16} height={16} />
+                  <span className="text-sm">{contactInfo.phone}</span>
+                </Link>
+
+                {/* Email */}
+                <Link
+                  href={`mailto:${contactInfo.supportEmail}`}
+                  className="flex items-center gap-2 text-white/40 hover:text-primary transition-colors duration-200"
+                >
+                  <Icon icon="ph:envelope-bold" width={16} height={16} />
+                  <span className="text-sm">{contactInfo.supportEmail}</span>
+                </Link>
+
+                {/* Instagram */}
+                <Link
+                  href="https://instagram.com/le_bungalow_stbarth"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-white/40 hover:text-primary transition-colors duration-200"
+                >
+                  <Icon icon="mdi:instagram" width={16} height={16} />
+                  <span className="text-sm">le_bungalow_stbarth</span>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
+
         <div className="flex justify-center md:justify-between md:flex-nowrap flex-wrap items-center py-6 gap-6 text-center">
           <p
             style={{ color: "white" }}
             className="text-white/40 text-sm w-full md:w-auto md:text-left"
           >
-            ©2025 Carmen
+            ©2025 Bungalow
           </p>
           <div className="flex gap-8 items-center w-full md:w-auto justify-center md:justify-start">
             {legalLinks.map((item, index) => (

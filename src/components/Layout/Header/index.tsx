@@ -8,17 +8,23 @@ import Logo from "./BrandLogo/Logo";
 import LanguageSelector from "@/components/Home/LanguageTranslation";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { fetchVillas, VillaApiItem } from "@/../utils/newapis";
 
 const Header: React.FC = () => {
   const locale = useLocale();
   const [sticky, setSticky] = useState(false);
   const [navbarOpen, setNavbarOpen] = useState(false);
   const [propertiesDropdownOpen, setPropertiesDropdownOpen] = useState(false);
+  const [mobilePropertiesDropdownOpen, setMobilePropertiesDropdownOpen] =
+    useState(false);
+  const [properties, setProperties] = useState<VillaApiItem[]>([]);
+  const [propertiesLoading, setPropertiesLoading] = useState(false);
+  const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   // Set static contact info instead of using API
   const contactInfo = {
-    phone: "+590 690 62 90 16",
-    supportEmail: "contact@lebungalow.com",
-    address: "Grand Cul de Sac, St Barth"
+    phone: "+59 06 90 777 665",
+    supportEmail: "nandastbarth@mac.com",
+    address: "Grand Cul de Sac, 97133 Saint Barthelemy",
   };
   const { theme, setTheme } = useTheme();
   const pathname = usePathname();
@@ -29,6 +35,25 @@ const Header: React.FC = () => {
   const currentLocale = pathname.split("/")[1] || "en";
 
   const sideMenuRef = useRef<HTMLDivElement>(null);
+
+  // Fetch properties on component mount
+  useEffect(() => {
+    const loadProperties = async () => {
+      setPropertiesLoading(true);
+      try {
+        const response = await fetchVillas();
+        if (response.success && response.responseObject) {
+          setProperties(response.responseObject);
+        }
+      } catch (error) {
+        console.error("Error fetching properties:", error);
+      } finally {
+        setPropertiesLoading(false);
+      }
+    };
+
+    loadProperties();
+  }, []);
 
   const handleClickOutside = (event: MouseEvent) => {
     if (
@@ -43,6 +68,20 @@ const Header: React.FC = () => {
     setSticky(window.scrollY >= 50);
   }, []);
 
+  const handleDropdownMouseEnter = useCallback(() => {
+    if (dropdownTimeoutRef.current) {
+      clearTimeout(dropdownTimeoutRef.current);
+      dropdownTimeoutRef.current = null;
+    }
+    setPropertiesDropdownOpen(true);
+  }, []);
+
+  const handleDropdownMouseLeave = useCallback(() => {
+    dropdownTimeoutRef.current = setTimeout(() => {
+      setPropertiesDropdownOpen(false);
+    }, 150); // Small delay to prevent flickering
+  }, []);
+
   useEffect(() => {
     window.addEventListener("scroll", handleScroll);
     document.addEventListener("mousedown", handleClickOutside);
@@ -50,9 +89,11 @@ const Header: React.FC = () => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("mousedown", handleClickOutside);
+      if (dropdownTimeoutRef.current) {
+        clearTimeout(dropdownTimeoutRef.current);
+      }
     };
   }, [handleScroll]);
-
 
   const isHomepage =
     pathname === `/` ||
@@ -62,18 +103,24 @@ const Header: React.FC = () => {
 
   const IsPropertyPage =
     pathname === `/properties` ||
-    pathname === `/properties/le-bungalow-st-barth`;
+    pathname === `/properties/c2da7259-b0e5-41d0-a679-6c5484274cfb`;
 
-  // Property dropdown links
-  const propertyDropdownLinks = [
-    {
-      labelKey:
-        locale === "en"
-          ? "Le Bungalow St Barth (2 beds | 4 maxGuests)"
-          : "Le Bungalow St Barth (2 lits | 4 personnes max)",
-      href: "/properties/le-bungalow-st-barth",
-    },
-  ];
+  // Property dropdown links - dynamically generated from API
+  const propertyDropdownLinks = properties.map((property) => {
+    const translation =
+      property.translations.find((t) => t.language_code === locale) ||
+      property.translations.find((t) => t.language_code === "en") ||
+      property.translations[0];
+
+    const propertyName = translation?.villa_name || property.villa_name;
+    const bedsText = locale === "en" ? "beds" : "lits";
+    const guestsText = locale === "en" ? "maxGuests" : "personnes max";
+
+    return {
+      labelKey: `${propertyName} (${property.bedrooms} ${bedsText} | ${property.max_capacity} ${guestsText})`,
+      href: `/properties/${property.villa_id.toLowerCase()}`,
+    };
+  });
 
   // Translated navigation links without locale prefix (next-intl Link handles this)
   const translatedNavLinks = [
@@ -116,11 +163,11 @@ const Header: React.FC = () => {
               <div
                 key={`${currentLocale}-${index}`}
                 className="relative"
-                onMouseEnter={() =>
-                  item.hasDropdown && setPropertiesDropdownOpen(true)
+                onMouseEnter={
+                  item.hasDropdown ? handleDropdownMouseEnter : undefined
                 }
-                onMouseLeave={() =>
-                  item.hasDropdown && setPropertiesDropdownOpen(false)
+                onMouseLeave={
+                  item.hasDropdown ? handleDropdownMouseLeave : undefined
                 }
               >
                 <Link
@@ -138,16 +185,26 @@ const Header: React.FC = () => {
 
                 {/* Properties Dropdown */}
                 {item.hasDropdown && propertiesDropdownOpen && (
-                  <div className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-dark rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
-                    {propertyDropdownLinks.map(
-                      (dropdownItem, dropdownIndex) => (
-                        <Link
-                          key={`dropdown-${dropdownIndex}`}
-                          href={dropdownItem.href}
-                          className="block px-4 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-primary transition-colors duration-200"
-                        >
-                          {dropdownItem.labelKey}
-                        </Link>
+                  <div
+                    className="absolute top-full left-0 w-64 bg-white dark:bg-dark rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50"
+                    onMouseEnter={handleDropdownMouseEnter}
+                    onMouseLeave={handleDropdownMouseLeave}
+                  >
+                    {propertiesLoading ? (
+                      <div className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">
+                        Loading properties...
+                      </div>
+                    ) : (
+                      propertyDropdownLinks.map(
+                        (dropdownItem, dropdownIndex) => (
+                          <Link
+                            key={`dropdown-${dropdownIndex}`}
+                            href={dropdownItem.href}
+                            className="block px-4 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-primary transition-colors duration-200"
+                          >
+                            {dropdownItem.labelKey}
+                          </Link>
+                        )
                       )
                     )}
                   </div>
@@ -275,28 +332,59 @@ const Header: React.FC = () => {
                       key={`${currentLocale}-mobile-${index}`}
                       className="w-full"
                     >
-                      <Link
-                        href={item.href}
-                        className="py-3 text-3xl sm:text-5xl font-medium text-white/40 rounded-full hover:text-primary"
-                        onClick={() => setNavbarOpen(false)}
-                      >
-                        {item.labelKey}
-                      </Link>
-                      <ul className="ml-8 mt-2 space-y-2">
-                        {propertyDropdownLinks.map(
-                          (dropdownItem, dropdownIndex) => (
-                            <li key={`mobile-dropdown-${dropdownIndex}`}>
-                              <Link
-                                href={dropdownItem.href}
-                                className="block py-2 text-xl text-white/60 hover:text-primary transition-colors duration-200"
-                                onClick={() => setNavbarOpen(false)}
-                              >
-                                {dropdownItem.labelKey}
-                              </Link>
+                      <div className="flex items-center justify-between">
+                        <Link
+                          href={item.href}
+                          className="py-3 text-3xl sm:text-5xl font-medium text-white/40 rounded-full hover:text-primary"
+                          onClick={() => setNavbarOpen(false)}
+                        >
+                          {item.labelKey}
+                        </Link>
+                        <button
+                          onClick={() =>
+                            setMobilePropertiesDropdownOpen(
+                              !mobilePropertiesDropdownOpen
+                            )
+                          }
+                          className="p-2 text-white/40 hover:text-primary transition-colors duration-200"
+                          aria-label="Toggle properties dropdown"
+                        >
+                          <Icon
+                            icon="ph:caret-down"
+                            width={24}
+                            height={24}
+                            className={`transition-transform duration-200 ${
+                              mobilePropertiesDropdownOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                      </div>
+                      {mobilePropertiesDropdownOpen && (
+                        <ul className="ml-8 mt-2 space-y-2">
+                          {propertiesLoading ? (
+                            <li className="py-2 text-xl text-white/60">
+                              Loading properties...
                             </li>
-                          )
-                        )}
-                      </ul>
+                          ) : (
+                            propertyDropdownLinks.map(
+                              (dropdownItem, dropdownIndex) => (
+                                <li key={`mobile-dropdown-${dropdownIndex}`}>
+                                  <Link
+                                    href={dropdownItem.href}
+                                    className="block py-2 text-xl text-white/60 hover:text-primary transition-colors duration-200"
+                                    onClick={() => {
+                                      setNavbarOpen(false);
+                                      setMobilePropertiesDropdownOpen(false);
+                                    }}
+                                  >
+                                    {dropdownItem.labelKey}
+                                  </Link>
+                                </li>
+                              )
+                            )
+                          )}
+                        </ul>
+                      )}
                     </li>
                   ) : (
                     <li
@@ -346,6 +434,22 @@ const Header: React.FC = () => {
               className="text-base sm:text-xm font-medium text-inherit hover:text-primary"
             >
               {contactInfo.phone}
+            </Link>
+
+            {/* Instagram Link */}
+            <Link
+              href="https://instagram.com/le_bungalow_stbarth"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-base sm:text-xm font-medium text-inherit hover:text-primary mt-2"
+            >
+              <Icon
+                icon="mdi:instagram"
+                width={20}
+                height={20}
+                className="text-white/60"
+              />
+              le_bungalow_stbarth
             </Link>
           </div>
         </div>

@@ -12,7 +12,7 @@ const PropertyGrid: React.FC<PropertyGridProps> = ({ items, gridRef }) => {
   return (
     <div
       ref={gridRef}
-      className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-3 items-stretch"
+      className="grid grid-cols-1 gap-3 items-stretch max-w-4xl mx-auto"
     >
       {items.map((item) => (
         <div key={item.id} className="h-full">
